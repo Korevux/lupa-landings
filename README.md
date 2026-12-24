@@ -10,11 +10,11 @@ Lupa mira tu página como un cliente desconfiado y te dice qué falla, qué pien
 | **Lupa completa** | Claude Code (con plan de pago) | Además aplica los arreglos y crea páginas desde cero |
 
 ## Instalar Lupa completa
-1. [Descarga el zip](https://korevux.github.io/lupa-landings/lupa.zip) y ponlo en la carpeta de tu página.
-2. Abre Claude Code en esa carpeta y escribe: `Descomprime lupa.zip aquí mismo y sigue su INSTALAR.md`
-3. Cierra Claude Code, ábrelo otra vez y escribe: `Pásale la Lupa a la página de práctica`
+1. [Descarga el zip](https://korevux.github.io/lupa-landings/lupa.zip). No lo abras ni lo muevas.
+2. Abre Claude Code en la carpeta de tu página y escribe: `Busca lupa.zip en mis Descargas o aquí (quizá ya es una carpeta lupa). Descomprímelo en esta carpeta y sigue su INSTALAR.md`
+3. Cierra Claude Code, ábrelo otra vez y escribe: `Pásale la Lupa a mi landing` (o `Landing nueva`, si todavía no tienes)
 
-Si sale 🔴 y encuentra fallas, funciona.
+Si sale un semáforo y las pistas citan textos de tu página, funciona. ¿Quieres practicar antes? [`practica/index.html`](practica/index.html) es una tortería inventada con 3 fallas.
 
 ## Usar
 - `Pásale la Lupa a mi landing`: semáforo y 3 pistas.

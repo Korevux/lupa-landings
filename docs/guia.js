@@ -1,8 +1,8 @@
 /* Motor de guías (método PISTA). No se toca para hacer una guía nueva: todo sale de contenido.js */
 (() => {
   const G = window.GUIA, $ = q => document.querySelector(q);
-  const caja = $('#pantalla'), clave = 'guia-' + G.id;
-  let e = { n: 0, r: {} };                       // n: pantalla · r: respuestas de «elige»
+  const caja = $('#pantalla'), clave = 'guia2-' + G.id;
+  let e = { n: 0, s: 0, r: {} };                 // n: pantalla · s: paso dentro de la pantalla · r: respuestas de «elige»
   try { const g = JSON.parse(localStorage.getItem(clave)); if (g && g.r && g.n >= 0) e = g; } catch {}
   const guarda = () => { try { localStorage.setItem(clave, JSON.stringify(e)); } catch {} };
   const lista = () => G.pantallas.filter(p => !p.solo || Object.entries(p.solo).every(([k, v]) => e.r[k] === v));
@@ -13,7 +13,7 @@
   };
   const boton = (texto, alTocar, clase = 'boton') => el('button', { type: 'button', className: clase, textContent: texto, onclick: alTocar });
   const dice = (emocion, texto) => { $('#figura').dataset.emocion = emocion; if (texto) $('#globo').textContent = texto; };
-  const ir = n => { e.n = Math.max(0, Math.min(n, lista().length - 1)); guarda(); pinta(true); };
+  const ir = n => { e.n = Math.max(0, Math.min(n, lista().length - 1)); e.s = 0; guarda(); pinta(true); };
   const sigue = () => ir(e.n + 1);
 
   async function copia(texto) {
@@ -23,9 +23,9 @@
     let ok = false; try { ok = document.execCommand('copy'); } catch {} t.remove(); return ok;
   }
   const plegable = (titulo, ...dentro) => el('details', {}, el('summary', { textContent: titulo }), ...dentro);
-  const ayudas = (pares, titulo = 'Me salió otra cosa') => {
+  const ayudas = (pares, titulo = 'Me salió otra cosa', cara = 'confundido', frase = 'Tranquilo, esto tiene arreglo.') => {
     const d = plegable(titulo, el('dl', {}, ...pares.flatMap(([a, b]) => [el('dt', { textContent: a }), el('dd', { textContent: b })])));
-    d.addEventListener('toggle', () => d.open && dice('confundido', 'Tranquilo, esto tiene arreglo.')); return d;
+    d.addEventListener('toggle', () => d.open && dice(cara, frase)); return d;
   };
 
   const tipos = {
@@ -57,26 +57,46 @@
       const b = boton('', () => { e.r[p.guarda] = o.valor; sigue(); }, 'opcion' + (o.ideal ? ' ideal' : ''));
       b.append(el('b', { textContent: o.texto }), el('span', { textContent: o.sub })); return b;
     }),
+    // Un paso a la vez: se hace, se marca con ✅ y aparece el siguiente.
     paso(p) {
-      const fuera = [];
-      if (p.pasos) fuera.push(el('ol', { className: 'pasos' }, ...p.pasos.map(t => el('li', {}, el('span', { textContent: t })))));
-      const luego = el('div', { hidden: true });
-      luego.style.cssText = 'gap:14px'; const abre = () => { luego.hidden = false; luego.style.display = 'grid'; };
-      if (p.enlaces) luego.append(el('div', { className: 'enlaces' }, ...p.enlaces.map(([t, u]) => el('a', { href: u, target: '_blank', rel: 'noopener', textContent: t }))));
-      luego.append(boton(p.boton || 'Ya lo hice', sigue, 'boton' + (p.enlaces ? ' dos' : '')));
-      if (p.copiar) {
-        const ver = plegable('Ver el texto que copias', el('pre', { textContent: p.copiar }));
-        const b = boton('📋 Copiar', async () => {
-          if (await copia(p.copiar)) { b.textContent = '✅ Copiado'; b.classList.add('listo'); dice('hallazgo', p.copiado || 'Copiado. Ahora pégalo.'); }
-          else { ver.open = true; dice('confundido', 'Tu navegador no me deja. Copia el texto de abajo.'); }
-          abre();
-        });
-        fuera.push(b, luego, ver);
-      } else if (p.descarga) {
-        fuera.push(el('a', { className: 'boton', href: p.descarga[1], download: '', textContent: '⬇️ ' + p.descarga[0], onclick: () => { dice('hallazgo', p.copiado); abre(); } }), luego);
-      } else { abre(); fuera.push(luego); }
-      if (p.tropiezo) fuera.push(ayudas(p.tropiezo, 'Necesito ayuda'));
-      return fuera;
+      const N = p.pasos.length, hechos = el('ol', { className: 'hechos' }), actual = el('div', { className: 'actual' });
+      if (!(e.s < N)) e.s = 0;
+      const hecho = (i, frase) => {
+        if (i !== e.s) return;                                                 // un doble toque no salta pasos
+        if (i + 1 >= N) return sigue();
+        e.s = i + 1; guarda(); dibuja(); dice('hallazgo', frase || '¡Bien! Sigue este.');
+        actual.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); actual.focus({ preventScroll: true });
+      };
+      const accion = (x, i) => {
+        const f = [];
+        if (x.copiar) {
+          const corto = x.copiar.length < 200, pre = el('pre', { textContent: x.copiar });
+          const ver = corto ? el('div', { className: 'frase' }, pre) : plegable('Ver el texto (no hace falta leerlo)', pre);
+          const b = boton('📋 Copiar', async () => {
+            if (await copia(x.copiar)) return hecho(i, x.luego);
+            if (!corto) ver.open = true; dice('confundido', 'Tu navegador no me deja. Cópialo a mano.');
+            b.replaceWith(boton('Ya lo copié', () => hecho(i, x.luego)));
+          });
+          f.push(...(corto ? [ver, b] : [b, ver]));
+        } else if (x.enlaces) {
+          f.push(el('div', { className: 'enlaces' }, ...x.enlaces.map(([t, u]) => el('a', { href: u, target: '_blank', rel: 'noopener', textContent: t, onclick: () => setTimeout(hecho, 400, i, x.luego) }))),
+            boton('Ya tengo uno abierto', () => hecho(i, x.luego), 'boton dos'));
+        } else if (x.descarga) {
+          f.push(el('a', { className: 'boton', href: x.descarga[1], download: x.descarga[1].startsWith('data:') ? G.id + '.zip' : '', textContent: '⬇️ ' + x.descarga[0], onclick: () => setTimeout(hecho, 400, i, x.luego) }));
+        } else f.push(boton(x.boton || 'Ya lo hice', () => hecho(i, x.luego)));
+        if (x.info) f.push(ayudas(x.info, 'Más info', 'saluda', 'Aquí te lo explico mejor.'));
+        return f;
+      };
+      const dibuja = () => {
+        const i = e.s, x = p.pasos[i];
+        hechos.hidden = !i;
+        hechos.replaceChildren(...p.pasos.slice(0, i).map((h, j) => {
+          const b = boton('', () => { e.s = j; guarda(); dibuja(); }, 'hecho'); b.append(el('span', { textContent: '✅ ' + h.haz }), el('u', { textContent: 'Repetir' })); return el('li', {}, b);
+        }));
+        actual.replaceChildren(...(N > 1 ? [el('p', { className: 'cuenta', textContent: `Paso ${i + 1} de ${N}` })] : []),
+          el('h2', { textContent: x.haz }), ...(x.nota ? [el('p', { className: 'nota', textContent: x.nota })] : []), ...accion(x, i));
+      };
+      actual.tabIndex = -1; dibuja(); return [hechos, actual];
     },
     senal(p) {
       const d = ayudas(p.tropiezo); d.hidden = true;
@@ -90,7 +110,7 @@
       if (p.casos) f.push(el('div', { className: 'casos' }, ...p.casos.map(([i, t]) => el('figure', {}, el('img', { src: i, alt: t, loading: 'lazy' }), el('figcaption', { textContent: t })))));
       if (p.porque) f.push(plegable(p.porque[0], ...p.porque.slice(1).map(t => el('p', { textContent: t }))));
       if (p.enlaces) f.push(...p.enlaces.map(([t, u]) => el('a', { className: 'boton dos', href: u, target: '_blank', rel: 'noopener', textContent: t })));
-      f.push(boton('Empezar de nuevo', () => { e = { n: 0, r: {} }; ir(0); }, 'plano')); return f;
+      f.push(boton('Empezar de nuevo', () => { e = { n: 0, s: 0, r: {} }; ir(0); }, 'plano')); return f;
     }
   };
 
@@ -108,6 +128,6 @@
     if (mueve) { scrollTo(0, 0); caja.focus({ preventScroll: true }); }
   }
   $('#figura').innerHTML = window.PERSONAJE;
-  $('#atras').onclick = () => ir(e.n - 1);
+  $('#atras').onclick = () => { if (e.s) { e.s--; guarda(); pinta(true); } else ir(e.n - 1); };
   document.title = G.titulo; pinta(false);
 })();

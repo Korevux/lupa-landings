@@ -10,6 +10,5 @@ La persona puede ser nueva: háblale sencillo, hazlo tú y no le pidas escribir 
 5. Comprueba que existen `~/.claude/skills/metodo-landings/SKILL.md` y `~/.claude/agents/auditor-landing.md`.
 6. No instales Node, Playwright ni nada más: es opcional y solo si lo pide.
 7. Responde solo esto:
-   > ✅ Lupa está instalada. Cierra Claude Code, ábrelo otra vez en esta carpeta y escribe: **Pásale la Lupa a la página de práctica**
+   > ✅ Lupa está instalada. Cierra Claude Code, ábrelo otra vez en esta carpeta y escribe: **Pásale la Lupa a mi landing**. Si todavía no tienes página, escribe: **Landing nueva**
 
-La página de práctica es `practica/index.html`, dentro de esta carpeta. No le cuentes qué fallas tiene.

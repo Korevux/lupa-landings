@@ -32,15 +32,20 @@ h1{font-size:clamp(29px,7.6vw,44px);line-height:1.08;font-weight:900;letter-spac
 .opcion.ideal{background:var(--amarillo)}
 .enlaces{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:10px}
 .enlaces a{min-height:50px;display:grid;place-items:center;border-radius:14px;background:var(--claro);color:var(--tinta);font-weight:800;text-decoration:none}
-.pasos{list-style:none;padding:0;display:grid;gap:10px;counter-reset:n}
-.pasos li{counter-increment:n;display:flex;gap:12px;align-items:center;font-size:19px;font-weight:700}
-.pasos li:before{content:counter(n);flex:0 0 34px;height:34px;border-radius:50%;background:var(--amarillo);color:var(--tinta);display:grid;place-items:center;font-weight:900}
+.hechos{list-style:none;padding:0;display:grid;gap:6px}.hechos[hidden]{display:none}
+.hecho{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:46px;padding:6px 14px;border:0;border-radius:12px;background:#8ff0b51f;color:var(--verde);font-size:16px;font-weight:700;line-height:1.25;text-align:left}
+.hecho u{flex:none;font-size:14px;color:var(--suave)}
+.actual{display:grid;gap:14px;animation:entrapaso .35s}.actual:focus{outline:none}
+.cuenta{justify-self:start;background:var(--amarillo);color:var(--tinta);border-radius:99px;padding:3px 14px;font-size:16px;font-weight:900}
+h2{font-size:clamp(23px,6.2vw,30px);line-height:1.18;font-weight:800;text-wrap:balance}
+.nota{color:var(--suave)}
 details{border-radius:14px;background:var(--fondo2);padding:0 16px}
 summary{min-height:48px;display:flex;align-items:center;font-weight:700;cursor:pointer;list-style:none}
 summary::-webkit-details-marker{display:none}summary:after{content:"+";margin-left:auto;font-size:24px}details[open] summary:after{content:"–"}
 details>*:not(summary){padding-bottom:14px;color:var(--suave)}
 details dt{font-weight:800;color:#fff;padding-top:4px}details dd{margin:0 0 12px}
-details pre{white-space:pre-wrap;overflow-wrap:anywhere;font:500 15px/1.5 Figtree,system-ui,sans-serif;max-height:260px;overflow:auto;user-select:all}
+details pre,.frase pre{white-space:pre-wrap;overflow-wrap:anywhere;font:500 15px/1.5 Figtree,system-ui,sans-serif;max-height:260px;overflow:auto;user-select:all}
+.frase{border-radius:14px;background:var(--fondo2);padding:14px 16px}.frase pre{margin:0;color:#fff;font-size:17px}
 /* juego */
 .falsa{position:relative;background:#fff;color:#1c2b33;border-radius:18px;overflow:hidden;padding:0 18px 20px;cursor:pointer;box-shadow:0 0 0 6px #071a1e}
 .falsa .url{margin:0 -18px 14px;padding:8px 18px;background:#e8edf0;color:#475761;font-size:14px;font-weight:700}
@@ -73,6 +78,7 @@ details pre{white-space:pre-wrap;overflow-wrap:anywhere;font:500 15px/1.5 Figtre
 [data-emocion=susto] .c-susto{animation:asusta .6s}
 [data-emocion=confundido] .c-confundido{animation:entra .4s,ladea 1.6s .4s 3 alternate ease-in-out}
 [data-emocion=orgulloso] .c-orgulloso{animation:bota .45s 4 alternate ease-out}
+@keyframes entrapaso{from{transform:translateY(14px);opacity:0}}
 @keyframes salta{from{transform:scale(.7);opacity:0}}
 @keyframes toca{to{transform:translateY(-10px) scale(1.08)}}
 @keyframes late{to{opacity:.72}}
