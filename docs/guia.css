@@ -70,6 +70,7 @@ details pre{white-space:pre-wrap;overflow-wrap:anywhere;font:500 15px/1.5 Figtre
 .p-lente,.p-gorro,.p-cabeza,.p-mano-i,.p-ojo,.p-pupila{transform-box:fill-box;transform-origin:center;transition:transform .3s,opacity .2s}
 .p-lente{opacity:0}
 [data-emocion=sospecha] .p-lente,[data-emocion=hallazgo] .p-lente{opacity:1}
+[data-emocion=sospecha] .p-mano-d,[data-emocion=hallazgo] .p-mano-d{opacity:0}
 [data-emocion=sospecha] .p-cabeza{animation:ladea 2.4s infinite alternate ease-in-out}
 [data-emocion=hallazgo] .p-lente{transform:scale(1.28)}
 [data-emocion=hallazgo] .p-cabeza{animation:asoma .5s}

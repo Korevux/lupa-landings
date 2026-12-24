@@ -6,7 +6,7 @@ window.PERSONAJE = `
     <path d="M150 446h54v34h-72q0-28 18-34zM222 446h54q18 6 18 34h-72z" fill="#5b6b7a"/>
     <path d="M124 380c0-40 40-60 89-60s89 20 89 60v68q-30 12-58-4l-31-70-31 70q-28 16-58 4z" fill="#c98b4b"/>
     <path d="M168 326l45 40 45-40-20-8h-50z" fill="#fff"/><path d="M202 364h22l8 50-19 18-19-18z" fill="#e4572e"/>
-    <circle class="p-mano-i" cx="108" cy="396" r="28" fill="#c9d6df"/>
+    <circle class="p-mano-i" cx="108" cy="396" r="28" fill="#c9d6df"/><circle class="p-mano-d" cx="318" cy="396" r="28" fill="#c9d6df"/>
   </g>
   <g class="p-cabeza">
     <rect x="40" y="170" width="40" height="76" rx="18" fill="#5b6b7a"/><rect x="346" y="170" width="40" height="76" rx="18" fill="#5b6b7a"/>
