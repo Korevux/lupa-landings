@@ -60,6 +60,13 @@ Al entrar en cada etapa, di qué modelo conviene y si hay que cambiar. Lo cambia
 | 3 Material, 5 Construir, 7 Publicar | Sonnet |
 | 1 y 2 Arranque, 3b Idea, 4 Primera pantalla, 6 Revisión | Opus |
 
+## Si trabajas en Codex (u otra herramienta que no sea Claude Code)
+- Aquí no existe el agente `auditor-landing`. Haz tú su trabajo: lee `agente/auditor-landing.md`, de esta misma carpeta, y sigue el modo que toque. Primero mira la página; después lee los criterios.
+- Donde diga `~/.claude/skills/metodo-landings`, usa la carpeta donde está este archivo.
+- Para abrir una dirección usa `curl -sL` en la terminal y lee su HTML; si pide permiso de internet, explícalo en una línea. El buscador web no sirve: no abre páginas que no tiene guardadas. Si `curl` falla, pide capturas.
+- El modo plan, `AskUserQuestion`, `/model` y los nombres de modelos son de Claude. Haz las preguntas en el chat y sáltate los cambios de modelo.
+- En la revisión rápida responde SOLO con el formato «Revisión rápida» de ese archivo.
+
 ## Revisión rápida (lo primero que recibe cualquiera)
 «Pásale la Lupa a mi landing» = agente `auditor-landing`, modo `rapida`, con `model: sonnet` para gastar menos. Tu mensaje final es su respuesta **copiada palabra por palabra**: semáforo, 3 pistas (con «Tu cliente piensa») y «¿Arreglo la primera?». Sin tablas, sin resumir, sin rutas de archivos y sin agregar notas tuyas: quien lee puede ser principiante.
 - Si dice que sí: arregla solo esa, enseña el antes y el después y ofrece la siguiente. Una a la vez. Los huecos `[así]` se preguntan, no se inventan.

@@ -1,19 +1,26 @@
 /* Motor de guías (método PISTA). No se toca para hacer una guía nueva: todo sale de contenido.js */
 (() => {
   const G = window.GUIA, $ = q => document.querySelector(q);
-  const caja = $('#pantalla'), clave = 'guia2-' + G.id;
-  let e = { n: 0, s: 0, r: {} };                 // n: pantalla · s: paso dentro de la pantalla · r: respuestas de «elige»
-  try { const g = JSON.parse(localStorage.getItem(clave)); if (g && g.r && g.n >= 0) e = g; } catch {}
+  let sonido = false, audio;                     // apagado hasta que la persona toca 🔊
+  const suena = tono => { if (!sonido) return; try { audio = audio || new AudioContext(); const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime;
+    o.type = 'sine'; o.frequency.setValueAtTime(tono, t); o.frequency.exponentialRampToValueAtTime(tono * 1.5, t + .12); g.gain.setValueAtTime(.12, t); g.gain.exponentialRampToValueAtTime(.001, t + .22);
+    o.connect(g).connect(audio.destination); o.start(t); o.stop(t + .23); } catch {} };
+  const caja = $('#pantalla'), clave = 'guia3-' + G.id;
+  let e = { n: 0, s: 0, r: {}, h: {} };          // n: pantalla · s: paso dentro de ella · r: respuestas · h: cuántos pasos se hicieron en cada pantalla
+  try { const g = JSON.parse(localStorage.getItem(clave)); if (g && g.r && g.h && g.n >= 0) e = g; } catch {}
   const guarda = () => { try { localStorage.setItem(clave, JSON.stringify(e)); } catch {} };
   const lista = () => G.pantallas.filter(p => !p.solo || Object.entries(p.solo).every(([k, v]) => e.r[k] === v));
 
+  // {clave} dentro de un texto se cambia por la respuesta guardada, con su nombre bonito si está en «palabras»
+  const tx = t => String(t).replace(/\{(\w+)\}/g, (_, k) => (G.palabras || {})[e.r[k]] || e.r[k] || '');
   const el = (etq, props = {}, ...hijos) => {
+    if (props.textContent != null) props = { ...props, textContent: tx(props.textContent) };
     const x = Object.assign(document.createElement(etq), props);
     x.append(...hijos.filter(h => h != null)); return x;
   };
   const boton = (texto, alTocar, clase = 'boton') => el('button', { type: 'button', className: clase, textContent: texto, onclick: alTocar });
-  const dice = (emocion, texto) => { $('#figura').dataset.emocion = emocion; if (texto) $('#globo').textContent = texto; };
-  const ir = n => { e.n = Math.max(0, Math.min(n, lista().length - 1)); e.s = 0; guarda(); pinta(true); };
+  const dice = (emocion, texto) => { $('#figura').dataset.emocion = emocion; if (texto) $('#globo').textContent = tx(texto); };
+  const ir = (n, atras) => { e.n = Math.max(0, Math.min(n, lista().length - 1)); const p = lista()[e.n]; e.s = atras && p.pasos ? p.pasos.length - 1 : 0; guarda(); pinta(true); };
   const sigue = () => ir(e.n + 1);
 
   async function copia(texto) {
@@ -28,30 +35,85 @@
     d.addEventListener('toggle', () => d.open && dice(cara, frase)); return d;
   };
 
+  // Chispas: salen del centro de un elemento cuando algo se logra
+  const chispas = de => { const c = de.getBoundingClientRect(), z = el('div', { className: 'chispas', ariaHidden: 'true' });
+    z.style.left = c.left + c.width / 2 + 'px'; z.style.top = c.top + c.height / 2 + 'px';
+    for (let i = 0; i < 26; i++) { const a = i / 26 * 6.283, d = 90 + Math.random() * 130, q = el('i'); q.style.cssText = `--dx:${Math.cos(a) * d | 0}px;--dy:${Math.sin(a) * d | 0}px;--c:${['#ffd23f', '#8ff0b5', '#fff'][i % 3]};animation-delay:${Math.random() * .12}s`; z.append(q); }
+    document.body.append(z); setTimeout(() => z.remove(), 1500); };
+
   const tipos = {
+    // Se arrastra la lupa (o se toca, o se usa el teclado). Dentro del cristal se ve lo que piensa el cliente. No se puede perder.
     juego(p) {
-      const lente = el('div', { id: 'lente' }), pie = el('div'), fin = () => trozos.every(t => t.visto);
-      const trozos = p.trozos.map(t => ({ ...t, visto: false }));
-      const mano = () => { const s = trozos.find(t => !t.visto); trozos.forEach(t => t.b.classList.toggle('toca', t === s)); };
-      const mira = t => {
-        if (t.visto) return; t.visto = true; t.b.classList.add('visto'); t.b.classList.remove('toca');
-        lente.style.opacity = 1;
-        lente.style.transform = `translate(${Math.min(t.b.offsetWidth - 40, 250)}px,${t.b.offsetTop + 30}px)`;
-        setTimeout(() => { lente.style.opacity = 0; }, 900);
-        dice(t.emocion, t.inspector); mano();
-        if (fin()) setTimeout(() => {
-          dice('orgulloso', p.cierre); pie.replaceChildren(boton(p.boton, sigue)); pie.firstChild.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-        }, 1500);
+      const pie = el('div'), marca = el('b', { className: 'marca', textContent: `0/${p.trozos.length}` });
+      const capa = oculta => {
+        const c = el('div', { className: oculta ? 'rayos' : 'cara' }, el('div', { className: 'url' }, el('span', { textContent: p.url })));
+        if (oculta) c.setAttribute('aria-hidden', 'true'); else c.firstChild.append(marca);
+        return c;
       };
-      trozos.forEach(t => {
-        t.b = el('button', { type: 'button', className: 'trozo ' + t.clase }, el('i', { textContent: t.texto }), el('em', { textContent: '💭 ' + t.piensa }));
-        t.b.onclick = ev => { ev.stopPropagation(); mira(t.visto ? trozos.find(x => !x.visto) || t : t); };
+      const cara = capa(false), rayos = capa(true), lupa = el('div', { id: 'lupa' }, el('i'));
+      const trozos = p.trozos.map(t => {
+        const b = el('button', { type: 'button', className: 'trozo ' + t.clase }, el('i', { textContent: t.texto }), el('em', { textContent: '💭 ' + t.piensa }));
+        const r = el('div', { className: 'trozo ' + t.clase }, el('i', { textContent: t.texto }), el('em', { textContent: '💭 ' + t.piensa }), el('strong', { textContent: t.piensa }));
+        cara.append(b); rayos.append(r); return { ...t, b, r, visto: false };
       });
-      // Tocar en cualquier otra parte también avanza: aquí no se puede perder.
-      const falsa = el('div', { className: 'falsa', onclick: () => { const s = trozos.find(t => !t.visto); if (s) mira(s); } },
-        el('div', { className: 'url', textContent: p.url }), ...trozos.map(t => t.b), lente);
-      mano(); pie.append(boton('Saltar', sigue, 'plano')); pie.firstChild.style.fontSize = '17px';
+      const falsa = el('div', { className: 'falsa' }, cara, rayos, lupa);
+      let x = 0, y = 0, cerca = null, reloj = 0, ocio = 0, fin = false;
+      const centro = t => { const i = t.b.firstChild; return [i.offsetLeft + t.b.offsetLeft + Math.min(i.offsetWidth, t.b.offsetWidth) / 2, t.b.offsetTop + i.offsetTop + i.offsetHeight / 2]; };
+      const pone = (a, b, suave) => {
+        x = Math.max(0, Math.min(a, falsa.clientWidth)); y = Math.max(0, Math.min(b, falsa.clientHeight));
+        falsa.classList.toggle('suave', !!suave); falsa.style.setProperty('--x', x + 'px'); falsa.style.setProperty('--y', y + 'px');
+      };
+      const espera = () => { clearTimeout(ocio); trozos.forEach(t => t.b.classList.remove('brilla'));
+        if (!fin) ocio = setTimeout(() => { const t = trozos.find(t => !t.visto); if (t && falsa.isConnected) { t.b.classList.add('brilla'); dice('sospecha', p.pista); } }, 5000); };
+      const suelta = () => { clearTimeout(reloj); cerca = null; lupa.classList.remove('leyendo'); };
+      const atrapa = t => {
+        suelta(); if (t.visto || fin) return; t.visto = true; [t.b, t.r].forEach(q => q.classList.add('visto'));
+        const van = trozos.filter(q => q.visto).length; marca.textContent = `${van}/${trozos.length}`;
+        lupa.classList.remove('pum'); void lupa.offsetWidth; lupa.classList.add('pum');
+        try { navigator.vibrate && navigator.vibrate(35); } catch {} suena(520 + van * 130); dice(t.emocion, t.inspector); espera();
+        if (van === trozos.length) { fin = true; clearTimeout(ocio); setTimeout(arregla, 1500); }
+      };
+      // Si la lupa se queda un instante sobre una falla, la lee y la atrapa
+      const mira = () => {
+        const t = trozos.find(t => { if (t.visto) return false; const [a, b] = centro(t), i = t.b.firstChild; return Math.abs(a - x) < i.offsetWidth / 2 + 14 && Math.abs(b - y) < i.offsetHeight / 2 + 14; });
+        if (t === cerca) return; suelta(); if (t) { cerca = t; lupa.classList.add('leyendo'); reloj = setTimeout(atrapa, 600, t); }
+      };
+      const lleva = t => { pone(...centro(t), true); espera(); setTimeout(atrapa, 420, t); };
+      let agarre = null;
+      lupa.onpointerdown = ev => { if (fin) return; ev.preventDefault(); lupa.setPointerCapture(ev.pointerId); const c = falsa.getBoundingClientRect(); agarre = [ev.clientX - c.left - x, ev.clientY - c.top - y, false, ev.clientX, ev.clientY]; lupa.classList.add('agarrada'); espera(); };
+      lupa.onpointermove = ev => { if (!agarre || (!agarre[2] && Math.hypot(ev.clientX - agarre[3], ev.clientY - agarre[4]) < 6)) return; agarre[2] = true; const c = falsa.getBoundingClientRect(); pone(ev.clientX - c.left - agarre[0], ev.clientY - c.top - agarre[1]); espera(); mira(); };
+      // Un toque en la propia lupa, sin arrastrarla, también busca la siguiente
+      lupa.onpointerup = () => { const quieta = agarre && !agarre[2]; agarre = null; lupa.classList.remove('agarrada'); const t = trozos.find(t => !t.visto); if (quieta && t && !fin) lleva(t); };
+      lupa.onpointercancel = () => { agarre = null; lupa.classList.remove('agarrada'); };
+      // Tocar también vale: la lupa va sola a esa falla, o a la siguiente si se tocó otra parte
+      falsa.onclick = ev => { if (fin || lupa.contains(ev.target)) return; const t = trozos.find(t => t.b.contains(ev.target) && !t.visto) || trozos.find(t => !t.visto); if (t) lleva(t); };
+      // El texto malo se descifra hasta quedar arreglado
+      const descifra = (i, texto) => new Promise(ok => {
+        const quieto = matchMedia('(prefers-reduced-motion:reduce)').matches; if (quieto) { i.textContent = texto; return ok(); }
+        const signos = '▚▞▙▟░▒'; let n = 0; const r = setInterval(() => { n += 2;
+          i.textContent = texto.slice(0, n) + [...texto.slice(n, n + 5)].map(c => c === ' ' ? ' ' : signos[Math.random() * signos.length | 0]).join('');
+          if (n >= texto.length) { clearInterval(r); i.textContent = texto; ok(); } }, 38);
+      });
+      const arregla = async () => {
+        if (!falsa.isConnected) return; falsa.classList.add('arreglando'); dice('hallazgo', p.arregla);
+        await new Promise(r => setTimeout(r, 900)); if (p.urlMejor) cara.querySelector('.url span').textContent = p.urlMejor;
+        for (const t of trozos) { t.b.classList.add('sano'); suena(700); await descifra(t.b.firstChild, t.mejor || t.texto); await new Promise(r => setTimeout(r, 260)); }
+        marca.textContent = '✅'; falsa.classList.add('lista'); suena(1040); chispas(falsa); dice('orgulloso', p.cierre);
+        pie.replaceChildren(boton(p.boton, sigue)); pie.firstChild.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      };
+      pie.append(boton('Saltar', sigue, 'plano')); pie.firstChild.style.fontSize = '17px';
+      requestAnimationFrame(() => { pone(falsa.clientWidth * .74, falsa.clientHeight - 58); espera(); });
       return [falsa, pie];
+    },
+    // Pide un dato corto (la dirección de la página). Se puede seguir sin él.
+    dato(p) {
+      const usa = v => { e.r[p.guarda] = v; e.r['hay_' + p.guarda] = v ? 'si' : 'no'; sigue(); };
+      const i = el('input', { type: 'text', inputMode: 'url', id: 'dato', placeholder: p.ejemplo, value: e.r[p.guarda] || '', autocomplete: 'url', autocapitalize: 'none', spellcheck: false });
+      const f = el('form', { noValidate: true, className: 'dato', onsubmit: ev => { ev.preventDefault(); const v = i.value.trim();
+        if (!/^(https?:\/\/)?[^\s.\/]+(\.[^\s.\/]+)+([\/?#]\S*)?$/i.test(v)) { i.setAttribute('aria-invalid', 'true'); i.focus(); return dice('confundido', p.mal); }
+        usa(/^https?:/i.test(v) ? v : 'https://' + v); } },
+        el('label', { htmlFor: 'dato', textContent: p.etiqueta }), i, el('small', { textContent: p.nota }), el('button', { type: 'submit', className: 'boton', textContent: p.boton }));
+      return [f, boton(p.sin, () => usa(''), 'boton dos')];
     },
     elige: p => p.opciones.map(o => {
       const b = boton('', () => { e.r[p.guarda] = o.valor; sigue(); }, 'opcion' + (o.ideal ? ' ideal' : ''));
@@ -59,30 +121,32 @@
     }),
     // Un paso a la vez: se hace, se marca con ✅ y aparece el siguiente.
     paso(p) {
-      const N = p.pasos.length, hechos = el('ol', { className: 'hechos' }), actual = el('div', { className: 'actual' });
+      const N = p.pasos.length, llave = G.pantallas.indexOf(p), hechos = el('ol', { className: 'hechos' }), actual = el('div', { className: 'actual' });
       if (!(e.s < N)) e.s = 0;
       const hecho = (i, frase) => {
         if (i !== e.s) return;                                                 // un doble toque no salta pasos
-        if (i + 1 >= N) return sigue();
+        suena(620 + i * 90); e.h[llave] = Math.max(e.h[llave] || 0, i + 1); if (i + 1 >= N) return sigue();
         e.s = i + 1; guarda(); dibuja(); dice('hallazgo', frase || '¡Bien! Sigue este.');
         actual.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); actual.focus({ preventScroll: true });
       };
       const accion = (x, i) => {
-        const f = [];
+        // Quien vuelve atrás no tiene que descargar ni copiar otra vez
+        const antes = (e.h[llave] || 0) > i, ya = (t, siempre) => { if (siempre || antes) f.push(boton(t, () => hecho(i, x.luego), 'boton dos')); };
+        const base = x.copiar && (x.copiar[e.r.donde] || x.copiar), f = [], texto = base && tx(base) + (x.agrega && e.r[x.agrega] ? ' ' + e.r[x.agrega] : '');
         if (x.copiar) {
-          const corto = x.copiar.length < 200, pre = el('pre', { textContent: x.copiar });
+          const corto = texto.length < 320, pre = el('pre', { textContent: texto });
           const ver = corto ? el('div', { className: 'frase' }, pre) : plegable('Ver el texto (no hace falta leerlo)', pre);
           const b = boton('📋 Copiar', async () => {
-            if (await copia(x.copiar)) return hecho(i, x.luego);
+            if (await copia(texto)) { b.textContent = '✅ Copiado'; b.classList.add('listo'); return setTimeout(hecho, 550, i, x.luego); }
             if (!corto) ver.open = true; dice('confundido', 'Tu navegador no me deja. Cópialo a mano.');
             b.replaceWith(boton('Ya lo copié', () => hecho(i, x.luego)));
           });
-          f.push(...(corto ? [ver, b] : [b, ver]));
+          f.push(...(corto ? [ver, b] : [b])); ya('Ya lo copié'); if (!corto) f.push(ver);
         } else if (x.enlaces) {
           f.push(el('div', { className: 'enlaces' }, ...x.enlaces.map(([t, u]) => el('a', { href: u, target: '_blank', rel: 'noopener', textContent: t, onclick: () => setTimeout(hecho, 400, i, x.luego) }))),
             boton('Ya tengo uno abierto', () => hecho(i, x.luego), 'boton dos'));
         } else if (x.descarga) {
-          f.push(el('a', { className: 'boton', href: x.descarga[1], download: x.descarga[1].startsWith('data:') ? G.id + '.zip' : '', textContent: '⬇️ ' + x.descarga[0], onclick: () => setTimeout(hecho, 400, i, x.luego) }));
+          f.push(el('a', { className: 'boton', href: x.descarga[1], download: x.descarga[1].startsWith('data:') ? G.id + '.zip' : '', textContent: '⬇️ ' + x.descarga[0], onclick: () => setTimeout(hecho, 400, i, x.luego) })); ya(x.ya || 'Ya lo descargué', true);
         } else f.push(boton(x.boton || 'Ya lo hice', () => hecho(i, x.luego)));
         if (x.info) f.push(ayudas(x.info, 'Más info', 'saluda', 'Aquí te lo explico mejor.'));
         return f;
@@ -105,12 +169,13 @@
           boton('No', () => { d.hidden = false; d.open = true; d.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }, 'boton dos')), d];
     },
     final(p) {
+      setTimeout(() => { const q = $('.sello'); if (q) { chispas(q); suena(880); } }, 350);
       const f = [el('div', { className: 'sello', textContent: p.sello })];
       if (p.historia) f.push(el('p', { textContent: p.historia }));
       if (p.casos) f.push(el('div', { className: 'casos' }, ...p.casos.map(([i, t]) => el('figure', {}, el('img', { src: i, alt: t, loading: 'lazy' }), el('figcaption', { textContent: t })))));
       if (p.porque) f.push(plegable(p.porque[0], ...p.porque.slice(1).map(t => el('p', { textContent: t }))));
       if (p.enlaces) f.push(...p.enlaces.map(([t, u]) => el('a', { className: 'boton dos', href: u, target: '_blank', rel: 'noopener', textContent: t })));
-      f.push(boton('Empezar de nuevo', () => { e = { n: 0, s: 0, r: {} }; ir(0); }, 'plano')); return f;
+      f.push(boton('Empezar de nuevo', () => { e = { n: 0, s: 0, r: {}, h: {} }; ir(0); }, 'plano')); return f;
     }
   };
 
@@ -128,6 +193,7 @@
     if (mueve) { scrollTo(0, 0); caja.focus({ preventScroll: true }); }
   }
   $('#figura').innerHTML = window.PERSONAJE;
-  $('#atras').onclick = () => { if (e.s) { e.s--; guarda(); pinta(true); } else ir(e.n - 1); };
+  $('#sonido').onclick = () => { sonido = !sonido; $('#sonido').textContent = sonido ? '🔊' : '🔇'; $('#sonido').setAttribute('aria-pressed', sonido); suena(660); };
+  $('#atras').onclick = () => { if (e.s) { e.s--; guarda(); pinta(true); } else ir(e.n - 1, true); };
   document.title = G.titulo; pinta(false);
 })();

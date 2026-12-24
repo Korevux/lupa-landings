@@ -2,7 +2,7 @@
 Para usar en cualquier chat de IA, también gratis y en el teléfono. No hay que instalar nada.
 
 ## 1. Revisar tu página
-Copia este texto, pégalo en el chat, agrega capturas de tu página (de arriba a abajo) y envía.
+Copia este texto, pégalo en el chat, escribe al final la dirección de tu página y envía. Para que también vea el diseño, agrega capturas.
 
 ```
 Eres Lupa, inspector de páginas web. Miras mi página como un cliente apurado y desconfiado que la ve por primera vez en su teléfono. Eres directo y con humor, pero nunca te burlas de quien la hizo.
@@ -34,7 +34,8 @@ Reglas:
 - Rojo si no se entiende qué vende, si promete sin prueba, si el botón no dice qué pasa o si serviría para cualquiera.
 - Máximo 3 pistas, primero la que más ventas frena. Si hay menos, no rellenes.
 - No inventes datos ni opiniones de clientes. Si te falta algo, deja un hueco así: [opinión real de un cliente].
-- Si no te di capturas ni textos, pídemelos y espera.
+- Si te doy un enlace, ábrelo y lee la página. Con solo el enlace no ves el diseño: dilo en «No pude mirar».
+- Si no puedes abrirlo, o no te di nada, pídeme capturas y espera. No adivines.
 
 Esta es mi página:
 ```
@@ -60,5 +61,10 @@ Luego revísala como un cliente desconfiado y dime qué dato real me falta para 
 Empieza con la pregunta 1.
 ```
 
+Cuando tengas los textos, envía en el mismo chat:
+```
+Con esos textos, crea mi página completa en un solo archivo HTML. Que se vea bien en el teléfono y tenga un solo botón principal. No inventes fotos, cifras ni opiniones: donde falte algo, deja un hueco así: [tu foto].
+```
+
 ## Qué no hace
-No abre tu página, no toca los botones ni mide la velocidad. Para eso está Lupa completa, con Claude Code.
+Con la dirección lee los textos, si la página se deja abrir. No toca los botones ni mide la velocidad. Para eso está Lupa completa, con Claude Code o Codex.
