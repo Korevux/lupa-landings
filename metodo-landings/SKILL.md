@@ -60,6 +60,12 @@ Al entrar en cada etapa, di qué modelo conviene y si hay que cambiar. Lo cambia
 | 3 Material, 5 Construir, 7 Publicar | Sonnet |
 | 1 y 2 Arranque, 3b Idea, 4 Primera pantalla, 6 Revisión | Opus |
 
+## Revisión rápida (lo primero que recibe cualquiera)
+«Pásale la Lupa a mi landing» = agente `auditor-landing`, modo `rapida`, con `model: sonnet` para gastar menos. Tu mensaje final es su respuesta **copiada palabra por palabra**: semáforo, 3 pistas (con «Tu cliente piensa») y «¿Arreglo la primera?». Sin tablas, sin resumir, sin rutas de archivos y sin agregar notas tuyas: quien lee puede ser principiante.
+- Si dice que sí: arregla solo esa, enseña el antes y el después y ofrece la siguiente. Una a la vez. Los huecos `[así]` se preguntan, no se inventan.
+- «Lupa completa», o antes de publicar: modo `completa`, con hoja e informe.
+- No pidas ficha, etapas ni puertas en la rápida.
+
 ## Dos entradas
 - **Crear**: cliente nuevo. Etapas 1 a 7. Empieza siempre por el arranque automático, sin que lo pidan.
 - **Editar**: la landing ya existe. Entrega SIEMPRE dos listas (ver `oportunidades.md`):

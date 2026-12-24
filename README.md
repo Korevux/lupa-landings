@@ -1,39 +1,42 @@
-# 🔍 Lupa: revisa tu landing con criterio, no por gusto
+# 🔍 Lupa: revisa tu página antes que tu cliente
 
-Skill de Claude Code para crear o mejorar landings por etapas, con **Lupa**, un agente que solo revisa: no construye ni modifica. **Es un borrador: úsalo y ajústalo a tu forma de trabajar.**
+Lupa mira tu página como un cliente desconfiado y te dice qué falla, qué piensa él y qué texto poner.
 
-## Qué hace
-1. **Ficha:** aclara a quién le vendes, qué le duele y qué gana.
-2. **Maquetas:** revisa las ideas antes de que elijas.
-3. **Página completa:** dice qué falla, por qué y qué texto poner.
+## 👉 [Abrir la guía (5 minutos, se juega)](https://korevux.github.io/lupa-landings/)
 
-Usa más de 50 criterios (`metodo-landings/auditor/criterios.md`) y muestra de dónde sale cada idea y qué tan fuerte es (`auditor/bases.md`). Algunas fuentes solo se leyeron en resumen; el archivo lo dice.
+| | Necesitas | Qué hace |
+|---|---|---|
+| **Lupa de bolsillo** | Un chat de IA, también gratis | Copias [un texto](lupa-de-bolsillo.md), agregas capturas y te da 3 pistas |
+| **Lupa completa** | Claude Code (con plan de pago) | Además aplica los arreglos y crea páginas desde cero |
 
-## Instalar
-```bash
-git clone https://github.com/Korevux/lupa-landings.git ~/metodo-landings-repo
-mkdir -p ~/.claude/skills ~/.claude/agents
-ln -s ~/metodo-landings-repo/metodo-landings ~/.claude/skills/metodo-landings
-ln -s ~/metodo-landings-repo/metodo-landings/agente/auditor-landing.md ~/.claude/agents/auditor-landing.md
-```
-Abre una sesión nueva de Claude Code.
+## Instalar Lupa completa
+1. [Descarga el zip](https://korevux.github.io/lupa-landings/lupa.zip) y ponlo en la carpeta de tu página.
+2. Abre Claude Code en esa carpeta y escribe: `Descomprime lupa.zip aquí mismo y sigue su INSTALAR.md`
+3. Cierra Claude Code, ábrelo otra vez y escribe: `Pásale la Lupa a la página de práctica`
+
+Si sale 🔴 y encuentra fallas, funciona.
 
 ## Usar
-Di «landing nueva», «mejorar landing» o «pásale la Lupa a mi landing», o escribe `/metodo-landings`.
+- `Pásale la Lupa a mi landing`: semáforo y 3 pistas.
+- `Lupa completa`: el informe con todos los criterios. Pídelo antes de publicar.
+- `Landing nueva`: crea una desde cero, con pocas preguntas.
 
-## Revisión automática en celular y computadora
-Necesita Node y Playwright, instalado en la carpeta del skill para que lo encuentre:
-```bash
-cd ~/metodo-landings-repo/metodo-landings
-npm install --no-save playwright && npx playwright install chromium
-node herramientas/revisar.cjs <url> [carpeta-capturas] [--maqueta]
-```
+## En qué se basa
+Más de 50 criterios (`metodo-landings/auditor/criterios.md`), con el origen de cada idea y su fuerza (`metodo-landings/auditor/bases.md`). Algunas fuentes solo se leyeron en resumen; el archivo lo dice. Dos criterios (C-10 y C-11) vienen de ideas de la skill anti-ai-slop, de Carlos.
 
 ## Qué no es
 No garantiza ventas y no está avalado por expertos: son criterios apoyados en estudios, y muchos piden juicio. La parte legal es una guía de partida, no asesoría legal: verifica las leyes de tu país.
 
-## Consumo
-El agente usa Opus y gasta de tu plan de Claude. Para gastar menos, cambia `model: opus` en `agente/auditor-landing.md`.
+<details><summary>Para quien ya usa git y la terminal</summary>
 
-## Actualizar o volver atrás
-`git pull` trae lo nuevo. `git log` y `git checkout <versión>` para volver.
+**Recibir actualizaciones:** clona el repositorio, copia `metodo-landings` a `~/.claude/skills/` y `metodo-landings/agente/auditor-landing.md` a `~/.claude/agents/`. Para actualizar: `git pull` y copia otra vez.
+
+**Revisión automática en celular y computadora** (Node y Playwright):
+```bash
+cd ~/.claude/skills/metodo-landings
+npm install --no-save playwright && npx playwright install chromium
+node herramientas/revisar.cjs <url> [carpeta-capturas] [--maqueta]
+```
+
+**Consumo:** la revisión rápida usa Sonnet; la completa usa Opus. Se cambia en `model:` de `agente/auditor-landing.md`.
+</details>
