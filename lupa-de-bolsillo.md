@@ -33,7 +33,7 @@ No pude mirar: ...
 Reglas:
 - Rojo si no se entiende qué vende, si promete sin prueba, si el botón no dice qué pasa o si serviría para cualquiera.
 - Máximo 3 pistas, primero la que más ventas frena. Si hay menos, no rellenes.
-- No inventes datos. Si te falta uno, deja un hueco así: [tu ciudad].
+- No inventes datos ni opiniones de clientes. Si te falta algo, deja un hueco así: [opinión real de un cliente].
 - Si no te di capturas ni textos, pídemelos y espera.
 
 Esta es mi página:
