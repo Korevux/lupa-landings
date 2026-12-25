@@ -1,4 +1,22 @@
 /* TODO el contenido de esta guía. El motor no se toca. {donde} se cambia por la herramienta elegida (ver «palabras»). */
+// Los pasos de instalar son iguales con o sin página; solo cambia el segundo.
+const instalar = (tengo, haz, nota, extra) => ({ tipo: 'paso', fase: 'Tu página', solo: { tengo }, emocion: 'saluda',
+  titulo: 'Instala Lupa', inspector: 'Un paso a la vez. Se hace una sola vez.',
+  pasos: [
+    { haz: 'Descarga Lupa', nota: 'No lo abras ni lo muevas. {donde} lo hace por ti.', descarga: ['Descargar', 'lupa.zip'], ya: 'Ya lo descargué', luego: '¡Bien! Déjalo donde se guardó.', info: [
+      ['¿Qué trae el archivo?', 'Las instrucciones de Lupa. No es un programa: las lee {donde}, no tú.'],
+      ['Ya lo abrí y vi muchos archivos', 'No pasa nada. Ciérralos y sigue.'],
+      ['Estoy en el teléfono', 'Esto se hace en la computadora. Envíate el enlace de esta guía y ábrelo allá.']] },
+    { haz, nota, boton: 'Ya está abierto', info: [
+      ['¿Cómo abro {donde} en una carpeta?', 'En VS Code: Archivo, Abrir carpeta. Elige la carpeta y abre {donde} ahí.'], ...extra] },
+    { haz: 'Copia esta frase', copiar: 'Busca lupa.zip en mis Descargas o aquí (quizá ya es una carpeta lupa). Descomprímelo en esta carpeta y sigue su INSTALAR.md', luego: '¡Copiada! Ahora pégala.' },
+    { haz: 'Pégala en {donde}, envía y espera el ✅', boton: 'Me salió el ✅', info: [
+      ['Me pide permiso', 'Es normal: va a copiar los archivos de Lupa. Lee lo que pide y acepta.'],
+      ['No encuentra el archivo', 'Arrastra lupa.zip a la carpeta de tu página y pega la frase otra vez.'],
+      ['Dice que ya existe', 'Ya tenías una versión. Dile: «Guarda una copia y reemplázala».']] },
+    { haz: 'Cierra {donde} y ábrelo otra vez en la misma carpeta', nota: 'Así reconoce a Lupa.', boton: 'Listo, está abierto' }
+  ] });
+
 window.GUIA = {
   id: 'lupa',
   titulo: 'Lupa: revisa tu página antes que tu cliente',
@@ -8,15 +26,15 @@ window.GUIA = {
   palabras: { claude: 'Claude Code', codex: 'Codex' },
   pantallas: [
     { tipo: 'juego', fase: 'Juega', emocion: 'sospecha',
-      titulo: 'Pasa la lupa y atrapa 3 fallas',
-      inspector: 'Arrastra mi lupa. Verás lo que piensa el cliente.',
-      url: 'soluciones-integrales-360', urlMejor: 'tortas-nube-de-azucar', pista: '¿No la ves? Busca donde brilla.', arregla: '¡3 de 3! Ahora mira cómo se arregla.',
+      titulo: 'Toca las 3 frases con borde verde',
+      inspector: 'Esta tortería pierde clientes. Mira por qué.',
+      url: 'nube-de-azucar', avance: ['¡Una! Te faltan 2.', '¡Otra! Te falta 1.', '¡Las 3! Toca el botón amarillo.'], arreglar: '✨ Arreglar las 3 frases', arregla: 'Mira cómo cambian.',
       trozos: [
-        { clase: 'titulo', texto: 'Soluciones innovadoras para ti', mejor: 'Tortas para tu fiesta, listas en 2 días', piensa: 'No entendí qué vendes.', emocion: 'sospecha', inspector: '¿Soluciones de qué? ¿De matemáticas?' },
-        { clase: 'texto', texto: 'Más de 10.000 clientes felices', mejor: 'Mira las tortas de este mes', piensa: '¿Y dónde están?', emocion: 'susto', inspector: '¡Diez mil! Y ni un solo nombre.' },
-        { clase: 'boton-falso', texto: 'Enviar', mejor: 'Pedir por WhatsApp', piensa: '¿Enviar qué? ¿A quién?', emocion: 'hallazgo', inspector: 'Yo no toco botones misteriosos.' }
+        { clase: 'titulo', texto: 'Endulzamos tus mejores momentos', mejor: 'Tortas para tu fiesta, listas en 2 días', piensa: 'No entendí qué vendes.', emocion: 'sospecha', inspector: '¿Endulzar qué? ¿Mi café?' },
+        { clase: 'texto', texto: 'Más de 10.000 clientes felices', mejor: 'Mira fotos de las tortas de este mes', piensa: '¿Y cómo sé que es verdad?', emocion: 'susto', inspector: '¡Diez mil! Y ni una foto.' },
+        { clase: 'boton-falso', texto: 'Enviar', mejor: 'Pedir mi torta por WhatsApp', piensa: '¿Enviar qué? ¿A quién?', emocion: 'hallazgo', inspector: 'Yo no toco botones misteriosos.' }
       ],
-      cierre: 'Eso mismo hago yo con tu página.', boton: 'Revisar la mía' },
+      tituloFin: 'Ahora sí se entiende qué vende', cierre: 'Eso mismo hago yo con tu página.', boton: 'Revisar la mía' },
 
     { tipo: 'elige', fase: 'Elige', guarda: 'donde', emocion: 'saluda',
       titulo: '¿Cuál usas?', inspector: 'Trabajo igual con los dos.',
@@ -37,24 +55,9 @@ window.GUIA = {
 
     /* Los pasos salen de uno en uno: al hacer uno se marca y aparece el siguiente. */
 
-    { tipo: 'paso', fase: 'Tu página', emocion: 'saluda',
-      titulo: 'Instala Lupa', inspector: 'Un paso a la vez. Se hace una sola vez.',
-      pasos: [
-        { haz: 'Descarga Lupa', nota: 'No lo abras ni lo muevas. {donde} lo hace por ti.', descarga: ['Descargar', 'lupa.zip'], ya: 'Ya lo descargué', luego: 'Déjalo donde se guardó.', info: [
-          ['¿Qué trae el archivo?', 'Las instrucciones de Lupa. No es un programa: las lee {donde}, no tú.'],
-          ['Ya lo abrí y vi muchos archivos', 'No pasa nada. Ciérralos y sigue.'],
-          ['Estoy en el teléfono', 'Esto se hace en la computadora. Envíate el enlace de esta guía y ábrelo allá.']] },
-        { haz: 'Abre {donde} en la carpeta de tu página', boton: 'Ya está abierto', info: [
-          ['Todavía no tengo página', 'Crea una carpeta vacía llamada «mi-pagina» y ábrelo ahí.'],
-          ['Mi página está hecha en otra herramienta', 'Usa una carpeta vacía. Lupa la mira por su dirección y te da los textos para pegar.']] },
-        { haz: 'Copia esta frase', copiar: 'Busca lupa.zip en mis Descargas o aquí (quizá ya es una carpeta lupa). Descomprímelo en esta carpeta y sigue su INSTALAR.md', luego: '¡Copiada! Ahora pégala.' },
-        { haz: 'Pégala en {donde}, envía y espera el ✅', boton: 'Me salió el ✅', info: [
-          ['Me pide permiso', 'Es normal: va a copiar los archivos de Lupa. Lee lo que pide y acepta.'],
-          ['No encuentra el archivo', 'Arrastra lupa.zip a la carpeta de tu página y pega la frase otra vez.'],
-          ['Dice que ya existe', 'Ya tenías una versión. Dile: «Guarda una copia y reemplázala».']] },
-        { haz: 'Cierra {donde} y ábrelo otra vez en la misma carpeta', boton: 'Listo, está abierto', info: [
-          ['¿Por qué?', 'Así {donde} reconoce a Lupa.']] }
-      ] },
+    instalar('si', 'Abre {donde} en la carpeta de tu página', 'La que ya tienes, con los archivos de tu página.',
+      [['Mi página está hecha en otra herramienta', 'Usa una carpeta vacía. Lupa mira tu página por su dirección y te da los textos para pegar.']]),
+    instalar('no', 'Crea una carpeta vacía y abre {donde} ahí', 'Llámala «mi-pagina». Ahí se va a guardar tu página.', []),
     { tipo: 'paso', fase: 'Tu página', solo: { tengo: 'si' }, emocion: 'sospecha',
       titulo: 'Revisemos tu página', inspector: 'Ya estoy instalado. ¡A trabajar!',
       pasos: [
@@ -76,7 +79,7 @@ window.GUIA = {
 
     /* Señal: cómo saber que funcionó, con la página propia */
     { tipo: 'senal', fase: 'Tu página', solo: { tengo: 'si' }, emocion: 'sospecha',
-      titulo: '¿Te salió algo así?', inspector: 'Lo que dice entre « » debe estar en tu página.',
+      titulo: '¿Te salió algo así?', texto: 'Lo que sale entre « » debe estar en tu página.', inspector: 'Compara con lo tuyo.',
       muestra: ['🔴 Frénala', '🔍 Pista 1: no dice qué vendes', 'Dice: «lo que está en tu página»', 'Cámbialo por: «un texto mejor»'],
       tropiezo: [
         ['Salió 🟡 o 🟢', 'También vale: encontró poco o nada grave. Toca «Sí».'],
@@ -85,8 +88,8 @@ window.GUIA = {
         ['Respondió otra cosa', 'Cierra {donde}, ábrelo otra vez y pega la frase de nuevo.']
       ] },
     { tipo: 'paso', fase: 'Tu página', solo: { tengo: 'si' }, emocion: 'hallazgo',
-      titulo: '¡Funciona!', inspector: 'La pista 1 es la que más ventas frena.',
-      pasos: [{ haz: 'Responde «sí» en {donde} y arregla la primera', nota: 'Una a la vez, y tú decides.', boton: 'Terminar', info: [
+      titulo: '¡Funciona!', inspector: '¡Vamos por la primera!',
+      pasos: [{ haz: 'Responde «sí» en {donde} y arregla la primera', nota: 'Es la que más ventas frena. Una a la vez, y tú decides.', boton: 'Terminar', info: [
         ['Mi página está hecha en otra herramienta', 'Pídele: «Dame el texto nuevo para pegarlo yo».'],
         ['No me gustó un arreglo', 'Escríbele: «Déjalo como estaba».'],
         ['Ya la voy a publicar', 'Pide «Lupa completa». Tarda más y gasta más de tu plan.']] }] },

@@ -17,6 +17,7 @@ main{flex:1;width:100%;max-width:1040px;margin:0 auto;padding:4px 16px 28px;disp
 .personaje{display:flex;align-items:center;gap:14px}
 #figura{position:relative;flex:0 0 132px;aspect-ratio:1;margin-left:-6px}#figura img{position:absolute;inset:0;width:100%;height:100%}
 #globo{position:relative;background:var(--claro);color:var(--tinta);border-radius:16px;padding:11px 15px;font-weight:700;line-height:1.3}
+#globo.habla{animation:habla .7s}
 #globo:before{content:"";position:absolute;left:-9px;top:50%;margin-top:-9px;border:9px solid transparent;border-left:0;border-right-color:var(--claro)}
 h1{font-size:clamp(29px,7.6vw,44px);line-height:1.08;font-weight:900;letter-spacing:-.02em;text-wrap:balance}
 #pantalla{display:grid;gap:14px;align-content:start}
@@ -24,8 +25,8 @@ h1{font-size:clamp(29px,7.6vw,44px);line-height:1.08;font-weight:900;letter-spac
 .boton{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:58px;padding:12px 20px;border:0;border-radius:16px;background:linear-gradient(#ffdf6b,#ffcb2b);color:var(--tinta);font-weight:800;font-size:20px;text-align:center;text-decoration:none;box-shadow:inset 0 1px 0 #fff8,0 8px 26px #ffd23f3d;transition:transform .12s,box-shadow .2s}
 #pantalla .boton{scroll-margin-bottom:22px}
 /* luz que cruza el botón que toca ahora */
-.actual .boton:not(.dos):not(.listo),#pantalla>div>.boton{position:relative}
-.actual .boton:not(.dos):not(.listo):after,#pantalla>div>.boton:after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(105deg,transparent 42%,#ffffffa6 50%,transparent 58%) 130% 0/300% 100% no-repeat;animation:cruza 3.2s .6s infinite}
+.actual .boton:not(.dos):not(.listo),#pantalla>div>.boton:not(.dos){position:relative}
+.actual .boton:not(.dos):not(.listo):after,#pantalla>div>.boton:not(.dos):after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(105deg,transparent 42%,#ffffffa6 50%,transparent 58%) 130% 0/300% 100% no-repeat;animation:cruza 3.2s .6s infinite}
 .boton:hover{box-shadow:inset 0 1px 0 #fff8,0 8px 34px #ffd23f73}.boton:active{transform:scale(.97)}
 .boton.dos{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #ffffff80}
 .boton.listo{background:var(--verde);box-shadow:0 0 38px #8ff0b58c}
@@ -55,31 +56,38 @@ details pre,.frase pre{white-space:pre-wrap;overflow-wrap:anywhere;font:500 15px
 .dato input{width:100%;min-height:58px;padding:0 18px;border:2px solid #ffffff55;border-radius:14px;background:#0c272d;color:#fff;font:700 20px Figtree,system-ui,sans-serif}
 .dato input::placeholder{color:#9fbcbf}.dato input:focus{outline:none;border-color:var(--amarillo);box-shadow:0 0 0 4px #ffd23f33}.dato input[aria-invalid]{border-color:#ff9d8a}
 /* juego: debajo la página normal (.cara), encima la misma página vista por el cliente (.rayos), recortada por el cristal */
-.falsa{--x:70%;--y:80%;--r:66px;position:relative;border-radius:18px;overflow:hidden;cursor:pointer;box-shadow:0 0 0 1px #ffffff26,0 0 0 7px #0a2429,0 18px 40px #0006;user-select:none;-webkit-user-select:none}
-.cara,.rayos{padding:0 18px 16px}
+.falsa{--x:88%;--y:86%;--r:66px;--k:1;position:relative;border-radius:18px;overflow:hidden;cursor:pointer;box-shadow:0 0 0 1px #ffffff26,0 0 0 7px #0a2429,0 18px 40px #0006;user-select:none;-webkit-user-select:none}
+.falsa.quieta{--r:36px;--k:.55}
+.cara,.rayos{padding:0 18px 26px}
 .cara{background:#fff;color:#1c2b33}
 .rayos{position:absolute;inset:0;background:#06191d linear-gradient(#8ff0b514 1px,transparent 1px) 0 0/100% 14px;color:#8ff0b5;clip-path:circle(var(--r) at var(--x) var(--y));pointer-events:none}
 .falsa .url{display:flex;justify-content:space-between;align-items:center;margin:0 -18px 12px;padding:8px 18px;background:#e8edf0;color:#475761;font-size:14px;font-weight:700}
 .rayos .url{background:#0d2f36;color:#8ff0b5}
 .marca{font-size:16px;color:#12343b}
-.trozo{position:relative;display:block;width:100%;background:none;border:0;padding:6px 0;text-align:left;min-height:48px}
-.trozo i{font-style:normal;display:table;transition:opacity .2s}
-.trozo.titulo i{font-size:clamp(24px,6.4vw,34px);font-weight:900;line-height:1.1;min-height:2.2em;text-wrap:balance}
+.trozo{position:relative;display:block;width:100%;background:none;border:0;padding:9px 0 5px;text-align:left;min-height:48px}
+.trozo i{position:relative;font-style:normal;display:table;border-radius:8px;transition:opacity .2s}
+/* borde verde = aquí se toca. La mano señala una sola: la siguiente */
+.cara .trozo:not(.visto) i{outline:3px dashed #14804a;outline-offset:6px}
+.cara .trozo.sigue i{outline-style:solid;animation:brilla .9s infinite alternate}
+.cara .trozo.sigue i:after{content:"👆";content:"👆"/"";position:absolute;right:6px;top:calc(100% - 4px);z-index:1;font:400 38px/1 system-ui;text-decoration:none;filter:drop-shadow(0 3px 3px #0005);animation:toca .6s infinite alternate ease-in-out;pointer-events:none}
+.trozo.titulo i{font-size:clamp(24px,6.4vw,34px);font-weight:900;line-height:1.1;text-wrap:balance}
 .trozo.boton-falso i{background:#2f6bff;color:#fff;font-weight:800;border-radius:10px;padding:11px 28px}
 .rayos .trozo i{opacity:.34}.rayos .boton-falso i{background:none;color:#8ff0b5;box-shadow:inset 0 0 0 2px}
 .trozo strong{position:absolute;left:0;top:50%;translate:0 -78%;z-index:1;padding:5px 9px;border-radius:9px;background:var(--amarillo);color:var(--tinta);font-size:17px;line-height:1.15;font-weight:900}
 .trozo em{display:block;visibility:hidden;font-style:normal;margin-top:4px;font-size:16px;font-weight:800;line-height:1.3;color:#a33412}
-.trozo.visto em{visibility:visible;animation:salta .3s}.rayos .visto em,.rayos .visto strong{visibility:hidden}
+.trozo.visto em{visibility:visible;animation:salta .3s}.rayos .visto em,.rayos .visto strong,.rayos .voz{visibility:hidden}
+/* lo que dice el personaje, pegado a la frase que se acaba de tocar */
+.voz{display:none;align-items:center;gap:8px;width:fit-content;max-width:100%;margin:6px 0 4px;padding:4px 14px 4px 6px;border-radius:14px;background:var(--amarillo);color:var(--tinta);font-size:17px;line-height:1.25;transform-origin:0 0}
+.voz img{flex:none;width:46px;height:46px}.visto .voz{display:flex;animation:salta .35s .25s both}
 .trozo.visto i{opacity:.5;text-decoration:line-through;text-decoration-color:#d23318;text-decoration-thickness:3px}
-.trozo.brilla i{border-radius:10px;animation:brilla 1s infinite alternate}
-.trozo.sano i{opacity:1;text-decoration:none}.trozo.sano em{visibility:hidden}.trozo.boton-falso.sano i{background:#14804a}
-#lupa{position:absolute;left:0;top:0;width:132px;height:132px;margin:-66px 0 0 -66px;transform:translate(var(--x),var(--y));border-radius:50%;cursor:grab;touch-action:none;z-index:2;border:7px solid var(--amarillo);box-shadow:0 10px 26px #0007,inset 0 0 0 2px #0006,inset 0 0 22px #8ff0b566}
+.arreglando .voz,.arreglando .trozo:not(.sano) em{display:none}.trozo.sano i{opacity:1;text-decoration:none}.trozo.sano em{color:#5b6b74;font-weight:600}.trozo.boton-falso.sano i{background:#14804a}
+#lupa{position:absolute;left:0;top:0;width:132px;height:132px;margin:-66px 0 0 -66px;transform:translate(var(--x),var(--y)) scale(var(--k));border-radius:50%;cursor:grab;touch-action:none;z-index:2;border:7px solid var(--amarillo);box-shadow:0 10px 26px #0007,inset 0 0 0 2px #0006,inset 0 0 22px #8ff0b566}
 #lupa:before{content:"";position:absolute;inset:6px;border-radius:50%;background:radial-gradient(circle at 30% 22%,#ffffff5c,transparent 34%)}
 #lupa:after{content:"";position:absolute;left:103px;top:99px;width:17px;height:52px;border-radius:9px;background:linear-gradient(90deg,#ffe27a,#d9a514);transform:rotate(-45deg);transform-origin:50% 0}
 #lupa i{position:absolute;left:8%;right:8%;top:50%;height:2px;background:#8ff0b5;box-shadow:0 0 12px 3px #8ff0b5;animation:barre 1.5s infinite alternate ease-in-out}
 #lupa.agarrada{cursor:grabbing}#lupa.leyendo{border-color:var(--verde)}#lupa.pum{animation:pum .4s}
 .falsa.suave .rayos{transition:clip-path .4s}.falsa.suave #lupa{transition:transform .4s}
-.falsa.arreglando #lupa,.falsa.arreglando .rayos{opacity:0;transition:opacity .5s;pointer-events:none}
+.falsa.guardada #lupa,.falsa.guardada .rayos,.falsa.arreglando #lupa,.falsa.arreglando .rayos{opacity:0;transition:opacity .5s;pointer-events:none}
 .falsa.arreglando:after{content:"";position:absolute;left:0;right:0;top:0;height:70px;background:linear-gradient(transparent,#8ff0b566);border-bottom:3px solid #35c779;animation:escanea 1s both ease-in-out;pointer-events:none}
 .falsa.lista{box-shadow:0 0 0 3px var(--verde),0 0 44px #8ff0b559}
 /* señal y final */
@@ -105,11 +113,12 @@ details pre,.frase pre{white-space:pre-wrap;overflow-wrap:anywhere;font:500 15px
 @keyframes enciende{from{background:var(--verde);color:var(--tinta)}}
 @keyframes barre{from{top:14%}to{top:84%}}
 @keyframes pum{40%{border-color:#fff;border-width:13px}}
-@keyframes brilla{from{box-shadow:0 0 0 2px #14804a}to{box-shadow:0 0 0 5px #14804a,0 0 26px #35c779}}
+@keyframes brilla{from{outline-color:#14804a}to{outline-color:#35c779;box-shadow:0 0 0 9px #35c77930,0 0 26px 6px #35c77980}}
+@keyframes habla{from{transform:scale(.82)}45%{transform:scale(1.06);box-shadow:0 0 0 6px var(--amarillo)}}
 @keyframes escanea{from{transform:translateY(-70px)}to{transform:translateY(420px)}}
 @keyframes entrapaso{from{transform:translateY(14px);opacity:0}}
 @keyframes salta{from{transform:scale(.7);opacity:0}}
-@keyframes toca{to{transform:translateY(-10px) scale(1.08)}}
+@keyframes toca{to{transform:translateY(9px)}}
 @keyframes late{to{opacity:.72}}
 @keyframes ladea{50%{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
 @keyframes entra{0%{transform:scale(.94,1.05)}45%{transform:scale(1.05,.95)}}

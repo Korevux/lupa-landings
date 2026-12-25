@@ -6,7 +6,7 @@ La persona puede ser nueva: háblale sencillo, hazlo tú y no le pidas escribir 
 | Carpeta de Lupa | `~/.claude/skills/metodo-landings` | `~/.agents/skills/metodo-landings` |
 | Agente | `~/.claude/agents/auditor-landing.md` | No se copia: viene dentro de la carpeta |
 
-1. Busca esta carpeta. Si solo ves un archivo zip, descomprímelo primero en la carpeta actual.
+1. Consigue la carpeta de Lupa. Si te dieron el enlace de GitHub, descarga el repositorio en una carpeta temporal, fuera de la página de la persona (con git; si no hay git, el zip de la rama `main`). Si solo ves un archivo zip, descomprímelo en la carpeta actual.
 2. Mira si ya existen los destinos de tu columna. Si existen, pregunta antes de reemplazarlos y guarda una copia. Si son enlaces, no escribas a través de ellos: avísale y espera.
 3. **Copia** (no enlaces: en Windows suelen fallar) la carpeta `metodo-landings` a su destino. En Claude Code, copia también `metodo-landings/agente/auditor-landing.md` a su destino.
    Antes de copiar, dile en una línea: «Te va a salir un aviso de permiso. Es normal: acéptalo». Pídelo con el aviso, no por texto.

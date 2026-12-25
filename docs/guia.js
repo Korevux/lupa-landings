@@ -5,21 +5,24 @@
   const suena = tono => { if (!sonido) return; try { audio = audio || new AudioContext(); const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime;
     o.type = 'sine'; o.frequency.setValueAtTime(tono, t); o.frequency.exponentialRampToValueAtTime(tono * 1.5, t + .12); g.gain.setValueAtTime(.12, t); g.gain.exponentialRampToValueAtTime(.001, t + .22);
     o.connect(g).connect(audio.destination); o.start(t); o.stop(t + .23); } catch {} };
-  const caja = $('#pantalla'), clave = 'guia3-' + G.id;
+  const caja = $('#pantalla'), clave = 'guia4-' + G.id;
   let e = { n: 0, s: 0, r: {}, h: {} };          // n: pantalla · s: paso dentro de ella · r: respuestas · h: cuántos pasos se hicieron en cada pantalla
   try { const g = JSON.parse(localStorage.getItem(clave)); if (g && g.r && g.h && g.n >= 0) e = g; } catch {}
   const guarda = () => { try { localStorage.setItem(clave, JSON.stringify(e)); } catch {} };
   const lista = () => G.pantallas.filter(p => !p.solo || Object.entries(p.solo).every(([k, v]) => e.r[k] === v));
 
-  // {clave} dentro de un texto se cambia por la respuesta guardada, con su nombre bonito si está en «palabras»
-  const tx = t => String(t).replace(/\{(\w+)\}/g, (_, k) => (G.palabras || {})[e.r[k]] || e.r[k] || '');
+  // Un valor puede cambiar según lo que respondió la persona: { claude: '…', codex: '…' }
+  const va = v => v && typeof v === 'object' && !Array.isArray(v) ? v[Object.values(e.r).find(r => Object.hasOwn(v, r))] : v;
+  // {clave} se cambia por la respuesta guardada, con su nombre bonito si está en «palabras»
+  const tx = t => String(va(t) ?? '').replace(/\{(\w+)\}/g, (_, k) => (G.palabras || {})[e.r[k]] || e.r[k] || '');
   const el = (etq, props = {}, ...hijos) => {
     if (props.textContent != null) props = { ...props, textContent: tx(props.textContent) };
     const x = Object.assign(document.createElement(etq), props);
     x.append(...hijos.filter(h => h != null)); return x;
   };
   const boton = (texto, alTocar, clase = 'boton') => el('button', { type: 'button', className: clase, textContent: texto, onclick: alTocar });
-  const dice = (emocion, texto) => { $('#figura').dataset.emocion = emocion; if (texto) $('#globo').textContent = tx(texto); };
+  const dice = (emocion, texto) => { $('#figura').dataset.emocion = emocion; if (!texto) return;
+    const g = $('#globo'); g.textContent = tx(texto); g.classList.remove('habla'); void g.offsetWidth; g.classList.add('habla'); };   // salta para que se note que habló
   const ir = (n, atras) => { e.n = Math.max(0, Math.min(n, lista().length - 1)); const p = lista()[e.n]; e.s = atras && p.pasos ? p.pasos.length - 1 : 0; guarda(); pinta(true); };
   const sigue = () => ir(e.n + 1);
 
@@ -31,7 +34,7 @@
   }
   const plegable = (titulo, ...dentro) => el('details', {}, el('summary', { textContent: titulo }), ...dentro);
   const ayudas = (pares, titulo = 'Me salió otra cosa', cara = 'confundido', frase = 'Tranquilo, esto tiene arreglo.') => {
-    const d = plegable(titulo, el('dl', {}, ...pares.flatMap(([a, b]) => [el('dt', { textContent: a }), el('dd', { textContent: b })])));
+    const d = plegable(titulo, el('dl', {}, ...va(pares).flatMap(([a, b]) => [el('dt', { textContent: a }), el('dd', { textContent: b })])));
     d.addEventListener('toggle', () => d.open && dice(cara, frase)); return d;
   };
 
@@ -42,51 +45,59 @@
     document.body.append(z); setTimeout(() => z.remove(), 1500); };
 
   const tipos = {
-    // Se arrastra la lupa (o se toca, o se usa el teclado). Dentro del cristal se ve lo que piensa el cliente. No se puede perder.
+    // Se tocan las frases con borde verde, en cualquier orden: una mano señala la siguiente y la lupa va sola. También se puede arrastrar la lupa. No se puede perder.
+    // Lo que piensa el cliente y lo que dice el personaje salen debajo de la frase, donde la persona está mirando.
     juego(p) {
       const pie = el('div'), marca = el('b', { className: 'marca', textContent: `0/${p.trozos.length}` });
       const capa = oculta => {
         const c = el('div', { className: oculta ? 'rayos' : 'cara' }, el('div', { className: 'url' }, el('span', { textContent: p.url })));
-        if (oculta) c.setAttribute('aria-hidden', 'true'); else c.firstChild.append(marca);
+        if (oculta) c.setAttribute('aria-hidden', 'true'); else { c.firstChild.append(marca); c.setAttribute('aria-live', 'polite'); }
         return c;
       };
       const cara = capa(false), rayos = capa(true), lupa = el('div', { id: 'lupa' }, el('i'));
       const trozos = p.trozos.map(t => {
-        const b = el('button', { type: 'button', className: 'trozo ' + t.clase }, el('i', { textContent: t.texto }), el('em', { textContent: '💭 ' + t.piensa }));
-        const r = el('div', { className: 'trozo ' + t.clase }, el('i', { textContent: t.texto }), el('em', { textContent: '💭 ' + t.piensa }), el('strong', { textContent: t.piensa }));
+        const dentro = () => [el('i', { textContent: t.texto }), el('em', { textContent: `💭 Tu cliente: «${t.piensa}»` }),
+          el('span', { className: 'voz' }, el('img', { src: $('#figura .c-' + t.emocion).src, alt: '' }), el('b', { textContent: t.inspector }))];
+        const b = el('button', { type: 'button', className: 'trozo ' + t.clase }, ...dentro());
+        const r = el('div', { className: 'trozo ' + t.clase }, ...dentro(), el('strong', { textContent: t.piensa }));
         cara.append(b); rayos.append(r); return { ...t, b, r, visto: false };
       });
       const falsa = el('div', { className: 'falsa' }, cara, rayos, lupa);
-      let x = 0, y = 0, cerca = null, reloj = 0, ocio = 0, fin = false;
+      let x = 0, y = 0, cerca = null, reloj = 0, vuelve = 0, agarre = null, fin = false;
       const centro = t => { const i = t.b.firstChild; return [i.offsetLeft + t.b.offsetLeft + Math.min(i.offsetWidth, t.b.offsetWidth) / 2, t.b.offsetTop + i.offsetTop + i.offsetHeight / 2]; };
       const pone = (a, b, suave) => {
         x = Math.max(0, Math.min(a, falsa.clientWidth)); y = Math.max(0, Math.min(b, falsa.clientHeight));
         falsa.classList.toggle('suave', !!suave); falsa.style.setProperty('--x', x + 'px'); falsa.style.setProperty('--y', y + 'px');
       };
-      const espera = () => { clearTimeout(ocio); trozos.forEach(t => t.b.classList.remove('brilla'));
-        if (!fin) ocio = setTimeout(() => { const t = trozos.find(t => !t.visto); if (t && falsa.isConnected) { t.b.classList.add('brilla'); dice('sospecha', p.pista); } }, 5000); };
+      const falta = () => trozos.find(t => !t.visto);
+      // La mano señala siempre una sola frase: la siguiente
+      const senala = () => { const f = falta(); trozos.forEach(t => t.b.classList.toggle('sigue', t === f)); };
+      // Terminada la lectura, la lupa se achica y vuelve a su esquina para no tapar los textos
+      const reposa = (suave = true) => { falsa.classList.add('quieta'); pone(falsa.clientWidth - 48, falsa.clientHeight - 50, suave); };
+      const alRato = () => { clearTimeout(vuelve); vuelve = setTimeout(() => { if (agarre) return; reposa(); const f = falta(); if (!f) falsa.classList.add('guardada'); else f.b.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }, 1000); };
+      const despierta = () => { clearTimeout(vuelve); falsa.classList.remove('quieta'); };
       const suelta = () => { clearTimeout(reloj); cerca = null; lupa.classList.remove('leyendo'); };
       const atrapa = t => {
         suelta(); if (t.visto || fin) return; t.visto = true; [t.b, t.r].forEach(q => q.classList.add('visto'));
         const van = trozos.filter(q => q.visto).length; marca.textContent = `${van}/${trozos.length}`;
         lupa.classList.remove('pum'); void lupa.offsetWidth; lupa.classList.add('pum');
-        try { navigator.vibrate && navigator.vibrate(35); } catch {} suena(520 + van * 130); dice(t.emocion, t.inspector); espera();
-        if (van === trozos.length) { fin = true; clearTimeout(ocio); setTimeout(arregla, 1500); }
+        try { navigator.vibrate && navigator.vibrate(35); } catch {} suena(520 + van * 130); dice(t.emocion, p.avance[van - 1]); senala(); alRato();
+        // No se arregla sola: la persona termina de leer y decide cuándo
+        if (van === trozos.length) { fin = true; const b = boton(p.arreglar, () => { b.disabled = true; arregla(); }); pie.replaceChildren(b); setTimeout(() => b.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 1100); }
       };
       // Si la lupa se queda un instante sobre una falla, la lee y la atrapa
       const mira = () => {
         const t = trozos.find(t => { if (t.visto) return false; const [a, b] = centro(t), i = t.b.firstChild; return Math.abs(a - x) < i.offsetWidth / 2 + 14 && Math.abs(b - y) < i.offsetHeight / 2 + 14; });
         if (t === cerca) return; suelta(); if (t) { cerca = t; lupa.classList.add('leyendo'); reloj = setTimeout(atrapa, 600, t); }
       };
-      const lleva = t => { pone(...centro(t), true); espera(); setTimeout(atrapa, 420, t); };
-      let agarre = null;
-      lupa.onpointerdown = ev => { if (fin) return; ev.preventDefault(); lupa.setPointerCapture(ev.pointerId); const c = falsa.getBoundingClientRect(); agarre = [ev.clientX - c.left - x, ev.clientY - c.top - y, false, ev.clientX, ev.clientY]; lupa.classList.add('agarrada'); espera(); };
-      lupa.onpointermove = ev => { if (!agarre || (!agarre[2] && Math.hypot(ev.clientX - agarre[3], ev.clientY - agarre[4]) < 6)) return; agarre[2] = true; const c = falsa.getBoundingClientRect(); pone(ev.clientX - c.left - agarre[0], ev.clientY - c.top - agarre[1]); espera(); mira(); };
-      // Un toque en la propia lupa, sin arrastrarla, también busca la siguiente
-      lupa.onpointerup = () => { const quieta = agarre && !agarre[2]; agarre = null; lupa.classList.remove('agarrada'); const t = trozos.find(t => !t.visto); if (quieta && t && !fin) lleva(t); };
-      lupa.onpointercancel = () => { agarre = null; lupa.classList.remove('agarrada'); };
-      // Tocar también vale: la lupa va sola a esa falla, o a la siguiente si se tocó otra parte
-      falsa.onclick = ev => { if (fin || lupa.contains(ev.target)) return; const t = trozos.find(t => t.b.contains(ev.target) && !t.visto) || trozos.find(t => !t.visto); if (t) lleva(t); };
+      const lleva = t => { despierta(); pone(...centro(t), true); setTimeout(atrapa, 420, t); };
+      lupa.onpointerdown = ev => { if (fin) return; ev.preventDefault(); despierta(); lupa.setPointerCapture(ev.pointerId); const c = falsa.getBoundingClientRect(); agarre = [ev.clientX - c.left - x, ev.clientY - c.top - y, false, ev.clientX, ev.clientY]; lupa.classList.add('agarrada'); };
+      lupa.onpointermove = ev => { if (!agarre || (!agarre[2] && Math.hypot(ev.clientX - agarre[3], ev.clientY - agarre[4]) < 6)) return; agarre[2] = true; const c = falsa.getBoundingClientRect(); pone(ev.clientX - c.left - agarre[0], ev.clientY - c.top - agarre[1]); if (!fin) mira(); };
+      // Un toque en la propia lupa, sin arrastrarla, busca la siguiente
+      lupa.onpointerup = () => { const quieta = agarre && !agarre[2]; agarre = null; lupa.classList.remove('agarrada'); const t = falta(); if (quieta && t) lleva(t); else alRato(); };
+      lupa.onpointercancel = () => { agarre = null; lupa.classList.remove('agarrada'); alRato(); };
+      // Tocar una frase lleva la lupa ahí; tocar otra parte, a la siguiente
+      falsa.onclick = ev => { if (fin || lupa.contains(ev.target)) return; const t = trozos.find(t => t.b.contains(ev.target) && !t.visto) || falta(); if (t) lleva(t); };
       // El texto malo se descifra hasta quedar arreglado
       const descifra = (i, texto) => new Promise(ok => {
         const quieto = matchMedia('(prefers-reduced-motion:reduce)').matches; if (quieto) { i.textContent = texto; return ok(); }
@@ -95,14 +106,15 @@
           if (n >= texto.length) { clearInterval(r); i.textContent = texto; ok(); } }, 38);
       });
       const arregla = async () => {
-        if (!falsa.isConnected) return; falsa.classList.add('arreglando'); dice('hallazgo', p.arregla);
-        await new Promise(r => setTimeout(r, 900)); if (p.urlMejor) cara.querySelector('.url span').textContent = p.urlMejor;
-        for (const t of trozos) { t.b.classList.add('sano'); suena(700); await descifra(t.b.firstChild, t.mejor || t.texto); await new Promise(r => setTimeout(r, 260)); }
-        marca.textContent = '✅'; falsa.classList.add('lista'); suena(1040); chispas(falsa); dice('orgulloso', p.cierre);
+        clearTimeout(vuelve); cara.removeAttribute('aria-live'); falsa.classList.add('arreglando'); dice('hallazgo', p.arregla); falsa.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        await new Promise(r => setTimeout(r, 900));
+        // Cada arreglo queda junto a lo que decía antes, para poder comparar
+        for (const t of trozos) { t.b.classList.add('sano'); t.b.children[1].textContent = 'Antes: ' + t.texto; suena(700); await descifra(t.b.firstChild, t.mejor); await new Promise(r => setTimeout(r, 260)); }
+        marca.textContent = '✅'; falsa.classList.add('lista'); suena(1040); chispas(falsa); dice('orgulloso', p.cierre); if (p.tituloFin) $('h1').textContent = p.tituloFin;
         pie.replaceChildren(boton(p.boton, sigue)); pie.firstChild.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
       };
-      pie.append(boton('Saltar', sigue, 'plano')); pie.firstChild.style.fontSize = '17px';
-      requestAnimationFrame(() => { pone(falsa.clientWidth * .74, falsa.clientHeight - 58); espera(); });
+      pie.append(boton('Saltar', sigue, 'plano')); pie.firstChild.style.fontSize = '17px'; senala();
+      requestAnimationFrame(() => reposa(false));
       return [falsa, pie];
     },
     // Pide un dato corto (la dirección de la página). Se puede seguir sin él.
@@ -132,7 +144,7 @@
       const accion = (x, i) => {
         // Quien vuelve atrás no tiene que descargar ni copiar otra vez
         const antes = (e.h[llave] || 0) > i, ya = (t, siempre) => { if (siempre || antes) f.push(boton(t, () => hecho(i, x.luego), 'boton dos')); };
-        const base = x.copiar && (x.copiar[e.r.donde] || x.copiar), f = [], texto = base && tx(base) + (x.agrega && e.r[x.agrega] ? ' ' + e.r[x.agrega] : '');
+        const base = va(x.copiar), f = [], texto = base && tx(base) + (x.agrega && e.r[x.agrega] ? ' ' + e.r[x.agrega] : '');
         if (x.copiar) {
           const corto = texto.length < 320, pre = el('pre', { textContent: texto });
           const ver = corto ? el('div', { className: 'frase' }, pre) : plegable('Ver el texto (no hace falta leerlo)', pre);
@@ -158,7 +170,7 @@
           const b = boton('', () => { e.s = j; guarda(); dibuja(); }, 'hecho'); b.append(el('span', { textContent: '✅ ' + h.haz }), el('u', { textContent: 'Repetir' })); return el('li', {}, b);
         }));
         actual.replaceChildren(...(N > 1 ? [el('p', { className: 'cuenta', textContent: `Paso ${i + 1} de ${N}` })] : []),
-          el('h2', { textContent: x.haz }), ...(x.nota ? [el('p', { className: 'nota', textContent: x.nota })] : []), ...accion(x, i));
+          el('h2', { textContent: x.haz }), ...(va(x.nota) ? [el('p', { className: 'nota', textContent: x.nota })] : []), ...accion(x, i));
       };
       actual.tabIndex = -1; dibuja(); return [hechos, actual];
     },
