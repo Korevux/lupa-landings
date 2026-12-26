@@ -11,5 +11,6 @@ Vacío = [PENDIENTE]. No inventar.
 - Qué datos pide a las personas:
 - Herramientas que usan esos datos (hosting, analítica, correo, pagos, chat…):
 - Cuánto tiempo guarda cada dato:
-- País:
+- País del negocio:
+- Países a los que vende:
 - Cobra en línea (sí/no) · Datos delicados (sí/no)

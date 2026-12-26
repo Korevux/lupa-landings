@@ -27,8 +27,7 @@ Si falta un dato del negocio, lo pregunta; no lo inventa.
 ## 2. Copy
 | C-04 | Sin frases de plantilla IA | AUTO | Probado |
 | C-05 | Titular ≤ 10 palabras, con resultado | AUTO | Probado |
-| C-10 | **Sobra:** si se quita una frase o un elemento y no se pierde información, confianza ni ritmo, se quita. Prueba: citar lo que sobra. Idea tomada de la skill anti-ai-slop (Carlos) | JUICIO | Aprobado |
-| C-11 | **La voz del negocio:** los textos propuestos respetan cómo habla (tú, vos o usted, tono, humor, palabras de su zona). Prueba: comparar con sus mensajes o redes; si no hay muestras, se dice. Idea tomada de la skill anti-ai-slop (Carlos) | JUICIO | Aprobado |
+| C-12 ★ | **Habla como su país:** la página trata al comprador como se trata en su país (tú, vos, usted), con las palabras, la moneda y las formas de pago que él usa, y el tono que pide el negocio. Prueba: citar la palabra, el precio o el pago que un comprador de ese país no usaría, y poner el suyo. Si no se sabe a qué país vende, se pregunta | JUICIO | Aprobado |
 | P2 ★ | Beneficio y transformación, no solo funciones; lenguaje simple | JUICIO | Probado |
 
 ## 3. Venta y conversión («capacidad de venta»)

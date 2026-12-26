@@ -1,6 +1,6 @@
 ---
 name: metodo-landings
-description: Método Korevux para crear o editar landings de clientes por etapas, con pocas preguntas, 3 confirmaciones y revisión automática. Usar cuando el usuario diga "landing nueva", "crear landing", "landing para un cliente", "editar landing", "mejorar landing", "auditar landing", "pásale la Lupa", "método de landings" o /metodo-landings. No usar para apps completas.
+description: Método Korevux para crear o editar landings de clientes por etapas, con pocas preguntas, 3 confirmaciones y revisión automática. Usar cuando el usuario diga "landing nueva", "crear landing", "landing para un cliente", "editar landing", "mejorar landing", "auditar landing", "pásale la Lupa", "prepara mis páginas legales", "aviso legal", "política de privacidad", "método de landings" o /metodo-landings. No usar para apps completas.
 ---
 
 # Método Korevux de landings (borrador)
@@ -38,7 +38,7 @@ Sin esperar a que lo pida, en este orden:
 
 ## Circuito automático del auditor
 Se hace seguido, sin preguntar entre pasos:
-1. `herramientas/revisar.cjs <url> [carpeta] [--maqueta]`: corrige lo que falle hasta 0 fallas. Lo que mide el script no lo repite ningún modelo.
+1. `herramientas/revisar.cjs <url> [carpeta] [--maqueta]`: corrige lo que falle hasta 0 fallas. Si dice que falta Playwright, sáltalo, dilo en una línea y no instales nada sin preguntar; revisa a mano lo que puedas y lo demás es NO SE PUDO COMPROBAR. Lo que mide el script no lo repite ningún modelo.
 2. Lupa (agente `auditor-landing`) con la salida del script y el modo: `maqueta` (las tres en una sola pasada), `completa` (etapas 4 y 6) o `recheck`.
 3. Corrige todo lo que bloquea y lo que tenga arreglo seguro. Pasa el modo `recheck`: solo los NO CUMPLE y lo que cambió, nunca la hoja entera otra vez.
 4. Máximo 2 vueltas. Si algo sigue bloqueando, se le dice al usuario con una recomendación.
@@ -110,7 +110,9 @@ Una hoja por etapa: `01-ficha.md` (incluye el mensaje), `03-material.md`, `hoja-
 Lee `nunca-mas.md` antes de escribir textos (etapa 2) y antes de revisar (etapa 6). Si el usuario corrige algo que vale para todos los clientes, añádelo allí con fecha.
 
 ## Legal
-Módulo en `legal/LEGAL.md` (basado en la guía «Tu web en regla»): léelo en las etapas 5 y 6, no antes.
+Módulo en `legal/LEGAL.md` (basado en la guía «Tu web en regla»).
+- **Suelto:** «Prepara mis páginas legales», o si piden aviso legal o privacidad para una página que ya existe: lee ese archivo y sigue solo su «Pedido suelto». Nada de etapas, hojas ni puertas.
+- **Dentro de una landing:** se prepara solo en la etapa 5, para que salga lista. Trae la base legal de 6 países con enlace oficial.
 
 ## Al terminar cada landing (5 minutos)
 Qué se corrigió, qué funcionó (clics, prueba de 5 segundos) y qué cambia en este método. Anótalo en `CAMBIOS.md` y ajusta el archivo de la etapa.

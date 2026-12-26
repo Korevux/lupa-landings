@@ -11,4 +11,6 @@ antes de crear, el auditor deja claro a quién se le habla, su dolor y qué se v
 6. **Muestra el plan en una pantalla** (`ExitPlanMode`): a quién, dolor, qué vendo, qué compra de verdad, qué gana, título, botón, con qué juega, orden y modelos por paso.
 7. Con el sí: guarda `01-ficha.md` y `estado.md`, y sigue directo a material y 3 maquetas. No hay otra confirmación hasta elegir maqueta.
 
+**Legal desde aquí:** anota en `01-ficha.md` el país del negocio y a qué países vende. Con eso, las páginas legales salen solas en la etapa 5.
+
 Si falta material (fotos, logo), sigue con un hueco marcado y avisa en una línea. Si no hay prueba real, dilo: cambia el mensaje.

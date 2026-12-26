@@ -17,11 +17,12 @@ Si sale un semáforo y las pistas citan textos de tu página, funciona. ¿Quiere
 - `Pásale la Lupa a mi landing`: semáforo y 3 pistas.
 - `Lupa completa`: el informe con todos los criterios. Pídelo antes de publicar.
 - `Landing nueva`: crea una desde cero, con pocas preguntas.
+- `Prepara mis páginas legales`: mira tu página, te pregunta lo que falta y escribe los borradores (aviso legal, privacidad, términos, cookies y, si cobras en línea, venta y devoluciones), con la ley en que se apoya cada uno y su enlace oficial. Trae Argentina, Chile, Colombia, España, México y Venezuela; en otro país, la busca. Tú los lees y decides.
 
 En Codex, si no la reconoce, empieza con `$metodo-landings`.
 
 ## En qué se basa
-Más de 50 criterios (`metodo-landings/auditor/criterios.md`), con el origen de cada idea y su fuerza (`metodo-landings/auditor/bases.md`). Algunas fuentes solo se leyeron en resumen; el archivo lo dice. Dos criterios (C-10 y C-11) vienen de ideas de la skill anti-ai-slop, de Carlos.
+Más de 50 criterios (`metodo-landings/auditor/criterios.md`), con el origen de cada idea y su fuerza (`metodo-landings/auditor/bases.md`). Algunas fuentes solo se leyeron en resumen; el archivo lo dice.
 
 ## Qué no es
 No garantiza ventas y no está avalado por expertos: son criterios apoyados en estudios, y muchos piden juicio. La parte legal es una guía de partida, no asesoría legal: verifica las leyes de tu país.
