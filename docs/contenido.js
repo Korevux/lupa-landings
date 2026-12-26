@@ -1,19 +1,30 @@
 /* TODO el contenido de esta guía. El motor no se toca. {donde} se cambia por la herramienta elegida (ver «palabras»). */
 // Cómo se abre cada una en VS Code, según su ayuda oficial: code.claude.com/docs/es/vs-code y learn.chatgpt.com/docs/codex/ide
+const LISTO = {
+  claude: [
+    ['¿Dónde está «Extensiones»?', 'A la izquierda, el ícono de los cuadritos. Busca ahí «Claude Code».'],
+    ['Quiero verlo paso a paso', 'La guía oficial lo explica en español.', 'https://code.claude.com/docs/es/vs-code'],
+    ['Uso la terminal', 'También vale. Toca «Ya lo tengo» y sigue.']],
+  codex: [
+    ['¿Dónde está «Extensiones»?', 'A la izquierda, el ícono de los cuadritos. Busca ahí «Codex».'],
+    ['Quiero verlo paso a paso', 'La guía oficial lo explica, en inglés.', 'https://learn.chatgpt.com/docs/codex/ide'],
+    ['Uso la terminal', 'También vale. Toca «Ya lo tengo» y sigue.']]
+};
 const ABRIR = {
   claude: [
     ['No veo el destello naranja', 'Sale solo con un archivo abierto. Crea uno: Archivo, Nuevo archivo de texto.'],
-    ['Uso la terminal', 'También vale: entra en la carpeta y escribe «claude».'],
-    ['Todavía no lo tengo instalado', 'Sigue la guía oficial, en español, y vuelve aquí.', 'https://code.claude.com/docs/es/quickstart']],
+    ['Me pide iniciar sesión', 'Toca «Claude.ai subscription» y entra con tu cuenta de Claude.'],
+    ['Uso la terminal', 'También vale: entra en la carpeta y escribe «claude».']],
   codex: [
     ['No veo el ícono', 'Pulsa Ctrl+Mayús+P (en Mac, Cmd+Mayús+P) y escribe «Codex: Open Codex Sidebar».'],
-    ['Uso la terminal', 'También vale: entra en la carpeta y escribe «codex».'],
-    ['Todavía no lo tengo instalado', 'Sigue la guía oficial (está en inglés) y vuelve aquí.', 'https://learn.chatgpt.com/docs/quickstart']]
+    ['Me pide iniciar sesión', 'Entra con tu cuenta de ChatGPT.'],
+    ['Uso la terminal', 'También vale: entra en la carpeta y escribe «codex».']]
 };
-// Los pasos de instalar son iguales con o sin página; solo cambia el segundo.
+// Los pasos de instalar son iguales con o sin página; solo cambia el tercero.
 const instalar = (tengo, haz, nota, extra) => ({ tipo: 'paso', fase: 'Tu página', solo: { tengo }, emocion: 'saluda',
   titulo: 'Instala Lupa', inspector: 'Un paso a la vez. Se hace una sola vez.',
   pasos: [
+    { haz: 'Ten listo VS Code', nota: { claude: 'Es un programa gratis. Ábrelo, entra en Extensiones e instala «Claude Code», de Anthropic.', codex: 'Es un programa gratis. Ábrelo, entra en Extensiones e instala «Codex», de OpenAI.' }, boton: 'Ya lo tengo', luego: '¡Bien! Ahora descárgame.', ver: [['Descargar VS Code', 'https://code.visualstudio.com/download']], info: LISTO },
     { haz: 'Descarga Lupa', nota: 'No lo abras ni lo muevas. {donde} lo hace por ti.', descarga: ['Descargar', 'lupa.zip'], ya: 'Ya lo descargué', luego: '¡Bien! Déjalo donde se guardó.', info: [
       ['¿Qué trae el archivo?', 'Las instrucciones de Lupa. No es un programa: las lee {donde}, no tú.'],
       ['Ya lo abrí y vi muchos archivos', 'No pasa nada. Ciérralos y sigue.'],
@@ -135,8 +146,8 @@ window.GUIA = {
     { tipo: 'caso', fase: 'Juega', emocion: 'susto',
       titulo: 'A mi propia idea le dijo «No pasa»', inspector: 'Ni a quien me creó le perdono una.',
       texto: 'Había ganado una votación, pero parecía plantilla. La rehíce con Lupa y hoy está publicada.',
-      // La misma sección en las dos: la maqueta votada y atentify.com el 2026-12-26,
-      casos: [['img/antes.webp', 'Antes: solo se mira'], ['img/despues.webp', 'Después: se toca']],
+      // La misma parte en las dos, los pedidos de hoy: la maqueta votada y atentify.com el 2026-12-26,
+      casos: [['img/antes.webp', 'Antes: solo miras'], ['img/despues.webp', 'Después: tú confirmas']],
       boton: 'Quiero la mía', enlaces: [['Ver la página real', 'https://atentify.com']] },
 
     { tipo: 'elige', fase: 'Elige', guarda: 'tengo', emocion: 'saluda',
@@ -151,8 +162,9 @@ window.GUIA = {
         { valor: 'claude', ideal: true, texto: 'Claude Code', sub: 'Con tu plan Claude Pro, en la computadora.' },
         { valor: 'codex', texto: 'Codex', sub: 'Con tu plan de ChatGPT, en la computadora.' }
       ], info: ['Todavía no tengo ninguno', [
-        ['Pago Claude Pro', 'Instala Claude Code con su guía oficial, en español. Luego vuelve aquí.', 'https://code.claude.com/docs/es/quickstart'],
-        ['Pago ChatGPT', 'Instala Codex con su guía oficial (está en inglés). Luego vuelve aquí.', 'https://learn.chatgpt.com/docs/quickstart']]] },
+        ['Pago Claude Pro', 'Elige Claude Code. En el paso que sigue te digo cómo instalarlo.'],
+        ['Pago ChatGPT', 'Elige Codex. En el paso que sigue te digo cómo instalarlo.'],
+        ['No pago ninguno', 'Necesitas uno de los dos: Lupa trabaja dentro de ellos.']]] },
     { tipo: 'dato', fase: 'Elige', solo: { tengo: 'si' }, guarda: 'url', emocion: 'sospecha',
       titulo: '¿Cuál es su dirección?', inspector: 'La voy a mirar como un cliente apurado.',
       etiqueta: 'Dirección de tu página', ejemplo: 'mipagina.com', nota: 'Solo se guarda en tu navegador.', boton: 'Seguir', sin: 'No está en internet',

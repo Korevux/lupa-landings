@@ -132,7 +132,7 @@
     construye(p) {
       const r = {}, hoja = el('div', { className: 'boceto' }), voz = el('span'), zona = el('div', { className: 'pregunta' });
       const checks = el('ol', { className: 'checks' }, ...p.revisa.map(t => el('li', { textContent: t })));
-      const obra = el('div', { className: 'obra' }, checks, hoja, voz), salta = boton('Saltar', sigue, 'plano'); let i = 0;
+      const obra = el('div', { className: 'obra' }, checks, hoja, voz), salta = boton('Saltar', sigue, 'plano'), tramo = el('div', { className: 'tramo' }); let i = 0;
       hoja.setAttribute('aria-live', 'polite'); hoja.innerHTML = p.plano(r);
       const habla = (emocion, texto) => { voz.className = 'voz'; voz.replaceChildren(el('img', { src: $('#figura .c-' + emocion).src, alt: '' }), el('b', { textContent: texto })); void voz.offsetWidth; voz.className = 'voz ya'; };
       const pregunta = () => { const q = p.preguntas[i];
@@ -149,10 +149,11 @@
         await new Promise(ok => setTimeout(ok, 1500)); if (!obra.isConnected) return;
         obra.classList.remove('levanta'); obra.classList.add('lista'); hoja.removeAttribute('aria-live'); hoja.className = 'pagina'; hoja.innerHTML = p.pagina(r); p.vive(hoja, r);
         checks.lastChild.className = 'ok'; (hoja.querySelector('[data-sello]') || hoja).append(el('b', { className: 'pasa', textContent: p.sello })); $('h1').textContent = p.tituloFin; suena(1040); chispas(hoja); dice('orgulloso', p.cierre);
-        zona.replaceChildren(el('p', { className: 'nota', textContent: p.nota }), boton(p.boton, sigue)); $('h1').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        zona.replaceChildren(el('p', { className: 'nota', textContent: p.nota })); tramo.append(boton(p.boton, sigue, 'boton fijo'));   // siempre a la vista, aunque la página sea larga
+        $('h1').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
       };
       salta.style.fontSize = '17px'; pregunta();
-      return [obra, zona, salta];
+      tramo.append(obra, zona, salta); return [tramo];
     },
     // Un caso real: antes, después y dónde verlo
     caso: p => [casos(p), boton(p.boton, sigue), ...enlaces(p)],
@@ -198,7 +199,7 @@
             boton('Ya tengo uno abierto', () => hecho(i, x.luego), 'boton dos'));
         } else if (x.descarga) {
           f.push(el('a', { className: 'boton i-bajar', href: x.descarga[1], download: x.descarga[1].startsWith('data:') ? G.id + '.zip' : '', textContent: x.descarga[0], onclick: () => setTimeout(hecho, 400, i, x.luego) })); ya(x.ya || 'Ya lo descargué', true);
-        } else f.push(boton(x.boton || 'Ya lo hice', () => hecho(i, x.luego)));
+        } else f.push(boton(x.boton || 'Ya lo hice', () => hecho(i, x.luego)), ...enlaces({ enlaces: x.ver }));   // «ver»: enlaces que ayudan sin dar el paso por hecho
         if (x.info) f.push(ayudas(x.info, 'Más info', 'saluda', 'Aquí te lo explico mejor.'));
         return f;
       };

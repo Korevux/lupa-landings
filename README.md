@@ -6,6 +6,8 @@ Lupa mira tu página como un cliente desconfiado y te dice qué falla, qué pien
 
 Necesitas Claude Code (con Claude Pro) o Codex (con tu plan de ChatGPT), en la computadora. Lupa es gratis.
 
+Se usan dentro de [VS Code](https://code.visualstudio.com/download), que también es gratis: ábrelo, entra en Extensiones e instala «Claude Code», de Anthropic, o «Codex», de OpenAI. Paso a paso: [Claude Code](https://code.claude.com/docs/es/vs-code) (en español) y [Codex](https://learn.chatgpt.com/docs/codex/ide) (en inglés).
+
 ## Instalar
 1. [Descarga el zip](https://korevux.github.io/lupa-landings/lupa.zip). No lo abras ni lo muevas.
 2. En VS Code, abre la carpeta de tu página (o una vacía, si no tienes o la hiciste en otra herramienta). Abre ahí Claude Code o Codex y escribe: `Busca lupa.zip en mis Descargas o aquí (quizá ya es una carpeta lupa). Descomprímelo en esta carpeta y sigue su INSTALAR.md`

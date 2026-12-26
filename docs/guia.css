@@ -131,6 +131,7 @@ details pre,.frase pre{white-space:pre-wrap;overflow-wrap:anywhere;font:500 15px
 .boceto .nuevo{animation:escrito .8s both}
 .hueco{margin-top:12px;padding:12px;border:2px dashed #ffffff8c;border-radius:12px;text-align:center;font-size:15px;font-weight:700}
 .obra .voz{margin:10px 12px 12px}.voz.ya{display:flex;animation:salta .35s .25s both}
+.tramo{display:flex;flex-direction:column;gap:14px}#pantalla>.tramo>.boton.fijo{position:sticky;bottom:12px;z-index:6;flex:none}.tramo>.plano{align-self:flex-start}
 .pregunta{display:grid;gap:12px;scroll-margin-bottom:14px}.tres{display:grid;gap:9px}
 .ficha{min-height:54px;padding:10px 16px;border:0;border-radius:14px;background:var(--vidrio);color:#fff;font-weight:800;font-size:18px;line-height:1.2;text-align:left;box-shadow:inset 0 0 0 1.5px #ffffff47,inset 0 2px 0 #ffffff24,0 10px 26px #0007;transition:transform .14s,box-shadow .2s}.ficha:hover{transform:translateY(-2px);box-shadow:inset 0 0 0 2px var(--verde),0 12px 30px #35c77933}.ficha:active{transform:scale(.97)}
 .tres.dibujos{grid-template-columns:repeat(3,1fr)}.dibujos .ficha{padding:4px 6px 14px;text-align:center;font-size:15px;display:grid;align-content:start;gap:2px;background:radial-gradient(90% 60% at 50% 42%,#2c5a60,#0b1d22)}.dibujos img{width:100%;height:auto;aspect-ratio:1/.9;object-fit:contain;filter:drop-shadow(0 10px 12px #0008)}
@@ -156,8 +157,8 @@ details pre,.frase pre{white-space:pre-wrap;overflow-wrap:anywhere;font:500 15px
 .chat p:first-child{font-size:23px;font-weight:900}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .sello{justify-self:center;color:#14804a;background:var(--claro);border:7px solid;border-radius:16px;padding:6px 22px;font-size:clamp(28px,8vw,42px);font-weight:900;transform:rotate(-5deg);animation:sella .4s .2s both}
-.casos{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:calc(57vh + 12px)}   /* en laptop, las fotos dejan ver el botón */
-.casos figure{position:relative}.casos img{display:block;width:100%;height:auto;aspect-ratio:5/8;object-fit:cover;object-position:top;border-radius:14px}
+.casos{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:calc(76vh + 12px)}   /* en laptop, las fotos dejan ver el botón */
+.casos figure{position:relative}.casos img{display:block;width:100%;height:auto;aspect-ratio:328/372;object-fit:cover;object-position:top;border-radius:14px}
 .casos figcaption{font-weight:800;padding-top:6px}
 /* cada pantalla se abre como un lente, desde donde se tocó */
 ::view-transition-old(root){animation:none;mix-blend-mode:normal}::view-transition-new(root){animation:lente .62s cubic-bezier(.5,0,.2,1);mix-blend-mode:normal}
@@ -202,6 +203,7 @@ details pre,.frase pre{white-space:pre-wrap;overflow-wrap:anywhere;font:500 15px
   #globo{text-align:center;font-size:20px}
   #globo:before{left:50%;top:auto;bottom:-10px;margin:0 0 0 -9px;border:10px solid transparent;border-bottom:0;border-top-color:var(--claro)}
   #pantalla{max-width:600px}
+  #pantalla>.tramo>.boton.fijo{align-self:flex-end;width:auto;padding-inline:44px}   /* a un lado: no tapa lo que se toca */
   .tres:not(.dibujos){grid-template-columns:repeat(3,1fr)}.tres:not(.dibujos) .ficha{text-align:center;min-height:66px;padding:10px}
 }
 @media(prefers-reduced-motion:reduce){.chispas{display:none}*,*:before,*:after{animation:none!important;transition:none!important}}
