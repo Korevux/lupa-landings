@@ -2,16 +2,16 @@
 
 Lupa mira tu página como un cliente desconfiado y te dice qué falla, qué piensa él y qué texto poner.
 
-## 👉 [Abrir la guía (5 minutos, se juega)](https://korevux.github.io/lupa-landings/)
+## 👉 [Abrir la guía (se juega)](https://korevux.github.io/lupa-landings/)
 
 Necesitas Claude Code (con Claude Pro) o Codex (con tu plan de ChatGPT), en la computadora. Lupa es gratis.
 
 ## Instalar
 1. [Descarga el zip](https://korevux.github.io/lupa-landings/lupa.zip). No lo abras ni lo muevas.
-2. Abre Claude Code o Codex en la carpeta de tu página y escribe: `Busca lupa.zip en mis Descargas o aquí (quizá ya es una carpeta lupa). Descomprímelo en esta carpeta y sigue su INSTALAR.md`
-3. Ciérralo, ábrelo otra vez en la misma carpeta y escribe: `Pásale la Lupa a mi landing` y la dirección de tu página (o `Landing nueva`, si todavía no tienes)
+2. En VS Code, abre la carpeta de tu página (o una vacía, si no tienes o la hiciste en otra herramienta). Abre ahí Claude Code o Codex y escribe: `Busca lupa.zip en mis Descargas o aquí (quizá ya es una carpeta lupa). Descomprímelo en esta carpeta y sigue su INSTALAR.md`
+3. Cuando salga ✅, cierra VS Code, ábrelo otra vez en la misma carpeta y escribe: `Pásale la Lupa a mi landing` y la dirección de tu página (o `Landing nueva`, si todavía no tienes)
 
-Si sale un semáforo y las pistas citan textos de tu página, funciona. ¿Quieres practicar antes? [`practica/index.html`](practica/index.html) es una tortería inventada con 3 fallas.
+**¿Funcionó?** Cada pista copia un texto de tu página después de «Dice». Búscalo: si está ahí, Lupa la leyó. ¿Quieres practicar antes? [`practica/index.html`](practica/index.html) es una inmobiliaria inventada con 3 fallas.
 
 ## Usar
 - `Pásale la Lupa a mi landing`: semáforo y 3 pistas.
@@ -22,7 +22,7 @@ Si sale un semáforo y las pistas citan textos de tu página, funciona. ¿Quiere
 En Codex, si no la reconoce, empieza con `$metodo-landings`.
 
 ## En qué se basa
-Más de 50 criterios (`metodo-landings/auditor/criterios.md`), con el origen de cada idea y su fuerza (`metodo-landings/auditor/bases.md`). Algunas fuentes solo se leyeron en resumen; el archivo lo dice.
+Más de 50 criterios (`metodo-landings/auditor/criterios.md`). Los principales dicen en qué estudio se apoyan y qué tan fuerte es la prueba (`metodo-landings/auditor/bases.md`). Algunas fuentes solo se leyeron en resumen; el archivo lo dice.
 
 ## Qué no es
 No garantiza ventas y no está avalado por expertos: son criterios apoyados en estudios, y muchos piden juicio. La parte legal es una guía de partida, no asesoría legal: verifica las leyes de tu país.

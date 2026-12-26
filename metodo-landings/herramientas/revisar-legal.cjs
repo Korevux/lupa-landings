@@ -8,7 +8,7 @@ const low = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 const out = []; const ver = (nivel, que, txt) => out.push(`${nivel.padEnd(6)} ${que}: «${String(txt).trim().slice(0, 90)}»`);
 const todos = (re) => [...new Set((t.match(re) || []).map((x) => x.trim()))];
 // 1. Huecos
-[[/\[PENDIENTE[^\]\n]{0,80}\]/g, 'Dato faltante'], [/\[VERIFICAR[^\]\n]{0,80}\]/g, 'Sin verificar'], [/\{\{[^}\n]{1,80}\}\}/g, 'Hueco con llaves'],
+[[/\[PENDIENTE[^\]\n]{0,400}\]/g, 'Dato faltante'], [/\[VERIFICAR[^\]\n]{0,400}\]/g, 'Sin verificar'], [/\{\{[^}\n]{1,80}\}\}/g, 'Hueco con llaves'],
  [/_{4,}/g, 'Línea para rellenar'], [/\bX{3,}\b/g, 'Relleno'], [/lorem\s+ipsum/gi, 'Texto de relleno'], [/\bpor completar\b/gi, 'Sin completar'],
  [/\b(?:TUDOMINIO|TUWEB|TU[ -]?(?:EMPRESA|NEGOCIO|NOMBRE|CORREO|PA[IÍ]S))\b/g, 'Marcador de plantilla'],
  [/example\.(?:com|org|net)|ejemplo\.(?:com|es)|nombre@|correo@/gi, 'Dato de ejemplo']].forEach(([re, n]) => todos(re).forEach((x) => ver('HUECO', n, x)));
@@ -20,11 +20,11 @@ const LEY = /\b(?:RGPD|GDPR|CCPA|LSSI(?:-CE)?|LOPDGDD)\b|\b[Ll]ey\s+(?:(?:orgán
 const AUT = /\b(?:[Aa]gencia|[Aa]utoridad|[Ss]uperintendencia|[Cc]omisi[óo]n|[Ii]nstituto|[Dd]efensor[ií]a|[Pp]rocuradur[ií]a|[Mm]inisterio)\s+(?:[A-ZÁÉÍÓÚÑ][\wÁÉÍÓÚÜÑáéíóúüñ]*\s*(?:de\s+|del\s+|la\s+|el\s+|y\s+|para\s+)?){1,6}/g;
 const ART = /\b[Aa]rt(?:[íi]culos?|\.)\s*\d+(?:[.\-]\d+)*/g;
 const SKIP = /\b(?:[Ll]ey|[Rr]eglamento|[Dd]ecreto)\s+(?:aplicables?|vigentes?|pertinentes?|correspondientes?|de\s+(?:mi|tu)\s+pa|del\s+pa|que\s+(?:corresponda|aplique)|local)\b/i;
-const enPais = (x) => { const w = low(x).split(/\W+/).filter((p) => p.length > 4); return pais && w.length && w.filter((p) => low(pais).includes(p)).length >= Math.ceil(w.length * 0.6); };
+const enPais = (x) => { const w = low(x).split(/\W+/).filter((p) => p.length > 4 || /^\d{3,}$/.test(p)); return pais && w.length && w.filter((p) => low(pais).includes(p)).length >= Math.ceil(w.length * 0.6); };
 [[LEY, 'Ley no listada en el país'], [AUT, 'Autoridad no listada en el país'], [ART, 'Artículo citado']].forEach(([re, n]) => todos(re).filter((x) => !SKIP.test(x)).forEach((x) => { if (n === 'Artículo citado' || !enPais(x)) ver('LEY', n + (n === 'Artículo citado' ? ' (verificar en fuente oficial)' : ''), x); }));
 // 4. Promesas de seguridad y datos fuera del país
 todos(/\b(?:ISO(?:\/IEC)?\s?27001|ISO\s?9001|SOC\s?2|AES[- ]?\d+|TLS\s?\d(?:\.\d)?|SSL|2FA|cifrad\w*|encriptaci[oó]n|cortafuegos|copias? de seguridad(?: diarias| automáticas)?|auditor[ií]as (?:de seguridad|peri[oó]dicas))\b/gi).forEach((x) => ver('PROMETE', 'Medida de seguridad: ¿de verdad la tienes?', x));
-todos(/\b(?:Estados Unidos|EE\.?\s?UU\.?|USA|pa[ií]s(?:es)? tercero\w*|transferencias? internacionales)\b/gi).forEach((x) => ver('REVISA', 'Datos fuera del país: revisión profesional', x));
+todos(/\b(?:Estados Unidos|EE\.?\s?UU\.?|pa[ií]s(?:es)? tercero\w*|transferencias? internacionales)\b/gi).concat(todos(/\bUSA\b/g)).forEach((x) => ver('REVISA', 'Datos fuera del país: revisión profesional', x));   // USA va en mayúsculas: «usa» es el verbo
 // 5. Coherencia con la ficha
 if (ficha) {
   const VEND = /\b(?:Stripe|PayPal|Mercado ?Pago|Shopify|WordPress|Wix|Webflow|Hostinger|Cloudflare|Vercel|Netlify|Supabase|Google Analytics|Google Tag Manager|Meta Pixel|Facebook Pixel|TikTok|Hotjar|Microsoft Clarity|Mailchimp|MailerLite|SendGrid|Brevo|Resend|HubSpot|Intercom|Tawk\.to|Calendly|Typeform|Google Workspace|YouTube|Vimeo|Google Ads|OpenAI|OpenRouter|Anthropic)\b/g;

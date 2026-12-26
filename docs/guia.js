@@ -1,7 +1,7 @@
 /* Motor de guías (método PISTA). No se toca para hacer una guía nueva: todo sale de contenido.js */
 (() => {
   const G = window.GUIA, $ = q => document.querySelector(q);
-  let sonido = false, audio;                     // apagado hasta que la persona toca 🔊
+  let sonido = false, audio;                     // apagado hasta que la persona lo enciende
   const suena = tono => { if (!sonido) return; try { audio = audio || new AudioContext(); const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime;
     o.type = 'sine'; o.frequency.setValueAtTime(tono, t); o.frequency.exponentialRampToValueAtTime(tono * 1.5, t + .12); g.gain.setValueAtTime(.12, t); g.gain.exponentialRampToValueAtTime(.001, t + .22);
     o.connect(g).connect(audio.destination); o.start(t); o.stop(t + .23); } catch {} };
@@ -23,7 +23,14 @@
   const boton = (texto, alTocar, clase = 'boton') => el('button', { type: 'button', className: clase, textContent: texto, onclick: alTocar });
   const dice = (emocion, texto) => { $('#figura').dataset.emocion = emocion; if (!texto) return;
     const g = $('#globo'); g.textContent = tx(texto); g.classList.remove('habla'); void g.offsetWidth; g.classList.add('habla'); };   // salta para que se note que habló
-  const ir = (n, atras) => { e.n = Math.max(0, Math.min(n, lista().length - 1)); const p = lista()[e.n]; e.s = atras && p.pasos ? p.pasos.length - 1 : 0; guarda(); pinta(true); };
+  const quieto = () => matchMedia('(prefers-reduced-motion:reduce)').matches;
+  // La pantalla nueva se abre como un lente desde donde se tocó (si el navegador no puede, cambia directo)
+  let cambiando = false;
+  const cambia = () => { if (!document.startViewTransition || quieto()) return pinta(true);
+    cambiando = true; const v = document.startViewTransition(() => pinta(true)); caja.setAttribute('aria-busy', 'true');
+    v.ready.catch(() => {}); v.updateCallbackDone.finally(() => { cambiando = false; }); v.finished.finally(() => caja.removeAttribute('aria-busy'));
+    setTimeout(() => v.skipTransition(), 900); };   // en un equipo lento, no se espera al efecto
+  const ir = (n, atras) => { if (cambiando) return; e.n = Math.max(0, Math.min(n, lista().length - 1)); const p = lista()[e.n]; e.s = atras && p.pasos ? p.pasos.length - 1 : 0; guarda(); cambia(); };
   const sigue = () => ir(e.n + 1);
 
   async function copia(texto) {
@@ -34,7 +41,7 @@
   }
   const plegable = (titulo, ...dentro) => el('details', {}, el('summary', { textContent: titulo }), ...dentro);
   const ayudas = (pares, titulo = 'Me salió otra cosa', cara = 'confundido', frase = 'Tranquilo, esto tiene arreglo.') => {
-    const d = plegable(titulo, el('dl', {}, ...va(pares).flatMap(([a, b]) => [el('dt', { textContent: a }), el('dd', { textContent: b })])));
+    const d = plegable(titulo, el('dl', {}, ...va(pares).flatMap(([a, b, u]) => [el('dt', { textContent: a }), el('dd', { textContent: b }, u && el('a', { className: 'boton dos', href: u, target: '_blank', rel: 'noopener', textContent: 'Abrir la guía oficial' }))])));
     d.addEventListener('toggle', () => d.open && dice(cara, frase)); return d;
   };
 
@@ -43,6 +50,9 @@
     z.style.left = c.left + c.width / 2 + 'px'; z.style.top = c.top + c.height / 2 + 'px';
     for (let i = 0; i < 26; i++) { const a = i / 26 * 6.283, d = 90 + Math.random() * 130, q = el('i'); q.style.cssText = `--dx:${Math.cos(a) * d | 0}px;--dy:${Math.sin(a) * d | 0}px;--c:${['#ffd23f', '#8ff0b5', '#fff'][i % 3]};animation-delay:${Math.random() * .12}s`; z.append(q); }
     document.body.append(z); setTimeout(() => z.remove(), 1500); };
+
+  const casos = p => el('div', { className: 'casos' }, ...p.casos.map(([i, t]) => el('figure', {}, el('img', { src: i, alt: t, loading: 'lazy' }), el('figcaption', { textContent: t }))));
+  const enlaces = p => (p.enlaces || []).map(([t, u]) => el('a', { className: 'boton dos', href: u, target: '_blank', rel: 'noopener', textContent: t }));
 
   const tipos = {
     // Se tocan las frases con borde verde, en cualquier orden: una mano señala la siguiente y la lupa va sola. También se puede arrastrar la lupa. No se puede perder.
@@ -56,7 +66,7 @@
       };
       const cara = capa(false), rayos = capa(true), lupa = el('div', { id: 'lupa' }, el('i'));
       const trozos = p.trozos.map(t => {
-        const dentro = () => [el('i', { textContent: t.texto }), el('em', { textContent: `💭 Tu cliente: «${t.piensa}»` }),
+        const dentro = () => [el('i', { textContent: t.texto }), el('em', { textContent: `Tu cliente piensa: «${t.piensa}»` }),
           el('span', { className: 'voz' }, el('img', { src: $('#figura .c-' + t.emocion).src, alt: '' }), el('b', { textContent: t.inspector }))];
         const b = el('button', { type: 'button', className: 'trozo ' + t.clase }, ...dentro());
         const r = el('div', { className: 'trozo ' + t.clase }, ...dentro(), el('strong', { textContent: t.piensa }));
@@ -83,7 +93,7 @@
         lupa.classList.remove('pum'); void lupa.offsetWidth; lupa.classList.add('pum');
         try { navigator.vibrate && navigator.vibrate(35); } catch {} suena(520 + van * 130); dice(t.emocion, p.avance[van - 1]); senala(); alRato();
         // No se arregla sola: la persona termina de leer y decide cuándo
-        if (van === trozos.length) { fin = true; const b = boton(p.arreglar, () => { b.disabled = true; arregla(); }); pie.replaceChildren(b); setTimeout(() => b.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 1100); }
+        if (van === trozos.length) { fin = true; const b = boton(p.arreglar, () => { b.disabled = true; arregla(); }, 'boton i-magia'); pie.replaceChildren(b); setTimeout(() => b.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 1100); }
       };
       // Si la lupa se queda un instante sobre una falla, la lee y la atrapa
       const mira = () => {
@@ -100,7 +110,7 @@
       falsa.onclick = ev => { if (fin || lupa.contains(ev.target)) return; const t = trozos.find(t => t.b.contains(ev.target) && !t.visto) || falta(); if (t) lleva(t); };
       // El texto malo se descifra hasta quedar arreglado
       const descifra = (i, texto) => new Promise(ok => {
-        const quieto = matchMedia('(prefers-reduced-motion:reduce)').matches; if (quieto) { i.textContent = texto; return ok(); }
+        if (quieto()) { i.textContent = texto; return ok(); }
         const signos = '▚▞▙▟░▒'; let n = 0; const r = setInterval(() => { n += 2;
           i.textContent = texto.slice(0, n) + [...texto.slice(n, n + 5)].map(c => c === ' ' ? ' ' : signos[Math.random() * signos.length | 0]).join('');
           if (n >= texto.length) { clearInterval(r); i.textContent = texto; ok(); } }, 38);
@@ -110,13 +120,42 @@
         await new Promise(r => setTimeout(r, 900));
         // Cada arreglo queda junto a lo que decía antes, para poder comparar
         for (const t of trozos) { t.b.classList.add('sano'); t.b.children[1].textContent = 'Antes: ' + t.texto; suena(700); await descifra(t.b.firstChild, t.mejor); await new Promise(r => setTimeout(r, 260)); }
-        marca.textContent = '✅'; falsa.classList.add('lista'); suena(1040); chispas(falsa); dice('orgulloso', p.cierre); if (p.tituloFin) $('h1').textContent = p.tituloFin;
+        marca.textContent = 'PASA'; falsa.classList.add('lista'); suena(1040); chispas(falsa); dice('orgulloso', p.cierre); if (p.tituloFin) $('h1').textContent = p.tituloFin;
         pie.replaceChildren(boton(p.boton, sigue)); pie.firstChild.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
       };
       pie.append(boton('Saltar', sigue, 'plano')); pie.firstChild.style.fontSize = '17px'; senala();
       requestAnimationFrame(() => reposa(false));
       return [falsa, pie];
     },
+    // La persona responde y la página se arma: primero en el plano, donde corregir es fácil, y al final terminada y tocable.
+    // contenido.js pone las preguntas y las funciones plano(r, loNuevo) y pagina(r), que devuelven HTML, y vive(caja, r), que la enciende.
+    construye(p) {
+      const r = {}, hoja = el('div', { className: 'boceto' }), voz = el('span'), zona = el('div', { className: 'pregunta' });
+      const checks = el('ol', { className: 'checks' }, ...p.revisa.map(t => el('li', { textContent: t })));
+      const obra = el('div', { className: 'obra' }, checks, hoja, voz), salta = boton('Saltar', sigue, 'plano'); let i = 0;
+      hoja.setAttribute('aria-live', 'polite'); hoja.innerHTML = p.plano(r);
+      const habla = (emocion, texto) => { voz.className = 'voz'; voz.replaceChildren(el('img', { src: $('#figura .c-' + emocion).src, alt: '' }), el('b', { textContent: texto })); void voz.offsetWidth; voz.className = 'voz ya'; };
+      const pregunta = () => { const q = p.preguntas[i];
+        zona.replaceChildren(el('h2', { textContent: q.titulo }), el('div', { className: q.dibujo ? 'tres dibujos' : 'tres' }, ...q.opciones.map(o => {
+          const b = boton(o.texto, () => elige(q, o), 'ficha'); if (q.dibujo) b.insertAdjacentHTML('afterbegin', q.dibujo(o.valor)); return b; }))); };
+      const elige = (q, o) => {
+        if (p.preguntas[i] !== q) return; r[q.clave] = o.valor; checks.children[i++].className = 'ok'; suena(560 + i * 120);
+        if (i === p.preguntas.length) return levanta();
+        hoja.innerHTML = p.plano(r, q.clave); dice(q.emocion, `¡Bien! Van ${i} de ${p.preguntas.length}.`); habla(q.emocion, q.dice); pregunta();
+        requestAnimationFrame(() => zona.scrollIntoView({ block: 'nearest', behavior: 'smooth' }));
+      };
+      const levanta = async () => {
+        zona.replaceChildren(); salta.remove(); voz.className = 'voz'; obra.classList.add('levanta'); dice('sospecha', p.levanta); obra.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        await new Promise(ok => setTimeout(ok, 1500)); if (!obra.isConnected) return;
+        obra.classList.remove('levanta'); obra.classList.add('lista'); hoja.removeAttribute('aria-live'); hoja.className = 'pagina'; hoja.innerHTML = p.pagina(r); p.vive(hoja, r);
+        checks.lastChild.className = 'ok'; (hoja.querySelector('[data-sello]') || hoja).append(el('b', { className: 'pasa', textContent: p.sello })); $('h1').textContent = p.tituloFin; suena(1040); chispas(hoja); dice('orgulloso', p.cierre);
+        zona.replaceChildren(el('p', { className: 'nota', textContent: p.nota }), boton(p.boton, sigue)); $('h1').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      };
+      salta.style.fontSize = '17px'; pregunta();
+      return [obra, zona, salta];
+    },
+    // Un caso real: antes, después y dónde verlo
+    caso: p => [casos(p), boton(p.boton, sigue), ...enlaces(p)],
     // Pide un dato corto (la dirección de la página). Se puede seguir sin él.
     dato(p) {
       const usa = v => { e.r[p.guarda] = v; e.r['hay_' + p.guarda] = v ? 'si' : 'no'; sigue(); };
@@ -127,10 +166,10 @@
         el('label', { htmlFor: 'dato', textContent: p.etiqueta }), i, el('small', { textContent: p.nota }), el('button', { type: 'submit', className: 'boton', textContent: p.boton }));
       return [f, boton(p.sin, () => usa(''), 'boton dos')];
     },
-    elige: p => p.opciones.map(o => {
+    elige: p => [...p.opciones.map(o => {
       const b = boton('', () => { e.r[p.guarda] = o.valor; sigue(); }, 'opcion' + (o.ideal ? ' ideal' : ''));
       b.append(el('b', { textContent: o.texto }), el('span', { textContent: o.sub })); return b;
-    }),
+    }), ...(p.info ? [ayudas(p.info[1], p.info[0], 'saluda', 'Aquí te lo explico mejor.')] : [])],
     // Un paso a la vez: se hace, se marca con ✅ y aparece el siguiente.
     paso(p) {
       const N = p.pasos.length, llave = G.pantallas.indexOf(p), hechos = el('ol', { className: 'hechos' }), actual = el('div', { className: 'actual' });
@@ -148,17 +187,17 @@
         if (x.copiar) {
           const corto = texto.length < 320, pre = el('pre', { textContent: texto });
           const ver = corto ? el('div', { className: 'frase' }, pre) : plegable('Ver el texto (no hace falta leerlo)', pre);
-          const b = boton('📋 Copiar', async () => {
-            if (await copia(texto)) { b.textContent = '✅ Copiado'; b.classList.add('listo'); return setTimeout(hecho, 550, i, x.luego); }
+          const b = boton('Copiar', async () => {
+            if (await copia(texto)) { b.textContent = 'Copiado'; b.classList.add('listo'); return setTimeout(hecho, 550, i, x.luego); }
             if (!corto) ver.open = true; dice('confundido', 'Tu navegador no me deja. Cópialo a mano.');
             b.replaceWith(boton('Ya lo copié', () => hecho(i, x.luego)));
           });
-          f.push(...(corto ? [ver, b] : [b])); ya('Ya lo copié'); if (!corto) f.push(ver);
+          b.classList.add('i-copiar'); f.push(...(corto ? [ver, b] : [b])); ya('Ya lo copié'); if (!corto) f.push(ver);
         } else if (x.enlaces) {
           f.push(el('div', { className: 'enlaces' }, ...x.enlaces.map(([t, u]) => el('a', { href: u, target: '_blank', rel: 'noopener', textContent: t, onclick: () => setTimeout(hecho, 400, i, x.luego) }))),
             boton('Ya tengo uno abierto', () => hecho(i, x.luego), 'boton dos'));
         } else if (x.descarga) {
-          f.push(el('a', { className: 'boton', href: x.descarga[1], download: x.descarga[1].startsWith('data:') ? G.id + '.zip' : '', textContent: '⬇️ ' + x.descarga[0], onclick: () => setTimeout(hecho, 400, i, x.luego) })); ya(x.ya || 'Ya lo descargué', true);
+          f.push(el('a', { className: 'boton i-bajar', href: x.descarga[1], download: x.descarga[1].startsWith('data:') ? G.id + '.zip' : '', textContent: x.descarga[0], onclick: () => setTimeout(hecho, 400, i, x.luego) })); ya(x.ya || 'Ya lo descargué', true);
         } else f.push(boton(x.boton || 'Ya lo hice', () => hecho(i, x.luego)));
         if (x.info) f.push(ayudas(x.info, 'Más info', 'saluda', 'Aquí te lo explico mejor.'));
         return f;
@@ -167,7 +206,7 @@
         const i = e.s, x = p.pasos[i];
         hechos.hidden = !i;
         hechos.replaceChildren(...p.pasos.slice(0, i).map((h, j) => {
-          const b = boton('', () => { e.s = j; guarda(); dibuja(); }, 'hecho'); b.append(el('span', { textContent: '✅ ' + h.haz }), el('u', { textContent: 'Repetir' })); return el('li', {}, b);
+          const b = boton('', () => { e.s = j; guarda(); dibuja(); }, 'hecho'); b.append(el('span', { textContent: h.haz }), el('u', { textContent: 'Repetir' })); return el('li', {}, b);
         }));
         actual.replaceChildren(...(N > 1 ? [el('p', { className: 'cuenta', textContent: `Paso ${i + 1} de ${N}` })] : []),
           el('h2', { textContent: x.haz }), ...(va(x.nota) ? [el('p', { className: 'nota', textContent: x.nota })] : []), ...accion(x, i));
@@ -184,9 +223,9 @@
       setTimeout(() => { const q = $('.sello'); if (q) { chispas(q); suena(880); } }, 350);
       const f = [el('div', { className: 'sello', textContent: p.sello })];
       if (p.historia) f.push(el('p', { textContent: p.historia }));
-      if (p.casos) f.push(el('div', { className: 'casos' }, ...p.casos.map(([i, t]) => el('figure', {}, el('img', { src: i, alt: t, loading: 'lazy' }), el('figcaption', { textContent: t })))));
+      if (p.casos) f.push(casos(p));
       if (p.porque) f.push(plegable(p.porque[0], ...p.porque.slice(1).map(t => el('p', { textContent: t }))));
-      if (p.enlaces) f.push(...p.enlaces.map(([t, u]) => el('a', { className: 'boton dos', href: u, target: '_blank', rel: 'noopener', textContent: t })));
+      f.push(...enlaces(p));
       f.push(boton('Empezar de nuevo', () => { e = { n: 0, s: 0, r: {}, h: {} }; ir(0); }, 'plano')); return f;
     }
   };
@@ -201,11 +240,21 @@
     }));
     dice(p.emocion || 'saluda', p.inspector);
     caja.dataset.tipo = p.tipo;
-    caja.replaceChildren(el('h1', { textContent: p.titulo }), ...(p.texto ? [el('p', { textContent: p.texto })] : []), ...tipos[p.tipo](p));
+    caja.replaceChildren(...(p.lema ? [el('p', { className: 'lema', textContent: p.lema })] : []), el('h1', { textContent: p.titulo }), ...(p.texto ? [el('p', { textContent: p.texto })] : []), ...tipos[p.tipo](p), ...(p.requisito ? [el('p', { className: 'requisito', textContent: p.requisito })] : []));
     if (mueve) { scrollTo(0, 0); caja.focus({ preventScroll: true }); }
   }
   $('#figura').innerHTML = window.PERSONAJE;
-  $('#sonido').onclick = () => { sonido = !sonido; $('#sonido').textContent = sonido ? '🔊' : '🔇'; $('#sonido').setAttribute('aria-pressed', sonido); suena(660); };
+  $('#sonido').onclick = () => { sonido = !sonido; $('#sonido').setAttribute('aria-pressed', sonido); suena(660); };
   $('#atras').onclick = () => { if (e.s) { e.s--; guarda(); pinta(true); } else ir(e.n - 1, true); };
+  // El mundo: la luz sigue al mouse o al dedo; en el teléfono, si nadie toca, pasea sola
+  const dicen = $('.dicen'), raiz = document.documentElement.style, luz = (x, y) => { dicen.style.setProperty('--mx', x); dicen.style.setProperty('--my', y); };
+  (G.pensamientos || []).forEach((t, i) => { const s = el('span', { textContent: t }); s.style.cssText = `left:${(i * 37 + 4) % 82}%;top:${(i * 61 + 7) % 95}%;--s:${[15, 24, 18, 32][i % 4]}px`; dicen.append(s); });
+  addEventListener('pointerdown', ev => { raiz.setProperty('--ox', ev.clientX + 'px'); raiz.setProperty('--oy', ev.clientY + 'px'); luz(ev.clientX + 'px', ev.clientY + 'px'); }, { passive: true, capture: true });
+  if (matchMedia('(hover:hover)').matches) addEventListener('pointermove', ev => {
+    dicen.classList.add('sigue'); luz(ev.clientX + 'px', ev.clientY + 'px'); if (quieto()) return;
+    const f = $('.falsa,.obra'); if (!f) return; const c = f.getBoundingClientRect(), lim = v => Math.max(-1, Math.min(1, v)), k = $('.agarrada') ? 0 : 2.4;   // al arrastrar no se inclina
+    f.style.setProperty('--ry', lim((ev.clientX - c.left - c.width / 2) / c.width) * k + 'deg'); f.style.setProperty('--rx', -lim((ev.clientY - c.top - c.height / 2) / c.height) * k + 'deg');
+  }, { passive: true });
+  else if (!quieto()) setInterval(() => document.hidden || luz(8 + Math.random() * 84 + '%', 8 + Math.random() * 84 + '%'), 3400);
   document.title = G.titulo; pinta(false);
 })();
