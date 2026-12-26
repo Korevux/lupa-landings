@@ -1,6 +1,6 @@
 ---
 name: metodo-landings
-description: Método Korevux para crear o editar landings de clientes por etapas, con pocas preguntas, 3 confirmaciones y revisión automática. Usar cuando el usuario diga "landing nueva", "crear landing", "landing para un cliente", "editar landing", "mejorar landing", "auditar landing", "pásale la Lupa", "prepara mis páginas legales", "aviso legal", "política de privacidad", "método de landings" o /metodo-landings. No usar para apps completas.
+description: Método Korevux para crear o editar landings de clientes por etapas, con pocas preguntas, 3 confirmaciones y revisión automática. Usar cuando el usuario diga "landing nueva", "crear landing", "landing para un cliente", "editar landing", "mejorar landing", "auditar landing", "pásale la Lupa", "prepara mis páginas legales", "aviso legal", "política de privacidad", "haz que me encuentren en Google", "Search Console", "no salgo en Google", "método de landings" o /metodo-landings. No usar para apps completas.
 ---
 
 # Método Korevux de landings (borrador)
@@ -113,6 +113,11 @@ Lee `nunca-mas.md` antes de escribir textos (etapa 2) y antes de revisar (etapa 
 Módulo en `legal/LEGAL.md` (basado en la guía «Tu web en regla»).
 - **Suelto:** «Prepara mis páginas legales», o si piden aviso legal o privacidad para una página que ya existe: lee ese archivo y sigue solo su «Pedido suelto». Nada de etapas, hojas ni puertas.
 - **Dentro de una landing:** se prepara solo en la etapa 5, para que salga lista. Trae la base legal de 6 países con enlace oficial.
+
+## Que te encuentren en Google
+Módulo en `google.md`, con fuentes oficiales.
+- **Suelto:** «Haz que me encuentren en Google», o si preguntan por SEO, Search Console o por qué no salen: lee ese archivo y sigue solo su «Pedido suelto». Nada de etapas, hojas ni puertas.
+- **Dentro de una landing:** la parte técnica se deja lista en la etapa 5 y Search Console se hace con la persona en la 7. Nunca prometas puestos ni fechas.
 
 ## Al terminar cada landing (5 minutos)
 Qué se corrigió, qué funcionó (clics, prueba de 5 segundos) y qué cambia en este método. Anótalo en `CAMBIOS.md` y ajusta el archivo de la etapa.

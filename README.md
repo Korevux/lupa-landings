@@ -18,6 +18,7 @@ Necesitas Claude Code (con Claude Pro) o Codex (con tu plan de ChatGPT), en la c
 - `Lupa completa`: el informe con todos los criterios. Pídelo antes de publicar.
 - `Landing nueva`: crea una desde cero, con pocas preguntas.
 - `Prepara mis páginas legales`: mira tu página, te pregunta lo que falta y escribe los borradores (aviso legal, privacidad, términos, cookies y, si cobras en línea, venta y devoluciones), con la ley en que se apoya cada uno y su enlace oficial. Trae Argentina, Chile, Colombia, España, México y Venezuela; en otro país, la busca. Tú los lees y decides.
+- `Haz que me encuentren en Google`: deja listos el título, la descripción, el mapa del sitio, los permisos y los datos del negocio, y te acompaña paso a paso en Search Console. Google decide si te muestra y cuándo.
 
 En Codex, si no la reconoce, empieza con `$metodo-landings`.
 
