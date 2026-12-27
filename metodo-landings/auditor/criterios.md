@@ -15,6 +15,19 @@ No da consejos generales. Cada hallazgo trae:
 5. **Cómo se comprueba:** la prueba o el dato a medir.
 Si falta un dato del negocio, lo pregunta; no lo inventa.
 
+## 0. El cliente se identifica (se revisa primero y aparte de la venta)
+Si quien compra no se reconoce, no sigue leyendo. Por eso va ANTES que todo lo demás y, si falla, **BLOQUEA**, aunque la página sea bonita y clara.
+| ID | Qué se verifica | Tipo | Estado |
+|---|---|---|---|
+| I-06 ★ | **Se identifica con lo que lee:** en la primera escena quien compra reconoce su situación con sus propias palabras («eso me pasa a mí»). Prueba: citar la frase que lo logra; si no se puede citar, no cumple | JUICIO | Probado |
+| I-11 ★ | **Se identifica con lo que ve:** mira la primera escena sin leer y piensa «esto es para alguien como yo» (si compra un negocio: «así es el mío»). Prueba: taparse el texto y escribir para quién parece hecha; compararlo con CADA público. No cumple si alguno queda fuera («esto es para negocios más chicos»), si quien compra o su negocio salen como muñeco, juguete o caricatura sin que su rubro lo pida, o si lo único que se puede decir es que es bonita | JUICIO | Probado |
+
+- **Cada público** es el de las filas 1 y 1b de la ficha. Sin ficha, los que la propia página dice atender.
+- **«Me gusta» no es «ese soy yo».** Se anotan por separado: qué engancha y quién se reconoce.
+- **Si se vio, se decide:** CUMPLE o NO CUMPLE. NO SE PUDO COMPROBAR vale solo en I-11 y solo si no hubo forma de ver la página (ni capturas ni navegador). Una primera pantalla solo de letra cumple si el título grande o un ejemplo a la vista nombra a ese público o su momento; el color o el tono, solos, ni bastan ni bloquean.
+- **Un producto o un lugar del oficio también vale:** no hace falta que salga una persona. Nunca se pide una foto de banco ni gente hecha con IA para cumplir.
+- Al aprobar se agrega «falta confirmarlo con 3 personas de tu público». Sin explicarles nada: «¿esto es para alguien como tú?», «¿esto te pasa?» y «¿qué vende?». Es un consejo; no frena.
+
 ## 1. Estrategia y marketing
 | ID | Qué se verifica | Tipo | Estado |
 |---|---|---|---|
@@ -93,7 +106,6 @@ páginas que no parezcan hechas con IA, que se vean actuales (2027), con movimie
 | I-03 | **Impacto sin costo:** botón visible desde el inicio, carga rápida en móvil, funciona en teléfonos baratos y con «reducir movimiento» | AUTO | Aprobado |
 | I-04 ★ | **Novedad:** algo que no se ve en la competencia ni en plantillas (comparar con 3 rivales) | JUICIO | Aprobado |
 | I-05 | **Se siente vivo:** movimiento y efectos al bajar, al tocar o al pasar el ratón, y datos que se mueven; con medida | JUICIO | Aprobado |
-| I-06 ★ | **Se identifica:** en la primera escena el cliente objetivo reconoce su situación con sus propias palabras (prueba: 5 segundos con 3 personas del público: «¿esto te pasa?» y «¿qué vende?») | JUICIO | Aprobado |
 | I-07 ★ | **Dos miradas:** la página le habla al dueño (quien paga) y en cada escena se ve lo que recibe su cliente y lo que gana él; si solo se ve la compra, parece la web de su negocio y no lo que se le vende | JUICIO | Aprobado |
 | I-08 ★ | **El dueño juega:** en cada función importante toca algo y ve al momento qué cambia para él y para su cliente, con los mismos toques que en el producto real; si no toca, igual se entiende | JUICIO + prueba | Aprobado |
 | I-09 ★ | **Se sabe qué tocar:** el siguiente botón del juego se señala solo (mano, relieve, onda), uno a la vez; y lo que en el producto pasa sin que el cliente toque nada, en la página también avanza solo | JUICIO + prueba | Aprobado |

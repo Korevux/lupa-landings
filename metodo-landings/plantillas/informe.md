@@ -8,10 +8,15 @@ Mirada sin contexto: qué vende <...> · para quién <...> · qué haría <...> 
 ## Las 3 mejoras de mayor impacto
 1.
 
-## Criterios (novedad primero)
+## Se identifica (una línea por público; si uno no se reconoce, BLOQUEA)
+| Público | Frase que lo logra (I-06) | Qué ve sin leer (I-11) | Qué piensa |
+|---|---|---|---|
+
+## Criterios (identificación primero, luego novedad)
 | ID | Resultado | Nivel si no cumple | Prueba |
 |---|---|---|---|
-| E-01 | CUMPLE / NO CUMPLE / NO SE PUDO COMPROBAR / NO APLICA | BLOQUEA / ANTES DE PUBLICAR / PUEDE ESPERAR | |
+| I-06 | CUMPLE / NO CUMPLE / NO SE PUDO COMPROBAR / NO APLICA | BLOQUEA / ANTES DE PUBLICAR / PUEDE ESPERAR | |
+| I-11 | CUMPLE / NO CUMPLE / NO SE PUDO COMPROBAR / NO APLICA | BLOQUEA / ANTES DE PUBLICAR / PUEDE ESPERAR | |
 
 ## Arreglos (uno por cada NO CUMPLE)
 **<ID>** · Objetivo de venta: · Dice hoy: · Que diga: · Por qué (fuerza): · Cómo se comprueba: · Estado: abierto

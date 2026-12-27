@@ -15,7 +15,7 @@ Todas las rutas de este documento (`etapas/…`, `herramientas/…`, `plantillas
 Antes de diseñar, y en cada revisión, la página cumple esta cadena en orden:
 1. **Quién es** el cliente objetivo (quien paga, no solo quien usa).
 2. **Siente su dolor:** la primera escena lo nombra con sus palabras.
-3. **Se ve reflejado:** una persona como él, en su local y su momento (imagen + frases suyas).
+3. **Se ve reflejado (aparte de la venta, y se revisa primero):** piensa «ese soy yo» con lo que lee (I-06) y con lo que ve (I-11): su momento, su lugar, frases suyas. Vale para cada público de la ficha. Si falla, no se enseña, por bonita que sea.
 4. **Quiere solucionarlo hoy:** se ve lo que le cuesta seguir igual, sin cifras ni urgencias inventadas.
 5. **Le damos la solución:** el producto resolviendo ese mismo momento, y el botón para empezar.
 
@@ -104,7 +104,7 @@ Se hace seguido, sin preguntar entre pasos:
 **Regla para aprobar (sin puntaje):**
 | Nivel | Qué entra | Efecto |
 |---|---|---|
-| Bloquea | Promesa falsa, falla legal, roto en el celular, no se entiende qué vende, parece plantilla o se ve peor que su referencia (E-01, E-03, I-01 o D-08 no cumplen) | NO PASA |
+| Bloquea | Quien compra no se identifica (I-06 o I-11 no cumplen), promesa falsa, falla legal, roto en el celular, no se entiende qué vende, parece plantilla o se ve peor que su referencia (E-01, E-03, I-01 o D-08 no cumplen) | NO PASA |
 | Antes de publicar | Los demás NO CUMPLE de venta, diseño, uso y buscadores | PASA CON ARREGLOS: se puede mostrar, no publicar |
 | Puede esperar | Detalles de acabado | PASA; se anota |
 

@@ -9,6 +9,7 @@ Cada regla: qué pasó y qué hacer. Se lee en las etapas 2 y 6. Añade las tuya
 - **Una cifra de ejemplo es un ejemplo.** Marcarla como ejemplo o medirla antes de publicar.
 - **Sin mensaje aprobado no hay diseño.** Puerta 1 antes que cualquier maqueta.
 - **No hablar a dos públicos en el título.** Un dolor común arriba.
+- **Bonita no es «ese soy yo».** Una maqueta puede gustar mucho y dejar fuera a quien paga: una calle con muñecos encantó, pero un dueño de clínica no se reconocía. La identificación se revisa primero, público por público (I-06 e I-11).
 - **No usar siglas como gancho.** El beneficio arriba; el nombre técnico, más abajo.
 - **Vender lo que un cliente nuevo puede lograr.** Recorrer su camino desde el botón hasta lo prometido. Si pide aprobación, activación o trabajo a mano, se dice o no se promete.
 - **Un mensaje que no cabe se lee a medias.** Bajas y se corta arriba, subes y se corta abajo: el defecto que más se repite en laptop. Medir el alto en 1366x650 antes de enseñar (`diseno.md`, parte 5).

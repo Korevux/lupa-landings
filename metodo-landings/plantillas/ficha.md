@@ -4,6 +4,7 @@ Cada respuesta lleva su origen: (cliente) · (visto en el producto/web) · (SUPU
 | # | Pregunta | Respuesta propuesta | Origen |
 |---|---|---|---|
 | 1 | **A quién le hablo** (quien paga; un solo tipo, en su local y su momento) | | |
+| 1b | **Cómo se reconoce**, por cada público: dónde está y qué tiene en las manos cuando le pasa (si es un negocio, también su tamaño); qué vería para decir «ese soy yo» y qué le haría decir «esto no es para mí» | | |
 | 2 | **Quién más lo ve** (el cliente de mi cliente) y qué recibe | | |
 | 3 | **Su dolor**, con sus palabras y a qué hora le pasa | | |
 | 4 | **Qué le cuesta seguir igual** (sin cifras inventadas) | | |
