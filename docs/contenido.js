@@ -1,45 +1,40 @@
 /* TODO el contenido de esta guía. El motor no se toca. {donde} se cambia por la herramienta elegida (ver «palabras»). */
-// Cómo se abre cada una en VS Code, según su ayuda oficial: code.claude.com/docs/es/vs-code y learn.chatgpt.com/docs/codex/ide
-const LISTO = {
+// La app de escritorio va primero: es la que usa casi todo el que empieza. VS Code y la terminal quedan en «Más info».
+// Nombres de botones según la ayuda oficial: code.claude.com/docs/es/desktop-quickstart y learn.chatgpt.com/docs/app
+const APP = {
   claude: [
-    ['¿Dónde está «Extensiones»?', 'A la izquierda, el ícono de los cuadritos. Busca ahí «Claude Code».'],
-    ['Quiero verlo paso a paso', 'La guía oficial lo explica en español.', 'https://code.claude.com/docs/es/vs-code'],
-    ['Uso la terminal', 'También vale. Toca «Ya lo tengo» y sigue.']],
+    ['No veo «Code»', 'Está arriba, en la barra de la izquierda. Si solo ves íconos, pasa el cursor por encima y sale su nombre.'],
+    ['Me pide cambiar de plan', '«Code» necesita un plan de pago: Pro o más.'],
+    ['Uso VS Code o la terminal', 'También vale: abre ahí Claude Code. Lo demás es igual.'],
+    ['Quiero verlo paso a paso', 'La guía oficial lo explica en español.', 'https://code.claude.com/docs/es/desktop-quickstart']],
   codex: [
-    ['¿Dónde está «Extensiones»?', 'A la izquierda, el ícono de los cuadritos. Busca ahí «Codex».'],
-    ['Quiero verlo paso a paso', 'La guía oficial lo explica, en inglés.', 'https://learn.chatgpt.com/docs/codex/ide'],
-    ['Uso la terminal', 'También vale. Toca «Ya lo tengo» y sigue.']]
+    ['No veo «Codex»', 'Se elige en el selector de la app, donde dice «ChatGPT».'],
+    ['Uso VS Code o la terminal', 'También vale: abre ahí Codex. Lo demás es igual.'],
+    ['Quiero verlo paso a paso', 'La guía oficial lo explica, en inglés.', 'https://learn.chatgpt.com/docs/app']]
 };
-const ABRIR = {
-  claude: [
-    ['No veo el destello naranja', 'Sale solo con un archivo abierto. Crea uno: Archivo, Nuevo archivo de texto.'],
-    ['Me pide iniciar sesión', 'Toca «Claude.ai subscription» y entra con tu cuenta de Claude.'],
-    ['Uso la terminal', 'También vale: entra en la carpeta y escribe «claude».']],
-  codex: [
-    ['No veo el ícono', 'Pulsa Ctrl+Mayús+P (en Mac, Cmd+Mayús+P) y escribe «Codex: Open Codex Sidebar».'],
-    ['Me pide iniciar sesión', 'Entra con tu cuenta de ChatGPT.'],
-    ['Uso la terminal', 'También vale: entra en la carpeta y escribe «codex».']]
-};
+const NO_SABE = ['No sabe qué es Lupa', { claude: 'Cierra la app del todo, ábrela otra vez en la misma carpeta y pega la frase.', codex: 'Escribe @, elige «metodo-landings» y pega la frase. Si no sale, cierra la app del todo y ábrela otra vez.' }];
 // Los pasos de instalar son iguales con o sin página; solo cambia el tercero.
 const instalar = (tengo, haz, nota, extra) => ({ tipo: 'paso', fase: 'Tu página', solo: { tengo }, emocion: 'saluda',
   titulo: 'Instala Lupa', inspector: 'Un paso a la vez. Se hace una sola vez.',
   pasos: [
-    { haz: 'Ten listo VS Code', nota: { claude: 'Es un programa gratis. Ábrelo, entra en Extensiones e instala «Claude Code», de Anthropic.', codex: 'Es un programa gratis. Ábrelo, entra en Extensiones e instala «Codex», de OpenAI.' }, boton: 'Ya lo tengo', luego: '¡Bien! Ahora descárgame.', ver: [['Descargar VS Code', 'https://code.visualstudio.com/download']], info: LISTO },
+    { haz: { claude: 'Abre la app de Claude', codex: 'Abre la app de ChatGPT' }, nota: { claude: 'En tu computadora. Entra con tu cuenta y toca «Code», arriba a la izquierda.', codex: 'En tu computadora. Entra con tu cuenta y elige «Codex».' }, boton: 'Ya estoy ahí', luego: '¡Bien! Ahora descárgame.',
+      ver: { claude: [['Descargar la app', 'https://claude.com/download']], codex: [['Descargar la app', 'https://chatgpt.com/download/']] }, info: APP },
     { haz: 'Descarga Lupa', nota: 'No lo abras ni lo muevas. {donde} lo hace por ti.', descarga: ['Descargar', 'lupa.zip'], ya: 'Ya lo descargué', luego: '¡Bien! Déjalo donde se guardó.', info: [
       ['¿Qué trae el archivo?', 'Las instrucciones de Lupa. No es un programa: las lee {donde}, no tú.'],
       ['Ya lo abrí y vi muchos archivos', 'No pasa nada. Ciérralos y sigue.'],
       ['Estoy en el teléfono', 'Esto se hace en la computadora. Envíate el enlace de esta guía y ábrelo allá.']] },
-    { haz, nota, boton: 'Ya está abierta', info: [
-      ['¿Dónde está «Abrir carpeta»?', 'En VS Code, arriba: Archivo, Abrir carpeta. Si pregunta si confías en ella, acepta: es tuya.'], ...extra] },
-    { haz: 'Abre {donde} ahí', nota: { claude: 'Abre o crea un archivo y toca el destello naranja, arriba a la derecha.', codex: 'Toca el ícono de Codex en VS Code.' }, boton: 'Ya está abierto', info: ABRIR },
+    { haz, nota: { claude: 'Debajo de donde escribes, elige «Local» y luego «Open folder…». ' + nota, codex: 'Dile a la app que abra una carpeta y elígela. ' + nota }, boton: 'Ya está abierta', info: {
+      claude: [...extra, ['Me pide instalar Git', 'Pasa en Windows con versiones viejas. Actualiza la app de Claude y prueba otra vez.'], ['Uso VS Code o la terminal', 'VS Code: Archivo, Abrir carpeta, y abre ahí Claude Code. Terminal: entra en la carpeta y escribe «claude».']],
+      codex: [...extra, ['Uso VS Code o la terminal', 'VS Code: Archivo, Abrir carpeta, y abre ahí Codex. Terminal: entra en la carpeta y escribe «codex».']] } },
     { haz: 'Copia esta frase', copiar: 'Busca lupa.zip en mis Descargas o aquí (quizá ya es una carpeta lupa). Descomprímelo en esta carpeta y sigue su INSTALAR.md', luego: '¡Copiada! Ahora pégala.' },
     { haz: 'Pégala en {donde}, envía y espera el ✅', boton: 'Me salió el ✅', info: [
       ['Me pide permiso', 'Es normal: va a copiar los archivos de Lupa. Lee lo que pide y acepta.'],
       ['No me pidió permiso', 'También vale. Si salió el ✅, sigue.'],
-      ['No encuentra el archivo', 'Arrastra lupa.zip a la carpeta de tu página y pega la frase otra vez.'],
+      ['No encuentra el archivo', 'Arrastra lupa.zip a la carpeta que abriste y pega la frase otra vez.'],
       ['Dice que ya existe', 'Ya tenías una versión. Dile: «Guarda una copia y reemplázala».']] },
-    { haz: 'Cierra VS Code y ábrelo otra vez en la misma carpeta', nota: 'Así {donde} reconoce a Lupa.', boton: 'Listo, está abierto', info: [
-      ['Uso la terminal', 'Cierra {donde} y ábrelo otra vez en la misma carpeta.']] }
+    { haz: 'Abre un chat nuevo en la misma carpeta', nota: 'Así {donde} reconoce a Lupa.', boton: 'Listo, está abierto', info: {
+      claude: [['¿Cómo lo abro?', 'En la app, pulsa Ctrl+N (en Mac, Cmd+N). Revisa que siga tu carpeta.'], ['Uso VS Code o la terminal', 'Cierra Claude Code y ábrelo otra vez en la misma carpeta.']],
+      codex: [['¿Cómo lo abro?', 'Empieza un chat nuevo en la app. Revisa que siga tu carpeta.'], ['Uso VS Code o la terminal', 'Cierra Codex y ábrelo otra vez en la misma carpeta.']] } }
   ] });
 
 /* ---- La inmobiliaria que se construye en el juego: «Umbral», negocio inventado ---- */
@@ -65,8 +60,9 @@ const CASA = {
   cuota: ['img/casa-cuota-1.webp', 'img/casa-cuota-2.webp', 'img/casa-cuota-3.webp'],
   camino: ['img/casa-camino-1.webp', 'img/casa-camino-2.webp', 'img/casa-camino-3.webp']
 };
-// Se bajan mientras la persona juega con las frases, para que ninguna aparezca tarde
-addEventListener('load', () => Object.values(CASA).flat().forEach(s => { new Image().src = s; }));
+// Solo se bajan si la persona abre la práctica, y desde la primera pregunta, para que ninguna aparezca tarde
+let bajadas = false;
+const baja = () => { if (!bajadas) { bajadas = true; Object.values(CASA).flat().forEach(s => { new Image().src = s; }); } };
 const foto = (k, n) => `<img src="${CASA[k][n]}" alt="" width="560" height="${k === 'sol' ? 504 : 408}">`;
 // Lo que se toca: rótulo y, por cada botón, [dato, botón de pedir, mensaje que recibe el negocio]
 const TOCA = {
@@ -85,7 +81,7 @@ const TOCA = {
 };
 // El plano: arriba el borrador que sirve para cualquiera; cada respuesta lo corrige antes de construir
 const plano = (r, nuevo) => {
-  const q = QUIEN[r.quien], d = DUDA[r.duda], n = k => nuevo === k ? ' nuevo' : '';
+  baja(); const q = QUIEN[r.quien], d = DUDA[r.duda], n = k => nuevo === k ? ' nuevo' : '';
   return `<small class="${n('quien')}">${q ? 'Para: ' + q[0] : 'Para: todo el mundo'}</small>
     <h3 class="${(q ? 'bien' : 'mal') + n('quien')}">${q ? q[1] : 'Soluciones inmobiliarias a tu medida'}</h3>
     <p class="${(d ? 'bien' : 'mal') + n('duda')}">${d ? d[1] : 'Somos los mejores de la ciudad.'}</p>
@@ -118,30 +114,32 @@ window.GUIA = {
   fases: ['Juega', 'Elige', 'Tu página'],
   // Lo que piensa un cliente y no dice: se ve en el fondo, donde pasa la luz
   pensamientos: ['¿Qué venden?', '¿Cuánto cuesta?', 'No entendí', '¿Será verdad?', 'Me voy', '¿Dónde hago clic?', 'Se parece a otra', '¿Quién está detrás?', 'Lo veo después', '¿Tienen fotos?', 'No confío', '¿Y ahora qué?', 'Muy largo, no leo', '¿Y si no llega?', 'Mejor pregunto en otro lado', '¿Esto es para mí?'],
-  palabras: { claude: 'Claude Code', codex: 'Codex' },
+  palabras: { claude: 'Claude', codex: 'Codex' },
   pantallas: [
     { tipo: 'juego', fase: 'Juega', emocion: 'sospecha',
       lema: 'Lupa revisa tu página o te ayuda a crearla', titulo: 'Toca las 3 frases con borde verde',
-      inspector: 'Soy Lupa. Mira qué espanta clientes aquí.', requisito: 'Lupa es gratis. Necesitas una computadora con Claude Code (plan Claude Pro) o Codex (tu plan de ChatGPT).',
+      inspector: 'Soy Lupa. Mira qué espanta clientes aquí.', requisito: 'Lupa es gratis. Necesitas una computadora con la app de Claude (plan Pro) o la de ChatGPT, con Codex.',
       url: 'umbral-apartamentos', avance: ['¡Una! Te faltan 2.', '¡Otra! Te falta 1.', '¡Las 3! Toca el botón amarillo.'], arreglar: 'Arreglar las 3 frases', arregla: 'Mira cómo cambian.',
       trozos: [
         { clase: 'titulo', texto: 'Hacemos realidad tus sueños', mejor: 'Apartamentos de 1 a 3 cuartos, listos para mudarte', piensa: 'No entendí qué vendes.', emocion: 'sospecha', inspector: '¿Sueños? ¿Vendes almohadas?' },
         { clase: 'texto', texto: 'Más de 10.000 familias felices', mejor: 'Mira 12 fotos reales de cada apartamento', piensa: '¿Y cómo sé que es verdad?', emocion: 'susto', inspector: '¡Diez mil! Y ni una foto.' },
         { clase: 'boton-falso', texto: 'Enviar', mejor: 'Agendar visita por WhatsApp', piensa: '¿Enviar qué? ¿A quién?', emocion: 'hallazgo', inspector: 'Yo no toco botones misteriosos.' }
       ],
-      tituloFin: 'Ahora sí se entiende qué vende', cierre: 'Esto hago con la que ya tienes. Falta lo mejor.', boton: 'Ahora, construir una' },
+      tituloFin: 'Ahora sí se entiende qué vende', cierre: 'Esto mismo hago con la tuya.', boton: 'Seguir',
+      // La práctica solo sale si la persona la pide: obligatoria quitaba tiempo y se confundía con crear la propia
+      opcional: { guarda: 'practica', boton: 'Práctica: crea una de ejemplo', nota: 'Opcional, son 3 toques. No es tu página: la tuya viene después.' } },
 
-    { tipo: 'construye', fase: 'Juega', emocion: 'saluda',
-      titulo: 'Construye una con Lupa', inspector: 'Primero el plano. Ahí corregir es fácil.',
+    { tipo: 'construye', fase: 'Juega', solo: { practica: 'si' }, emocion: 'saluda',
+      lema: 'Práctica: no es tu página', titulo: 'Ejemplo: así se crea una con Lupa', inspector: 'Umbral es inventada. Toca sin miedo.', saltar: 'Salir de la práctica',
       revisa: ['A quién', 'Qué le preocupa', 'La idea', 'Revisión final'],
       preguntas: [
-        { clave: 'quien', titulo: '¿A quién le vendes?', opciones: opciones(QUIEN), emocion: 'sospecha', dice: 'Si le hablas a todos, nadie se siente llamado.' },
-        { clave: 'duda', titulo: '¿Qué le preocupa?', opciones: opciones(DUDA), emocion: 'hallazgo', dice: 'Respóndele antes de que pregunte.' },
-        { clave: 'idea', titulo: 'Lupa te trae 3 ideas. Elige una', opciones: opciones(IDEA), dibujo: v => foto(v, v === 'cuota' ? 2 : 0) }
+        { clave: 'quien', titulo: '¿A quién le vende Umbral?', opciones: opciones(QUIEN), emocion: 'sospecha', dice: 'Si le hablas a todos, nadie se siente llamado.' },
+        { clave: 'duda', titulo: '¿Qué le preocupa a esa persona?', opciones: opciones(DUDA), emocion: 'hallazgo', dice: 'Respóndele antes de que pregunte.' },
+        { clave: 'idea', titulo: 'Lupa trae 3 ideas. Elige una', opciones: opciones(IDEA), dibujo: v => foto(v, v === 'cuota' ? 2 : 0) }
       ],
       plano, pagina, vive, levanta: 'Reviso todo antes de mostrarla…', sello: 'PASA',
-      tituloFin: 'Toca tu página: ya funciona', cierre: 'Salió de tus respuestas: a quién, qué le preocupa y la idea.',
-      nota: 'Es un ejemplo corto. Con la tuya, Lupa pregunta más y tú eliges entre 3 diseños.', boton: 'Seguir' },
+      tituloFin: 'Así quedó el ejemplo. Tócalo', cierre: 'Salió de tus respuestas: a quién, qué le preocupa y la idea.',
+      nota: 'Era una práctica. Con la tuya, Lupa te hace 4 preguntas y tú eliges entre 3 diseños.', boton: 'Terminar la práctica' },
 
     { tipo: 'caso', fase: 'Juega', emocion: 'susto',
       titulo: 'A mi propia idea le dijo «No pasa»', inspector: 'Ni a quien me creó le perdono una.',
@@ -159,11 +157,11 @@ window.GUIA = {
     { tipo: 'elige', fase: 'Elige', guarda: 'donde', emocion: 'saluda',
       titulo: '¿Cuál usas?', inspector: 'Sirvo en los dos.',
       opciones: [
-        { valor: 'claude', ideal: true, texto: 'Claude Code', sub: 'Con tu plan Claude Pro, en la computadora.' },
-        { valor: 'codex', texto: 'Codex', sub: 'Con tu plan de ChatGPT, en la computadora.' }
+        { valor: 'claude', ideal: true, texto: 'Claude', sub: 'La app de escritorio, con plan Pro o más. También VS Code y terminal.' },
+        { valor: 'codex', texto: 'Codex', sub: 'La app de ChatGPT, con tu plan. También VS Code y terminal.' }
       ], info: ['Todavía no tengo ninguno', [
-        ['Pago Claude Pro', 'Elige Claude Code. En el paso que sigue te digo cómo instalarlo.'],
-        ['Pago ChatGPT', 'Elige Codex. En el paso que sigue te digo cómo instalarlo.'],
+        ['Pago Claude Pro', 'Elige Claude. En el paso que sigue te doy la descarga.'],
+        ['Pago ChatGPT', 'Elige Codex. En el paso que sigue te doy la descarga.'],
         ['No pago ninguno', 'Necesitas uno de los dos: Lupa trabaja dentro de ellos.']]] },
     { tipo: 'dato', fase: 'Elige', solo: { tengo: 'si' }, guarda: 'url', emocion: 'sospecha',
       titulo: '¿Cuál es su dirección?', inspector: 'La voy a mirar como un cliente apurado.',
@@ -172,9 +170,9 @@ window.GUIA = {
 
     /* Los pasos salen de uno en uno: al hacer uno se marca y aparece el siguiente. */
 
-    instalar('si', 'Abre en VS Code la carpeta de tu página', '¿La hiciste en otra herramienta? Usa una carpeta vacía.',
+    instalar('si', 'Abre ahí la carpeta de tu página', '¿La hiciste en otra herramienta? Usa una carpeta vacía.',
       [['¿Y cómo la ve, si la carpeta está vacía?', 'Por su dirección. Te da los textos nuevos para que los pegues tú.']]),
-    instalar('no', 'Crea una carpeta vacía y ábrela en VS Code', 'Llámala «mi-pagina». Ahí se va a guardar tu página.', []),
+    instalar('no', 'Crea una carpeta vacía y ábrela ahí', 'Llámala «mi-pagina».', [['¿Para qué sirve la carpeta?', 'Ahí se va a guardar tu página.']]),
     { tipo: 'paso', fase: 'Tu página', solo: { tengo: 'si' }, emocion: 'sospecha',
       titulo: 'Revisemos tu página', inspector: 'Ya estoy instalado. ¡A trabajar!',
       pasos: [
@@ -182,14 +180,14 @@ window.GUIA = {
         { haz: 'Pégala en {donde} y envía', boton: 'Ya respondió', info: [
           ['Me pide permiso', 'Va a abrir tu página. Acepta.'],
           ['No puede abrir mi página', 'Pon sus archivos o unas capturas en la carpeta y pega la frase otra vez.'],
-          ['No sabe qué es Lupa', 'Cierra {donde} del todo y ábrelo otra vez.']] }
+          NO_SABE] }
       ] },
     { tipo: 'paso', fase: 'Tu página', solo: { tengo: 'no' }, emocion: 'saluda',
       titulo: 'Crea tu página', inspector: 'Primero pregunto. Después se construye.',
       pasos: [
         { haz: 'Copia esta frase', copiar: { claude: 'Landing nueva', codex: '$metodo-landings Landing nueva' }, luego: '¡Copiada! Ahora pégala.' },
         { haz: 'Pégala en {donde} y envía', boton: 'Ya la envié', info: [
-          ['No sabe qué es', 'Cierra {donde} del todo y ábrelo otra vez.']] },
+          NO_SABE] },
         { haz: 'Responde sus preguntas y elige la idea que más te guste', boton: 'Ya elegí', info: [
           ['Me enseña un plan', 'Léelo. Si es tu negocio, acéptalo; si no, dile qué cambiar.'],
           ['No tengo fotos ni logo', 'Sigue igual: deja el espacio marcado y las pones después.'],
@@ -208,7 +206,7 @@ window.GUIA = {
       ] },
     // Quien la creó también comprueba: la abre y la mira con lo aprendido en el juego
     { tipo: 'senal', fase: 'Tu página', solo: { tengo: 'no' }, emocion: 'sospecha',
-      titulo: '¿Ya ves tu página?', texto: 'Escríbele: «Abre mi página en el navegador». Mírala como en el juego.', inspector: 'Ahora el cliente eres tú.',
+      titulo: '¿Ya ves tu página?', texto: 'Escríbele: «Abre mi página en el navegador».', inspector: 'Ahora el cliente eres tú.',
       muestra: ['✅ Revisa esto', 'Se entiende qué vendes', 'Responde lo que le preocupa a tu cliente', 'El botón dice qué pasa al tocarlo'],
       tropiezo: [
         ['Solo veo la primera parte', 'Es normal, primero eliges la idea. Escríbele: «Sigue con mi landing».'],
@@ -228,9 +226,9 @@ window.GUIA = {
       texto: { claude: '¿Te faltan las páginas legales? Escríbele: «Prepara mis páginas legales» y te hace los borradores.', codex: '¿Te faltan las páginas legales? Escríbele: «$metodo-landings Prepara mis páginas legales» y te hace los borradores.' },
       porque: ['¿En qué se basa Lupa?', 'Son más de 50 criterios sobre cómo la gente lee, decide y compra. Los principales dicen en qué estudio se apoyan y qué tan fuerte es la prueba.', 'No garantiza ventas: te muestra lo que no estás viendo.'],
       // Opcional: solo para quien paga los dos. Uno crea y el otro revisa, en cualquier orden
-      info: ['¿Tienes Claude Code y Codex?', [
+      info: ['¿Tienes Claude y Codex?', [
         ['Crea con uno y que el otro la revise', 'Una segunda mirada ve lo que la primera dejó pasar. Es opcional y gasta de los dos planes.'],
-        [{ claude: '1. Abre Codex en esta misma carpeta', codex: '1. Abre Claude Code en esta misma carpeta' }, 'Escríbele: «Sigue el INSTALAR.md de la carpeta lupa». Cuando salga ✅, ciérralo y ábrelo otra vez.'],
+        [{ claude: '1. Abre Codex en esta misma carpeta', codex: '1. Abre Claude, en «Code», en esta misma carpeta' }, 'Escríbele: «Sigue el INSTALAR.md de la carpeta lupa». Cuando salga ✅, abre un chat nuevo ahí mismo.'],
         ['2. Pídele que la revise', { claude: 'Escríbele: «$metodo-landings Pásale la Lupa a mi landing». Que no arregle nada.', codex: 'Escríbele: «Pásale la Lupa a mi landing». Que no arregle nada.' }],
         ['3. Vuelve a {donde} con las pistas', 'Pégaselas y que las arregle él. Si los dos cambian la página, se pisan.']
       ], 'Dos detectives ven más que uno.'],

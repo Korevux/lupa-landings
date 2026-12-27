@@ -5,7 +5,7 @@
   const suena = tono => { if (!sonido) return; try { audio = audio || new AudioContext(); const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime;
     o.type = 'sine'; o.frequency.setValueAtTime(tono, t); o.frequency.exponentialRampToValueAtTime(tono * 1.5, t + .12); g.gain.setValueAtTime(.12, t); g.gain.exponentialRampToValueAtTime(.001, t + .22);
     o.connect(g).connect(audio.destination); o.start(t); o.stop(t + .23); } catch {} };
-  const caja = $('#pantalla'), clave = 'guia4-' + G.id;
+  const caja = $('#pantalla'), clave = 'guia5-' + G.id;
   let e = { n: 0, s: 0, r: {}, h: {} };          // n: pantalla · s: paso dentro de ella · r: respuestas · h: cuántos pasos se hicieron en cada pantalla
   try { const g = JSON.parse(localStorage.getItem(clave)); if (g && g.r && g.h && g.n >= 0) e = g; } catch {}
   const guarda = () => { try { localStorage.setItem(clave, JSON.stringify(e)); } catch {} };
@@ -52,13 +52,15 @@
     document.body.append(z); setTimeout(() => z.remove(), 1500); };
 
   const casos = p => el('div', { className: 'casos' }, ...p.casos.map(([i, t]) => el('figure', {}, el('img', { src: i, alt: t, loading: 'lazy' }), el('figcaption', { textContent: t }))));
-  const enlaces = p => (p.enlaces || []).map(([t, u]) => el('a', { className: 'boton dos', href: u, target: '_blank', rel: 'noopener', textContent: t }));
+  const enlaces = p => (va(p.enlaces) || []).map(([t, u]) => el('a', { className: 'boton dos', href: u, target: '_blank', rel: 'noopener', textContent: t }));
 
   const tipos = {
     // Se tocan las frases con borde verde, en cualquier orden: una mano señala la siguiente y la lupa va sola. También se puede arrastrar la lupa. No se puede perder.
     // Lo que piensa el cliente y lo que dice el personaje salen debajo de la frase, donde la persona está mirando.
     juego(p) {
-      const pie = el('div'), marca = el('b', { className: 'marca', textContent: `0/${p.trozos.length}` });
+      // Con «opcional», la pantalla que sigue solo sale si la persona la pide
+      const pasa = v => { if (p.opcional) e.r[p.opcional.guarda] = v; sigue(); };
+      const pie = el('div', { className: 'pie' }), marca = el('b', { className: 'marca', textContent: `0/${p.trozos.length}` });
       const capa = oculta => {
         const c = el('div', { className: oculta ? 'rayos' : 'cara' }, el('div', { className: 'url' }, el('span', { textContent: p.url })));
         if (oculta) c.setAttribute('aria-hidden', 'true'); else { c.firstChild.append(marca); c.setAttribute('aria-live', 'polite'); }
@@ -121,9 +123,9 @@
         // Cada arreglo queda junto a lo que decía antes, para poder comparar
         for (const t of trozos) { t.b.classList.add('sano'); t.b.children[1].textContent = 'Antes: ' + t.texto; suena(700); await descifra(t.b.firstChild, t.mejor); await new Promise(r => setTimeout(r, 260)); }
         marca.textContent = 'PASA'; falsa.classList.add('lista'); suena(1040); chispas(falsa); dice('orgulloso', p.cierre); if (p.tituloFin) $('h1').textContent = p.tituloFin;
-        pie.replaceChildren(boton(p.boton, sigue)); pie.firstChild.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        pie.replaceChildren(boton(p.boton, () => pasa('no')), ...(p.opcional ? [boton(p.opcional.boton, () => pasa('si'), 'boton dos'), el('p', { className: 'nota', textContent: p.opcional.nota })] : [])); pie.lastChild.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
       };
-      pie.append(boton('Saltar', sigue, 'plano')); pie.firstChild.style.fontSize = '17px'; senala();
+      pie.append(boton('Saltar', () => pasa('no'), 'plano')); pie.firstChild.style.fontSize = '17px'; senala();
       requestAnimationFrame(() => reposa(false));
       return [falsa, pie];
     },
@@ -132,7 +134,7 @@
     construye(p) {
       const r = {}, hoja = el('div', { className: 'boceto' }), voz = el('span'), zona = el('div', { className: 'pregunta' });
       const checks = el('ol', { className: 'checks' }, ...p.revisa.map(t => el('li', { textContent: t })));
-      const obra = el('div', { className: 'obra' }, checks, hoja, voz), salta = boton('Saltar', sigue, 'plano'), tramo = el('div', { className: 'tramo' }); let i = 0;
+      const obra = el('div', { className: 'obra' }, checks, hoja, voz), salta = boton(p.saltar || 'Saltar', sigue, 'plano'), tramo = el('div', { className: 'tramo' }); let i = 0;
       hoja.setAttribute('aria-live', 'polite'); hoja.innerHTML = p.plano(r);
       const habla = (emocion, texto) => { voz.className = 'voz'; voz.replaceChildren(el('img', { src: $('#figura .c-' + emocion).src, alt: '' }), el('b', { textContent: texto })); void voz.offsetWidth; voz.className = 'voz ya'; };
       const pregunta = () => { const q = p.preguntas[i];

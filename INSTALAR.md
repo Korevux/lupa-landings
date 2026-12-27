@@ -13,4 +13,8 @@ La persona puede ser nueva: háblale sencillo, hazlo tú y no le pidas escribir 
 4. Comprueba que existen los destinos y su `SKILL.md`. No toques nada de la otra herramienta.
 5. No instales Node, Playwright ni nada más: es opcional y solo si lo pide.
 6. Responde solo esto, con el nombre de tu herramienta:
-   > ✅ Lupa está instalada. Cierra <Claude Code o Codex>, ábrelo otra vez en esta carpeta y escribe: **Pásale la Lupa a mi landing** y la dirección de tu página. Si todavía no tienes página, escribe: **Landing nueva**
+   > ✅ Lupa está instalada. Abre un chat nuevo en esta misma carpeta y escribe: **Pásale la Lupa a mi landing** y la dirección de tu página. Si todavía no tienes página, escribe: **Landing nueva**
+
+   En Codex, pon `$metodo-landings` al principio de las dos frases: **$metodo-landings Pásale la Lupa a mi landing** y **$metodo-landings Landing nueva**.
+
+   Si la persona está en VS Code o en la terminal, cambia la segunda frase por: «Cierra <Claude Code o Codex> y ábrelo otra vez en esta carpeta».

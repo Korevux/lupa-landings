@@ -4,16 +4,19 @@ Lupa mira tu página como un cliente desconfiado y te dice qué falla, qué pien
 
 ## 👉 [Abrir la guía (se juega)](https://korevux.github.io/lupa-landings/)
 
-Necesitas Claude Code (con Claude Pro) o Codex (con tu plan de ChatGPT), en la computadora. Lupa es gratis.
+Necesitas una computadora con la app de Claude (plan Pro o más) o la de ChatGPT, con Codex (tu plan de ChatGPT). Lupa es gratis.
 
-Se usan dentro de [VS Code](https://code.visualstudio.com/download), que también es gratis: ábrelo, entra en Extensiones e instala «Claude Code», de Anthropic, o «Codex», de OpenAI. Paso a paso: [Claude Code](https://code.claude.com/docs/es/vs-code) (en español) y [Codex](https://learn.chatgpt.com/docs/codex/ide) (en inglés).
+- **[App de Claude](https://claude.com/download):** entra con tu cuenta y toca «Code», arriba a la izquierda. [Paso a paso, en español](https://code.claude.com/docs/es/desktop-quickstart).
+- **[App de ChatGPT](https://chatgpt.com/download/):** entra con tu cuenta y elige «Codex». [Paso a paso, en inglés](https://learn.chatgpt.com/docs/app).
+
+¿Usas VS Code o la terminal? También vale. En VS Code: Archivo, Abrir carpeta, y abre ahí Claude Code o Codex. En la terminal: entra en la carpeta y escribe `claude` o `codex`. Lo demás es igual.
 
 ## Instalar
 1. [Descarga el zip](https://korevux.github.io/lupa-landings/lupa.zip). No lo abras ni lo muevas.
-2. En VS Code, abre la carpeta de tu página (o una vacía, si no tienes o la hiciste en otra herramienta). Abre ahí Claude Code o Codex y escribe: `Busca lupa.zip en mis Descargas o aquí (quizá ya es una carpeta lupa). Descomprímelo en esta carpeta y sigue su INSTALAR.md`
-3. Cuando salga ✅, cierra VS Code, ábrelo otra vez en la misma carpeta y escribe: `Pásale la Lupa a mi landing` y la dirección de tu página (o `Landing nueva`, si todavía no tienes)
+2. En la app, abre la carpeta de tu página (o una vacía, si no tienes o la hiciste en otra herramienta). En Claude: debajo de donde escribes, «Local» y luego «Open folder…». Ahí escribe: `Busca lupa.zip en mis Descargas o aquí (quizá ya es una carpeta lupa). Descomprímelo en esta carpeta y sigue su INSTALAR.md`
+3. Cuando salga ✅, abre un chat nuevo en la misma carpeta y escribe: `Pásale la Lupa a mi landing` y la dirección de tu página (o `Landing nueva`, si todavía no tienes)
 
-**¿Funcionó?** Cada pista copia un texto de tu página después de «Dice». Búscalo: si está ahí, Lupa la leyó. ¿Quieres practicar antes? [`practica/index.html`](practica/index.html) es una inmobiliaria inventada con 3 fallas.
+**¿Funcionó?** Cada pista copia un texto de tu página después de «Dice». Búscalo: si está ahí, Lupa la leyó. ¿Quieres probar antes la revisión? [`practica/index.html`](practica/index.html) es una inmobiliaria inventada con 3 fallas.
 
 ## Usar
 - `Pásale la Lupa a mi landing`: semáforo y 3 pistas.
@@ -22,12 +25,12 @@ Se usan dentro de [VS Code](https://code.visualstudio.com/download), que tambié
 - `Prepara mis páginas legales`: mira tu página, te pregunta lo que falta y escribe los borradores (aviso legal, privacidad, términos, cookies y, si cobras en línea, venta y devoluciones), con la ley en que se apoya cada uno y su enlace oficial. Trae Argentina, Chile, Colombia, España, México y Venezuela; en otro país, la busca. Tú los lees y decides.
 - `Haz que me encuentren en Google`: deja listos el título, la descripción, el mapa del sitio, los permisos y los datos del negocio, y te acompaña paso a paso en Search Console. Google decide si te muestra y cuándo.
 
-En Codex, si no la reconoce, empieza con `$metodo-landings`.
+En Codex, si no la reconoce, empieza con `$metodo-landings` (en la app de ChatGPT, escribe `@` y elige `metodo-landings`).
 
-### ¿Tienes Claude Code y Codex? Crea con uno y que el otro la revise
+### ¿Tienes Claude y Codex? Crea con uno y que el otro la revise
 Es opcional y sirve en los dos sentidos. Una segunda mirada ve lo que la primera dejó pasar; gasta de los dos planes.
 1. Crea tu página con el que prefieras.
-2. Abre el otro en la misma carpeta y escribe: `Sigue el INSTALAR.md de la carpeta lupa`. Cuando salga ✅, ciérralo y ábrelo otra vez.
+2. Abre el otro en la misma carpeta y escribe: `Sigue el INSTALAR.md de la carpeta lupa`. Cuando salga ✅, abre un chat nuevo ahí mismo.
 3. Pídele que la revise, sin arreglar nada: en Claude Code, `Pásale la Lupa a mi landing`; en Codex, `$metodo-landings Pásale la Lupa a mi landing`.
 4. Pega las pistas en el que la creó, para que las arregle él. Si los dos cambian la página, se pisan.
 
