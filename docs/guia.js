@@ -4,11 +4,15 @@
   // Encendido desde el inicio; quien lo apaga no lo vuelve a oír al regresar. El navegador solo deja sonar después del primer toque: ahí se abre el audio
   let sonido = true, audio; try { sonido = localStorage.getItem('guia-sonido') !== 'no'; } catch {}
   const abreAudio = () => { if (!sonido) return; try { audio = audio || new AudioContext(); if (audio.state === 'suspended') audio.resume(); } catch {} };
-  addEventListener('click', abreAudio, true);
-  const suena = tono => { if (!sonido || !audio) return; try { const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime;
-    o.type = 'sine'; o.frequency.setValueAtTime(tono, t); o.frequency.exponentialRampToValueAtTime(tono * 1.5, t + .12); g.gain.setValueAtTime(.12, t); g.gain.exponentialRampToValueAtTime(.001, t + .22);
-    o.connect(g).connect(audio.destination); o.start(t); o.stop(t + .23); } catch {} };
-  const caja = $('#pantalla'), clave = 'guia5-' + G.id;
+  // de → a: tono al empezar y al terminar · espera: segundos antes de sonar, para no pisar el del toque
+  const suena = (de, a = de * 1.5, { vol = .12, dura = .22, espera = 0 } = {}) => { if (!sonido || !audio) return; try { const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime + espera;
+    o.type = 'sine'; o.frequency.setValueAtTime(de, t); o.frequency.exponentialRampToValueAtTime(a, t + dura * .55); g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.001, t + dura);
+    o.connect(g).connect(audio.destination); o.start(t); o.stop(t + dura + .01); } catch {} };
+  // Todo lo que se toca suena, y cada cosa distinto: seguir sube, atrás baja, omitir es corto y lo demás es un toque suave
+  addEventListener('click', ev => { abreAudio(); const b = ev.target.closest?.('button,a,summary'); if (!b || b.id === 'sonido') return;
+    if (b.id === 'atras') suena(620, 330, { vol: .11, dura: .2 }); else if (b.id === 'omitir') suena(430, 520, { vol: .08, dura: .12 });
+    else if (b.matches('.boton:not(.dos)')) suena(440, 880, { dura: .2 }); else suena(560, 690, { vol: .08, dura: .11 }); }, true);
+  const caja = $('#pantalla'), clave = 'guia6-' + G.id;
   let e = { n: 0, s: 0, r: {}, h: {} };          // n: pantalla · s: paso dentro de ella · r: respuestas · h: cuántos pasos se hicieron en cada pantalla
   try { const g = JSON.parse(localStorage.getItem(clave)); if (g && g.r && g.h && g.n >= 0) e = g; } catch {}
   const guarda = () => { try { localStorage.setItem(clave, JSON.stringify(e)); } catch {} };
@@ -33,8 +37,12 @@
     cambiando = true; const v = document.startViewTransition(() => pinta(true)); caja.setAttribute('aria-busy', 'true');
     v.ready.catch(() => {}); v.updateCallbackDone.finally(() => { cambiando = false; }); v.finished.finally(() => caja.removeAttribute('aria-busy'));
     setTimeout(() => v.skipTransition(), 900); };   // en un equipo lento, no se espera al efecto
-  const ir = (n, atras) => { if (cambiando) return; e.n = Math.max(0, Math.min(n, lista().length - 1)); const p = lista()[e.n]; e.s = atras && p.pasos ? p.pasos.length - 1 : 0; guarda(); cambia(); };
+  const ir = (n, atras) => { if (cambiando) return; e.n = Math.max(0, Math.min(n, lista().length - 1)); const p = lista()[e.n]; e.s = atras && p.pasos && (e.h[G.pantallas.indexOf(p)] || 0) >= p.pasos.length ? p.pasos.length - 1 : 0; guarda(); cambia(); };
   const sigue = () => ir(e.n + 1);
+  // Al pie de cada pantalla, siempre en el mismo sitio: «Atrás» y, donde se puede, «Omitir». Cada tipo dice qué hace omitir con omitible(función, texto)
+  let saltar = null; const atras = el('button', { type: 'button', id: 'atras', textContent: '← Atrás' }), omite = el('button', { type: 'button', id: 'omitir', onclick: () => saltar && saltar() }), botonera = el('nav', { className: 'mueve' }, atras, omite);
+  botonera.setAttribute('aria-label', 'Moverse por la guía');
+  const omitible = (f, texto = 'Omitir') => { saltar = f; omite.hidden = !f; if (f) omite.textContent = tx(texto) + ' →'; };
 
   async function copia(texto) {
     try { await navigator.clipboard.writeText(texto); return true; } catch {}
@@ -96,9 +104,9 @@
         suelta(); if (t.visto || fin) return; t.visto = true; [t.b, t.r].forEach(q => q.classList.add('visto'));
         const van = trozos.filter(q => q.visto).length; marca.textContent = `${van}/${trozos.length}`;
         lupa.classList.remove('pum'); void lupa.offsetWidth; lupa.classList.add('pum');
-        try { navigator.vibrate && navigator.vibrate(35); } catch {} suena(520 + van * 130); dice(t.emocion, p.avance[van - 1]); senala(); alRato();
+        try { navigator.vibrate && navigator.vibrate(35); } catch {} suena(520 + van * 130, undefined, { espera: .05 }); dice(t.emocion, p.avance[van - 1]); senala(); alRato();
         // No se arregla sola: la persona termina de leer y decide cuándo
-        if (van === trozos.length) { fin = true; const b = boton(p.arreglar, () => { b.disabled = true; arregla(); }, 'boton i-magia'); pie.replaceChildren(b); setTimeout(() => b.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 1100); }
+        if (van === trozos.length) { fin = true; omitible(null); const b = boton(p.arreglar, () => { b.disabled = true; arregla(); }, 'boton i-magia'); pie.replaceChildren(b); setTimeout(() => b.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 1100); }
       };
       // Si la lupa se queda un instante sobre una falla, la lee y la atrapa
       const mira = () => {
@@ -128,7 +136,7 @@
         marca.textContent = 'PASA'; falsa.classList.add('lista'); suena(1040); chispas(falsa); dice('orgulloso', p.cierre); if (p.tituloFin) $('h1').textContent = p.tituloFin;
         pie.replaceChildren(boton(p.boton, () => pasa('no')), ...(p.opcional ? [boton(p.opcional.boton, () => pasa('si'), 'boton dos'), el('p', { className: 'nota', textContent: p.opcional.nota })] : [])); pie.lastChild.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
       };
-      pie.append(boton('Saltar', () => pasa('no'), 'plano')); pie.firstChild.style.fontSize = '17px'; senala();
+      omitible(() => pasa('no')); senala();
       requestAnimationFrame(() => reposa(false));
       return [falsa, pie];
     },
@@ -137,28 +145,28 @@
     construye(p) {
       const r = {}, hoja = el('div', { className: 'boceto' }), voz = el('span'), zona = el('div', { className: 'pregunta' });
       const checks = el('ol', { className: 'checks' }, ...p.revisa.map(t => el('li', { textContent: t })));
-      const obra = el('div', { className: 'obra' }, checks, hoja, voz), salta = boton(p.saltar || 'Saltar', sigue, 'plano'), tramo = el('div', { className: 'tramo' }); let i = 0;
+      const obra = el('div', { className: 'obra' }, checks, hoja, voz), tramo = el('div', { className: 'tramo' }); let i = 0;
       hoja.setAttribute('aria-live', 'polite'); hoja.innerHTML = p.plano(r);
       const habla = (emocion, texto) => { voz.className = 'voz'; voz.replaceChildren(el('img', { src: $('#figura .c-' + emocion).src, alt: '' }), el('b', { textContent: texto })); void voz.offsetWidth; voz.className = 'voz ya'; };
       const pregunta = () => { const q = p.preguntas[i];
         zona.replaceChildren(el('h2', { textContent: q.titulo }), el('div', { className: q.dibujo ? 'tres dibujos' : 'tres' }, ...q.opciones.map(o => {
           const b = boton(o.texto, () => elige(q, o), 'ficha'); if (q.dibujo) b.insertAdjacentHTML('afterbegin', q.dibujo(o.valor)); return b; }))); };
       const elige = (q, o) => {
-        if (p.preguntas[i] !== q) return; r[q.clave] = o.valor; checks.children[i++].className = 'ok'; suena(560 + i * 120);
+        if (p.preguntas[i] !== q) return; r[q.clave] = o.valor; checks.children[i++].className = 'ok'; suena(560 + i * 120, undefined, { espera: .1 });
         if (i === p.preguntas.length) return levanta();
         hoja.innerHTML = p.plano(r, q.clave); dice(q.emocion, `¡Bien! Van ${i} de ${p.preguntas.length}.`); habla(q.emocion, q.dice); pregunta();
         requestAnimationFrame(() => zona.scrollIntoView({ block: 'nearest', behavior: 'smooth' }));
       };
       const levanta = async () => {
-        zona.replaceChildren(); salta.remove(); voz.className = 'voz'; obra.classList.add('levanta'); dice('sospecha', p.levanta); obra.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        zona.replaceChildren(); omitible(null); voz.className = 'voz'; obra.classList.add('levanta'); dice('sospecha', p.levanta); obra.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
         await new Promise(ok => setTimeout(ok, 1500)); if (!obra.isConnected) return;
         obra.classList.remove('levanta'); obra.classList.add('lista'); hoja.removeAttribute('aria-live'); hoja.className = 'pagina'; hoja.innerHTML = p.pagina(r); p.vive(hoja, r);
         checks.lastChild.className = 'ok'; (hoja.querySelector('[data-sello]') || hoja).append(el('b', { className: 'pasa', textContent: p.sello })); $('h1').textContent = p.tituloFin; suena(1040); chispas(hoja); dice('orgulloso', p.cierre);
         zona.replaceChildren(el('p', { className: 'nota', textContent: p.nota })); tramo.append(boton(p.boton, sigue, 'boton fijo'));   // siempre a la vista, aunque la página sea larga
         $('h1').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
       };
-      salta.style.fontSize = '17px'; pregunta();
-      tramo.append(obra, zona, salta); return [tramo];
+      omitible(sigue, p.saltar); pregunta();
+      tramo.append(obra, zona); return [tramo];
     },
     // Qué trae y por qué usarlo: tarjetas de una línea; el detalle va plegado
     trae: p => [el('ul', { className: 'trae' }, ...p.trae.map(([i, t]) => el('li', {}, el('span', { textContent: i, ariaHidden: 'true' }), el('b', { textContent: t })))), boton(p.boton, sigue), ...(p.info ? [ayudas(p.info[1], p.info[0], 'saluda', p.info[2])] : [])],
@@ -182,10 +190,10 @@
     paso(p) {
       const N = p.pasos.length, llave = G.pantallas.indexOf(p), hechos = el('ol', { className: 'hechos' }), actual = el('div', { className: 'actual' });
       if (!(e.s < N)) e.s = 0;
-      const hecho = (i, frase) => {
+      const hecho = (i, frase, omitido) => {
         if (i !== e.s) return;                                                 // un doble toque no salta pasos
-        suena(620 + i * 90); e.h[llave] = Math.max(e.h[llave] || 0, i + 1); if (i + 1 >= N) return sigue();
-        e.s = i + 1; guarda(); dibuja(); dice('hallazgo', frase || '¡Bien! Sigue este.');
+        if (!omitido) suena(620 + i * 90, undefined, { espera: .12 }); e.h[llave] = Math.max(e.h[llave] || 0, i + 1); if (i + 1 >= N) return sigue();
+        e.s = i + 1; guarda(); dibuja(); omitido ? dice('saluda', 'Vale, seguimos con este.') : dice('hallazgo', frase || '¡Bien! Sigue este.');
         actual.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); actual.focus({ preventScroll: true });
       };
       const accion = (x, i) => {
@@ -213,6 +221,8 @@
       const dibuja = () => {
         const i = e.s, x = p.pasos[i];
         hechos.hidden = !i;
+        // «Ya lo descargué» ya sirve para omitir ese paso. Quien ya tiene todo listo puede pasar la pantalla entera desde el primero
+        if (x.descarga) omitible(null); else if (!i && p.yaEsta) omitible(sigue, p.yaEsta); else omitible(() => hecho(i, '', true));
         hechos.replaceChildren(...p.pasos.slice(0, i).map((h, j) => {
           const b = boton('', () => { e.s = j; guarda(); dibuja(); }, 'hecho'); b.append(el('span', { textContent: h.haz }), el('u', { textContent: 'Repetir' })); return el('li', {}, b);
         }));
@@ -222,6 +232,7 @@
       actual.tabIndex = -1; dibuja(); return [hechos, actual];
     },
     senal(p) {
+      omitible(sigue);
       const d = ayudas(p.tropiezo); d.hidden = true;
       return [el('div', { className: 'chat' }, ...p.muestra.map(t => el('p', { textContent: t }))),
         el('div', { className: 'duo' }, boton('Sí 🎉', sigue),
@@ -242,20 +253,20 @@
   function pinta(mueve) {
     const L = lista(); if (e.n >= L.length) e.n = L.length - 1;
     const p = L[e.n], fase = G.fases.indexOf(p.fase);
-    $('#atras').hidden = e.n === 0;
+    atras.hidden = e.n === 0; omitible(null);
     $('#fases').replaceChildren(...G.fases.map((f, i) => {
       const li = el('li', { textContent: f, className: i < fase ? 'hecha' : i === fase ? 'actual' : '' });
       if (i === fase) li.setAttribute('aria-current', 'step'); return li;
     }));
     dice(p.emocion || 'saluda', p.inspector);
     caja.dataset.tipo = p.tipo;
-    caja.replaceChildren(...(p.lema ? [el('p', { className: 'lema', textContent: p.lema })] : []), el('h1', { textContent: p.titulo }), ...(p.texto ? [el('p', { textContent: p.texto })] : []), ...tipos[p.tipo](p), ...(p.requisito ? [el('p', { className: 'requisito', textContent: p.requisito })] : []));
+    caja.replaceChildren(...(p.lema ? [el('p', { className: 'lema', textContent: p.lema })] : []), el('h1', { textContent: p.titulo }), ...(p.texto ? [el('p', { textContent: p.texto })] : []), ...tipos[p.tipo](p), botonera, ...(p.requisito ? [el('p', { className: 'requisito', textContent: p.requisito })] : []));
     if (mueve) { scrollTo(0, 0); caja.focus({ preventScroll: true }); }
   }
   $('#figura').innerHTML = window.PERSONAJE;
   $('#sonido').setAttribute('aria-pressed', sonido);
   $('#sonido').onclick = () => { sonido = !sonido; try { localStorage.setItem('guia-sonido', sonido ? 'si' : 'no'); } catch {} $('#sonido').setAttribute('aria-pressed', sonido); abreAudio(); suena(660); };
-  $('#atras').onclick = () => { if (e.s) { e.s--; guarda(); pinta(true); } else ir(e.n - 1, true); };
+  atras.onclick = () => { if (e.s) { e.s--; guarda(); pinta(true); } else ir(e.n - 1, true); };
   // El mundo: la luz sigue al mouse o al dedo; en el teléfono, si nadie toca, pasea sola
   const dicen = $('.dicen'), raiz = document.documentElement.style, luz = (x, y) => { dicen.style.setProperty('--mx', x); dicen.style.setProperty('--my', y); };
   (G.pensamientos || []).forEach((t, i) => { const s = el('span', { textContent: t }); s.style.cssText = `left:${(i * 37 + 4) % 82}%;top:${(i * 61 + 7) % 95}%;--s:${[15, 24, 18, 32][i % 4]}px`; dicen.append(s); });

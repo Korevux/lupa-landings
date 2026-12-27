@@ -15,7 +15,7 @@ const APP = {
 const NO_SABE = ['No sabe qué es Lupa', { claude: 'Cierra la app del todo, ábrela otra vez en la misma carpeta y pega la frase.', codex: 'Escribe @, elige «metodo-landings» y pega la frase. Si no sale, cierra la app del todo y ábrela otra vez.' }];
 // Los pasos de instalar son iguales con o sin página; solo cambia el tercero.
 const instalar = (tengo, haz, nota, extra) => ({ tipo: 'paso', fase: 'Tu página', solo: { tengo }, emocion: 'saluda',
-  titulo: 'Instala Lupa', inspector: 'Un paso a la vez. Se hace una sola vez.',
+  titulo: 'Instala Lupa', inspector: 'Un paso a la vez. Se hace una sola vez.', yaEsta: 'Ya tengo Lupa',
   pasos: [
     { haz: { claude: 'Abre la app de Claude', codex: 'Abre la app de ChatGPT' }, nota: { claude: 'En tu computadora. Entra con tu cuenta y toca «Code», arriba a la izquierda.', codex: 'En tu computadora. Entra con tu cuenta y elige «Codex».' }, boton: 'Ya estoy ahí', luego: '¡Bien! Ahora descárgame.',
       ver: { claude: [['Descargar la app', 'https://claude.com/download']], codex: [['Descargar la app', 'https://chatgpt.com/download/']] }, info: APP },
@@ -145,19 +145,12 @@ window.GUIA = {
     { tipo: 'trae', fase: 'Juega', emocion: 'orgulloso',
       titulo: 'Qué es Lupa', inspector: '¡Mucho gusto!', texto: 'Enseña a Claude o Codex a mirar tu página como un cliente.',
       trae: [['🔍', 'Dice qué frase falla y da otra'], ['📚', 'Más de 50 criterios explicados'], ['🎨', '3 diseños para crear la tuya'], ['🔒', 'No publica sin tu sí']],
-      boton: 'Seguir', info: ['¿No es lo mismo sin Lupa?', [
+      boton: 'Empezar con mi página', info: ['¿No es lo mismo sin Lupa?', [
         ['Sin Lupa', 'Tú tienes que saber qué preguntar y en qué fijarte.'],
         ['Con Lupa', 'Ya trae la lista, el orden y la forma de responder: la frase que falla, lo que piensa tu cliente y el texto nuevo.'],
         ['También trae', 'Borradores de tus páginas legales, con las leyes de 6 países, y los pasos para que Google te encuentre.'],
         ['Qué no hace', 'No garantiza ventas. Te muestra lo que no estás viendo.']
       ], 'Buena pregunta. Compara.'] },
-
-    { tipo: 'caso', fase: 'Juega', emocion: 'susto',
-      titulo: 'A mi propia idea le dijo «No pasa»', inspector: 'Ni a quien me creó le perdono una.',
-      texto: 'Había ganado una votación, pero parecía plantilla. La rehíce con Lupa y hoy está publicada.',
-      // La misma parte en las dos, los pedidos de hoy: la maqueta votada y atentify.com el 2026-12-26,
-      casos: [['img/antes.webp', 'Antes: solo miras'], ['img/despues.webp', 'Después: tú confirmas']],
-      boton: 'Quiero la mía', enlaces: [['Ver la página real', 'https://atentify.com']] },
 
     { tipo: 'elige', fase: 'Elige', guarda: 'tengo', emocion: 'saluda',
       titulo: '¿Ya tienes una página?', inspector: 'Las dos respuestas sirven.',

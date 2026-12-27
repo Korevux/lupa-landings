@@ -25,7 +25,7 @@ button{cursor:pointer}
 .dicen span{position:absolute;white-space:nowrap;font:700 var(--s)/1 var(--grande);color:var(--verde);opacity:.2}@media(min-width:820px){.dicen span{opacity:.42}}
 .barra{display:flex;align-items:center;gap:12px;width:100%;max-width:1040px;margin:0 auto;padding:10px 16px}
 .plano{display:grid;place-items:center;background:none;border:0;min-width:44px;min-height:44px;font-size:24px}
-#atras[hidden]{display:block;visibility:hidden}
+.mueve{display:flex;justify-content:space-between;gap:12px}.mueve button{min-height:48px;padding:8px 18px;border:0;border-radius:14px;background:#ffffff12;color:#fff;font-weight:700;font-size:17px;box-shadow:inset 0 0 0 1.5px #ffffff2e}.mueve button[hidden]{display:none}.mueve #atras{flex:none;white-space:nowrap}.mueve #omitir{margin-left:auto}.mueve button:hover{box-shadow:inset 0 0 0 2px var(--verde)}.mueve button:active{transform:scale(.97)}
 #fases{flex:1;display:flex;gap:8px;list-style:none;padding:0}
 #fases li{position:relative;flex:1;white-space:nowrap;font-size:clamp(12.5px,3.6vw,14px);font-weight:700;color:var(--suave);padding-top:12px}
 #fases li:before{content:"";position:absolute;left:0;right:0;top:2px;height:5px;border-radius:9px;background:#ffffff26}
@@ -131,8 +131,8 @@ details pre,.frase pre{white-space:pre-wrap;overflow-wrap:anywhere;font:500 15px
 .boceto .nuevo{animation:escrito .8s both}
 .hueco{margin-top:12px;padding:12px;border:2px dashed #ffffff8c;border-radius:12px;text-align:center;font-size:15px;font-weight:700}
 .obra .voz{margin:10px 12px 12px}.voz.ya{display:flex;animation:salta .35s .25s both}
-.pie{display:grid;gap:12px}.pie>.nota{margin:0;text-align:center}.pie>.plano{justify-self:start}
-.tramo{display:flex;flex-direction:column;gap:14px}#pantalla>.tramo>.boton.fijo{position:sticky;bottom:12px;z-index:6;flex:none}.tramo>.plano{align-self:flex-start}
+.pie{display:grid;gap:12px}.pie:empty{display:none}.pie>.nota{margin:0;text-align:center}
+.tramo{display:flex;flex-direction:column;gap:14px}#pantalla>.tramo>.boton.fijo{position:sticky;bottom:12px;z-index:6;flex:none}
 .pregunta{display:grid;gap:12px;scroll-margin-bottom:14px}.tres{display:grid;gap:9px}
 .ficha{min-height:54px;padding:10px 16px;border:0;border-radius:14px;background:var(--vidrio);color:#fff;font-weight:800;font-size:18px;line-height:1.2;text-align:left;box-shadow:inset 0 0 0 1.5px #ffffff47,inset 0 2px 0 #ffffff24,0 10px 26px #0007;transition:transform .14s,box-shadow .2s}.ficha:hover{box-shadow:inset 0 0 0 2px var(--verde),0 12px 30px #35c77933}.ficha:active{transform:scale(.97)}
 .tres.dibujos{grid-template-columns:repeat(3,1fr)}.dibujos .ficha{padding:4px 6px 14px;text-align:center;font-size:15px;display:grid;align-content:start;gap:2px;background:radial-gradient(90% 60% at 50% 42%,#2c5a60,#0b1d22)}.dibujos img{width:100%;height:auto;aspect-ratio:1/.9;object-fit:contain;filter:drop-shadow(0 10px 12px #0008)}
