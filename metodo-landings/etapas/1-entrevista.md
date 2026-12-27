@@ -6,22 +6,7 @@ Una sola ronda de preguntas y un solo sí. Con eso se crea la página. Modelo su
 Lee lo que la persona ya dijo, la carpeta abierta, su web, Instagram, Maps o su producto (código, demo). **Lo que ya se sabe no se pregunta.** Todavía no se construye nada.
 
 ## 2. La ronda única
-Un solo mensaje, máximo 4 preguntas (las de `SKILL.md`), solo con lo que falte. Quita las que ya tengas respondidas; si ya se sabe algo, escríbelo como propuesta para que solo corrija. Si no sabes nada del negocio, mándala así, en el chat:
-```
-**Paso 1 de 7 · Tu negocio** · Ahora: cuatro preguntas, las únicas · Después: te muestro el plan
-
-Respóndeme como te salga, aunque sea corto. Lo que no sepas, lo propongo yo.
-
-1. ¿Qué vendes, en qué ciudad y país? Si tienes Instagram, web o Maps, pega el enlace.
-2. ¿Quién te compra y qué problema le resuelves?
-3. ¿Qué quieres que haga quien entre: escribirte por WhatsApp, reservar, comprar? Pon el número o el enlace.
-4. ¿Cómo quieres que se vea? Dime un color o un estilo, pega el enlace o sube una captura de una página que te guste, o escribe «déjamelo a ti».
-
-Si tienes logo, fotos o reseñas reales, ponlos en esta carpeta. Si no, sigo y te marco el hueco.
-```
-- Con opciones para tocar (`AskUserQuestion`) solo si ya tienes respuestas que proponer; la recomendada primero.
-- **La 4 se hace siempre**, salvo que ya la haya dicho. Con lo que responda, o si no dice nada, salen tres propuestas de diseño (`diseno.md`).
-- Una repregunta solo si algo se contradice o si sin eso no se sabe qué se vende.
+Es la de `SKILL.md`, tal cual: máximo 4 preguntas con respuestas sugeridas, en un solo mensaje y solo con lo que falte. Con lo que responda a la 4, o si no dice nada, salen tres propuestas de diseño (`diseno.md`). Una repregunta solo si algo se contradice o si sin eso no se sabe qué se vende.
 
 ## 3. Llena la ficha tú solo y busca el diseño
 Ya corriste `mirar.cjs … --galeria` (es la primera orden de esta parada). Suma las de su rubro y las del mismo momento, y mira las capturas (`diseno.md`, parte 1). **«No pude abrirlas» solo se dice si la herramienta lo dijo.**

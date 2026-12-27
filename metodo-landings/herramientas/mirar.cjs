@@ -42,7 +42,7 @@ const galeria = async () => {
       if (!b && NAV) return await conNavegador(u);
       if (!b && local(u)) return { mal: 'sin Playwright, Chrome ni Edge no puedo mirar un archivo' };
       if (!b) { const r = await fetch(u, { signal: AbortSignal.timeout(20000), headers: { 'user-agent': 'Mozilla/5.0' } }), x = await r.text(), t = limpia((x.match(/<title[^>]*>([\s\S]*?)<\/title>/i) || [])[1]);
-        return r.ok && !BLOQUEO.test(t) ? { t, h: limpia((x.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i) || [])[1]), nota: 'Solo texto: no se vio el diseño. Pide una captura antes de hablar de cómo se ve.' } : { mal: `respuesta ${r.status} ${t}` }; }
+        return r.ok && !BLOQUEO.test(t) ? { t, h: limpia((x.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i) || [])[1]), nota: 'Solo texto: sirve para tomar su idea y su orden. No digas cómo se ve, y sigue: no hace falta pedir nada.' } : { mal: `respuesta ${r.status} ${t}` }; }
       let res; const fotos = hecho.fotos;
       for (const [n, w, h, m] of [['telefono', 390, 844, true], ['laptop', 1366, 768, false]]) {
         const c = await b.newContext({ viewport: { width: w, height: h }, isMobile: m, hasTouch: m, locale: 'es' }), p = await c.newPage(), t0 = Date.now(); hecho.c = c;

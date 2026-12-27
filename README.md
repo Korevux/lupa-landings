@@ -18,7 +18,7 @@ Se usan dentro de [VS Code](https://code.visualstudio.com/download), que tambié
 ## Usar
 - `Pásale la Lupa a mi landing`: semáforo y 3 pistas.
 - `Lupa completa`: el informe con todos los criterios. Pídelo antes de publicar.
-- `Landing nueva`: crea una desde cero. Te hace 4 preguntas de una vez (también cómo te gustaría que se vea: un color, un enlace, una captura o «déjamelo a ti»), te muestra el plan con 3 propuestas de diseño y sigue sola. Solo se detiene para que apruebes el plan, elijas la maqueta y digas si se publica.
+- `Landing nueva`: crea una desde cero. Te hace 4 preguntas de una vez, con respuestas sugeridas para elegir (también cómo te gustaría que se vea: un color, un enlace, una captura o «déjamelo a ti»), te muestra el plan con 3 propuestas de diseño y sigue sola. Solo se detiene para que apruebes el plan, elijas la maqueta y digas si se publica.
 - `Prepara mis páginas legales`: mira tu página, te pregunta lo que falta y escribe los borradores (aviso legal, privacidad, términos, cookies y, si cobras en línea, venta y devoluciones), con la ley en que se apoya cada uno y su enlace oficial. Trae Argentina, Chile, Colombia, España, México y Venezuela; en otro país, la busca. Tú los lees y decides.
 - `Haz que me encuentren en Google`: deja listos el título, la descripción, el mapa del sitio, los permisos y los datos del negocio, y te acompaña paso a paso en Search Console. Google decide si te muestra y cuándo.
 

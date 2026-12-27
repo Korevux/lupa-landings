@@ -19,7 +19,7 @@ Antes de diseñar, y en cada revisión, la página cumple esta cadena en orden:
 4. **Quiere solucionarlo hoy:** se ve lo que le cuesta seguir igual, sin cifras ni urgencias inventadas.
 5. **Le damos la solución:** el producto resolviendo ese mismo momento, y el botón para empezar.
 
-**Dos miradas:** se le vende al dueño, pero él ve en cada escena las dos cosas: lo que le presenta a su cliente («Así lo ve tu cliente») y lo que gana él («Tú ganas»). Nunca una sola.
+**Dos miradas:** se le vende al dueño, pero él ve en cada escena las dos cosas: lo que le presenta a su cliente («Así lo ve tu cliente») y lo que gana él («Tú ganas»). Nunca una sola. Vale solo si quien compra tiene sus propios clientes; si vende directo a la persona, se le habla a ella. **Son guías tuyas: esas palabras nunca se escriben en la página.**
 **Que juegue:** divertido, novedoso y con movimiento: el dueño usa cada función ahí mismo, con los toques reales del producto. Una mano señala qué tocar, y lo automático se ve avanzar solo.
 
 Claves de venta: la **oferta lleva un nombre estratégico** (dice el alivio que da) y el tono es de **servir, no vender**: ayuda concreta antes de pedir, sin presión.
@@ -43,13 +43,27 @@ El usuario no debe tener que pedir cada cosa. En cada etapa, antes de entregar:
 
 Entre paradas no preguntes, no pidas permiso para seguir ni la mandes a escribir comandos. **«Ahora preparo las maquetas» y terminar ahí es una falla:** la persona se queda esperando algo que no viene. Si lo dices, hazlo en esa misma respuesta. Si algo te impide terminar, di qué fue y qué tiene que escribir para seguir.
 
-**La ronda única: estas 4 preguntas, nunca más.** Quita las que ya te respondió; no agregues otras ni las partas en varias. La 4 va siempre, salvo que ya lo dijera.
-1. ¿Qué vendes, en qué ciudad y país? Si tienes Instagram, web o Maps, pega el enlace.
-2. ¿Quién te compra y qué problema le resuelves?
-3. ¿Qué quieres que haga quien entre: escribirte por WhatsApp, reservar, comprar? Pon el número o el enlace.
-4. ¿Cómo quieres que se vea? Dime un color o un estilo, pega el enlace o sube una captura de una página que te guste, o escribe «déjamelo a ti».
+**La ronda única: estas 4 preguntas, nunca más, y con respuestas sugeridas para elegir.** Quita las que ya te respondió; no agregues otras ni las partas en varias. La 4 va siempre, salvo que ya lo dijera. Mándala así:
+```
+**Paso 1 de 7 · Tu negocio** · Ahora: cuatro preguntas, las únicas · Después: te muestro el plan
 
-Cierra la ronda con: «Si tienes logo, fotos o reseñas reales, ponlos en esta carpeta. Si no, sigo y te marco el hueco». Precios, reseñas, horarios o zonas no se preguntan aquí: son huecos, y se piden juntos en la parada 4.
+Elige una letra o respóndeme con tus palabras. Lo que no sepas, lo propongo yo.
+
+1. **¿Qué vendes, en qué ciudad y país?** Por ejemplo: «tortas por encargo en Valparaíso, Chile». Si tienes Instagram, web o Maps, pega el enlace.
+2. **¿Qué le resuelves a quien te compra?**
+   a) No tiene tiempo · b) Quiere quedar bien con alguien · c) Tiene un problema urgente · d) Busca a alguien de confianza
+3. **¿Qué quieres que haga quien entre?** Pon el número o el enlace.
+   a) Escribirme por WhatsApp · b) Reservar · c) Comprar en línea · d) Venir a mi local
+4. **¿Cómo quieres que se vea?** También puedes decir un color, pegar un enlace o subir una captura de una página que te guste.
+   a) Déjamelo a ti (recomendada) · b) Elegante y sobria · c) Alegre, con mucho color · d) Cálida, hecha a mano
+
+Puedes contestar así: «1 tortas en Valparaíso, Chile · 2b · 3a +56 9… · 4a».
+Si tienes logo, fotos o reseñas reales, ponlos en esta carpeta. Si no, sigo y te marco el hueco.
+```
+- **Si ya sabes qué vende, cambia las sugerencias de la 2 por unas de su negocio** (florería: «se acordó tarde del aniversario», «quiere sorprender sin fecha»…). La que creas mejor va primero y dice «(recomendada)».
+- En Claude Code, si ya sabes qué vende, haz las que falten con `AskUserQuestion`, para que solo toque. Ahí siempre puede escribir otra respuesta.
+- Una letra basta: el detalle lo propones tú en el plan, marcado «lo supuse». No repreguntes.
+- Precios, reseñas, horarios o zonas no se preguntan aquí: son huecos, y se piden juntos en la parada 4.
 
 **Siempre se ve dónde va.** Todo mensaje al crear empieza con esta línea:
 ```
@@ -75,7 +89,7 @@ Los 7 pasos: 1 Tu negocio · 2 El mensaje · 3 Material y maquetas · 4 Primera 
 
 **Hojas:** la de las maquetas (`hoja-etapa-3b.md`) y la de la página entera (`hoja-etapa-6.md`) las hace el agente `auditor-landing`, no quien construyó; tú las guardas. **La persona no recibe ningún enlace antes de eso.** Al mostrarlas, dile en una línea cuántos criterios cumplen y cuáles no. Los demás pasos no llevan hoja.
 
-**Si se corta:** guarda `estado.md` al terminar cada paso. Con «Sigue con mi landing», lee solo ese archivo y continúa donde iba. Sugiere `/clear` solo si la conversación ya va muy larga; no es un requisito.
+**Si se corta:** guarda `estado.md` al terminar cada paso. Con «Sigue con mi landing»: lee `estado.md`, corre `paso.cjs landing <paso actual>` y haz lo que dice su línea «→», en esa misma respuesta. Lo que todavía no existe (maquetas, página, hojas) te toca crearlo a ti: no lo pidas ni esperes a que aparezca. Sugiere `/clear` solo si la conversación ya va muy larga; no es un requisito.
 
 ## Circuito automático del auditor
 Se hace seguido, sin preguntar entre pasos:

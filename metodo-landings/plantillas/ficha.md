@@ -29,7 +29,7 @@ Cada respuesta lleva su origen: (cliente) · (visto en el producto/web) · (SUPU
 - Título: · Otra opción:
 - Subtítulo (qué es y para quién):
 - Botón: · Para quien no está listo:
-- Orden de la página (4 a 6 bloques, cada uno con «Tu cliente» y «Tú ganas»):
+- Orden de la página (4 a 6 bloques, una línea cada uno):
 
 ## Plan
 | Lo que sigue | Modelo sugerido | Tú decides |

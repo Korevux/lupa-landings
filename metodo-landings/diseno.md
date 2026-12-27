@@ -13,8 +13,8 @@ Se lee para el plan (las tres propuestas) y otra vez antes de las maquetas. El n
 - **Su rubro:** qué espera ver ese cliente. Las mejores, también de otros países.
 - **El mismo momento en otro rubro:** elegir, reservar, pedir. Trae una forma de mostrarlo que en el suyo nadie usa.
 
-**Abrir de verdad.** `mirar.cjs landing/referencias <url> <url>…` guarda capturas: míralas. Lo que cuenta el buscador no es verla. La que no abre no se propone ni se describe de memoria. Si solo leíste su texto, no hables de cómo se ve. Una captura que dejó la persona en la carpeta también se abre y se mira.
-**Si la herramienta no abrió ninguna:** haz tres propuestas propias con la tabla de abajo, sin poner enlaces, y dilo en una línea («si tienes una página que te guste, mándame una captura»). Nunca te detengas por esto, ni antes ni después del sí.
+**Abrir de verdad.** `mirar.cjs landing/referencias <url> <url>…` guarda capturas: míralas. Lo que cuenta el buscador no es verla. La que no abre no se propone ni se describe de memoria. Si solo leíste su texto, toma la idea y el orden, no hables de cómo se ve y sigue: el nivel lo pone la tabla de la parte 2. Una captura que dejó la persona en la carpeta también se abre y se mira.
+**Si la herramienta no abrió ninguna, o solo dio texto:** haz tres propuestas propias con la tabla de abajo, sin poner enlaces, y dilo en una línea («si tienes una página que te guste, mándame una captura»). Nunca te detengas por esto, ni antes ni después del sí.
 
 **Que sean tres de verdad.** Cambian la composición, el protagonista y lo que se toca, no solo el color. Escríbelo para cada una: dónde va el título, qué ocupa la mitad de la pantalla y qué pasa al tocar. Si dos coinciden, cambia una.
 
