@@ -227,6 +227,13 @@ window.GUIA = {
       titulo: 'Ya sabes mirar como tu cliente', inspector: '¡Buen trabajo, colega!', sello: 'CASO CERRADO',
       texto: { claude: '¿Te faltan las páginas legales? Escríbele: «Prepara mis páginas legales» y te hace los borradores.', codex: '¿Te faltan las páginas legales? Escríbele: «$metodo-landings Prepara mis páginas legales» y te hace los borradores.' },
       porque: ['¿En qué se basa Lupa?', 'Son más de 50 criterios sobre cómo la gente lee, decide y compra. Los principales dicen en qué estudio se apoyan y qué tan fuerte es la prueba.', 'No garantiza ventas: te muestra lo que no estás viendo.'],
+      // Opcional: solo para quien paga los dos. Uno crea y el otro revisa, en cualquier orden
+      info: ['¿Tienes Claude Code y Codex?', [
+        ['Crea con uno y que el otro la revise', 'Una segunda mirada ve lo que la primera dejó pasar. Es opcional y gasta de los dos planes.'],
+        [{ claude: '1. Abre Codex en esta misma carpeta', codex: '1. Abre Claude Code en esta misma carpeta' }, 'Escríbele: «Sigue el INSTALAR.md de la carpeta lupa». Cuando salga ✅, ciérralo y ábrelo otra vez.'],
+        ['2. Pídele que la revise', { claude: 'Escríbele: «$metodo-landings Pásale la Lupa a mi landing». Que no arregle nada.', codex: 'Escríbele: «Pásale la Lupa a mi landing». Que no arregle nada.' }],
+        ['3. Vuelve a {donde} con las pistas', 'Pégaselas y que las arregle él. Si los dos cambian la página, se pisan.']
+      ], 'Dos detectives ven más que uno.'],
       enlaces: [['Ver los criterios y recibir mejoras', 'https://github.com/Korevux/lupa-landings']] }
   ]
 };

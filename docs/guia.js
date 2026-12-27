@@ -226,6 +226,7 @@
       if (p.historia) f.push(el('p', { textContent: p.historia }));
       if (p.casos) f.push(casos(p));
       if (p.porque) f.push(plegable(p.porque[0], ...p.porque.slice(1).map(t => el('p', { textContent: t }))));
+      if (p.info) f.push(ayudas(p.info[1], p.info[0], 'sospecha', p.info[2]));
       f.push(...enlaces(p));
       f.push(boton('Empezar de nuevo', () => { e = { n: 0, s: 0, r: {}, h: {} }; ir(0); }, 'plano')); return f;
     }
