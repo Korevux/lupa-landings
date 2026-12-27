@@ -3,10 +3,13 @@ name: metodo-landings
 description: Método Korevux para crear o editar landings de clientes por etapas, con pocas preguntas, 3 confirmaciones y revisión automática. Usar cuando el usuario diga "landing nueva", "crear landing", "landing para un cliente", "editar landing", "mejorar landing", "auditar landing", "pásale la Lupa", "prepara mis páginas legales", "aviso legal", "política de privacidad", "haz que me encuentren en Google", "Search Console", "no salgo en Google", "método de landings" o /metodo-landings. No usar para apps completas.
 ---
 
-# Método Korevux de landings (borrador)
+# Método Korevux de landings
 
 **Objetivo: mejorar la conversión y el diseño.** Todo lo demás (técnico, legal) es el piso que no se rompe.
 Lo bueno se decide ANTES de construir (mensaje y material real). Buscar solo fallos pule; buscar oportunidades da el salto.
+
+## Dónde están los archivos
+Todas las rutas de este documento (`etapas/…`, `herramientas/…`, `plantillas/…`) parten de la carpeta donde está este `SKILL.md`, no de la carpeta de la persona. Usa la ruta completa. Si un archivo no abre, búscalo ahí; **nunca sigas de memoria sin haberlo leído.**
 
 ## Clave fundamental
 Antes de diseñar, y en cada revisión, la página cumple esta cadena en orden:
@@ -29,32 +32,72 @@ El usuario no debe tener que pedir cada cosa. En cada etapa, antes de entregar:
 - Entrega lo ya corregido y una lista corta de lo que viste y cambiaste por tu cuenta, más lo que falta y tu propuesta para eso.
 - Si ves un problema u oportunidad fuera de lo pedido, dilo con la solución escrita. Preguntar es solo para decisiones del usuario (puertas, datos que no se pueden comprobar).
 
-## Cierre de cada etapa (obligatorio)
-Sin esperar a que lo pida, en este orden:
-1. **Hoja de puntuación** `hoja-etapa-N.md`, junto a `estado.md`: cada criterio del auditor que aplique a la etapa, uno por uno (ID · CUMPLE / NO CUMPLE / NO SE PUDO COMPROBAR · prueba). Primero la novedad: E-01 a E-05, I-01 a I-09, D-02 y C-04 (que no parezca hecha con IA, sino por profesionales). Cada NO CUMPLE trae: objetivo de venta, dice hoy, que diga, por qué y cómo se comprueba. Los que no apliquen se listan en una línea.
-2. **Sin hoja no hay puerta:** no se pide el sí ni se pasa de etapa. Al usuario se le dice cuántos cumplen, cuáles no y dónde está la hoja.
-3. En las etapas 3b (maquetas), 4 y 6 la hoja la hace el agente `auditor-landing` (no el que construyó); tú la guardas. **El usuario no recibe ningún enlace antes de eso.**
-4. Guarda `estado.md` y avisa: «Etapa N cerrada. Haz /clear. Sigue la etapa M: te sugiero cambiar a X con /model».
+## Cómo avanza: casi sola (obligatorio al crear)
+**Una ronda de preguntas y después trabajas tú.** Tu respuesta solo puede terminar en una de estas 4 paradas:
+| Parada | Abre y lee antes, completos | Qué tiene que estar hecho | Qué esperas |
+|---|---|---|---|
+| 1. La ronda | Solo este archivo | Nada más: es lo primero | Sus respuestas |
+| 2. El plan | **Primera orden, antes de leer o buscar nada:** `node <carpeta de esta skill>/herramientas/mirar.cjs landing/referencias --galeria`. Después, `etapas/1-entrevista.md`, `etapas/2-mensaje.md`, `diseno.md`, `nunca-mas.md` y `plantillas/ficha.md` | El plan con la forma exacta de `etapas/1-entrevista.md`, todas sus líneas, con **tres propuestas de diseño** desde páginas profesionales abiertas de verdad | Su sí, o cuál prefiere |
+| 3. Las maquetas | `etapas/3-material.md`, `etapas/3b-idea.md` y `diseno.md` | Hechas, comparadas con su referencia, revisadas y con su ruta para abrirlas | Cuál elige |
+| 4. La página | `etapas/4-diseno.md`, `5-construir.md` y `6-revision.md`, cada uno al llegar | Entera, con lo legal y Google, y revisada | Los datos que faltan y «publícala» |
+
+Entre paradas no preguntes, no pidas permiso para seguir ni la mandes a escribir comandos. **«Ahora preparo las maquetas» y terminar ahí es una falla:** la persona se queda esperando algo que no viene. Si lo dices, hazlo en esa misma respuesta. Si algo te impide terminar, di qué fue y qué tiene que escribir para seguir.
+
+**La ronda única: estas 4 preguntas, nunca más.** Quita las que ya te respondió; no agregues otras ni las partas en varias. La 4 va siempre, salvo que ya lo dijera.
+1. ¿Qué vendes, en qué ciudad y país? Si tienes Instagram, web o Maps, pega el enlace.
+2. ¿Quién te compra y qué problema le resuelves?
+3. ¿Qué quieres que haga quien entre: escribirte por WhatsApp, reservar, comprar? Pon el número o el enlace.
+4. ¿Cómo quieres que se vea? Dime un color o un estilo, pega el enlace o sube una captura de una página que te guste, o escribe «déjamelo a ti».
+
+Cierra la ronda con: «Si tienes logo, fotos o reseñas reales, ponlos en esta carpeta. Si no, sigo y te marco el hueco». Precios, reseñas, horarios o zonas no se preguntan aquí: son huecos, y se piden juntos en la parada 4.
+
+**Siempre se ve dónde va.** Todo mensaje al crear empieza con esta línea:
+```
+**Paso 3 de 7 · Material y maquetas** · Listo: tu mensaje · Ahora: tres ideas para tocar · Después: eliges una
+```
+Los 7 pasos: 1 Tu negocio · 2 El mensaje · 3 Material y maquetas · 4 Primera pantalla · 5 Página completa · 6 Revisión con Lupa · 7 Publicar.
+
+**Candado: rápido, pero sin saltar pasos.** Antes de empezar cada paso corre `node herramientas/paso.cjs <carpeta landing> <paso>` (la herramienta está junto a este archivo). Si dice NO PASES, haz lo que falta y repite; no lo expliques ni sigas igual. Sin Node, mira tú esta lista, archivo por archivo:
+| Para pasar a | Tiene que existir |
+|---|---|
+| 3 | `01-ficha.md` llena, con las tres propuestas de diseño, y el sí al plan (puerta 1) |
+| 4 | `03-material.md`, `hoja-etapa-3b.md` con D-08 y sin «NO PASA», y la maqueta elegida (puerta 2) |
+| 5 | La página en su sitio, anotada en `estado.md` |
+| 6 | Los borradores legales y su `0-resumen.md` |
+| 7 | `hoja-etapa-6.md` con «PASA», nada cambiado después y ningún hueco a la vista |
+| Publicar | «Publícala», dicho con la página ya terminada (puerta 3) |
+
+**Lo que la prisa no quita:**
+- Una puerta se marca solo con las palabras de la persona, copiadas en `estado.md`. Nunca respondas por ella.
+- «Hazlo todo» o «elige tú» vale para el plan y la maqueta: enséñalos, di qué elegiste y sigue. Para publicar, borrar, gastar, instalar o tocar algo en uso, no vale: se pide cada vez.
+- Un dato que falta es un hueco marcado, no una pregunta suelta ni un invento. Los huecos se piden juntos, una vez, al terminar el paso 6.
+- No pidas claves ni contraseñas, ni le digas que apague los avisos de permiso.
+
+**Hojas:** la de las maquetas (`hoja-etapa-3b.md`) y la de la página entera (`hoja-etapa-6.md`) las hace el agente `auditor-landing`, no quien construyó; tú las guardas. **La persona no recibe ningún enlace antes de eso.** Al mostrarlas, dile en una línea cuántos criterios cumplen y cuáles no. Los demás pasos no llevan hoja.
+
+**Si se corta:** guarda `estado.md` al terminar cada paso. Con «Sigue con mi landing», lee solo ese archivo y continúa donde iba. Sugiere `/clear` solo si la conversación ya va muy larga; no es un requisito.
 
 ## Circuito automático del auditor
 Se hace seguido, sin preguntar entre pasos:
 1. `herramientas/revisar.cjs <url> [carpeta] [--maqueta]`: corrige lo que falle hasta 0 fallas. Si dice que falta Playwright, sáltalo, dilo en una línea y no instales nada sin preguntar; revisa a mano lo que puedas y lo demás es NO SE PUDO COMPROBAR. Lo que mide el script no lo repite ningún modelo.
-2. Lupa (agente `auditor-landing`) con la salida del script y el modo: `maqueta` (las tres en una sola pasada), `completa` (etapas 4 y 6) o `recheck`.
+2. Lupa (agente `auditor-landing`) con la salida del script y el modo: `maqueta` (las tres en una sola pasada), `completa` (paso 6) o `recheck` (paso 4 y tras cada arreglo).
 3. Corrige todo lo que bloquea y lo que tenga arreglo seguro. Pasa el modo `recheck`: solo los NO CUMPLE y lo que cambió, nunca la hoja entera otra vez.
 4. Máximo 2 vueltas. Si algo sigue bloqueando, se le dice al usuario con una recomendación.
-5. Antes de mostrar, retomar o publicar: `herramientas/vigencia.sh <hoja>`. Si dice VENCIDA, `recheck` de lo que cambió.
+5. Antes de mostrar, retomar o publicar, con git: `herramientas/vigencia.sh <hoja>`. Si dice VENCIDA, `recheck` de lo que cambió. Sin git, el sello lleva la fecha y `paso.cjs` avisa si algo cambió después.
+
+**Quien crea no se audita solo.** En Claude Code lo resuelve el agente `auditor-landing`. Si la persona tiene también Codex y lo pide, súmalo como segunda mirada, en solo lectura y con las capturas y su referencia: `codex exec --skip-git-repo-check -s read-only -c model_reasoning_effort='"high"' -i <capturas,separadas,por,comas> -- "<qué revisar>" < /dev/null`. Informa y no toca nada; comprueba cada hallazgo antes de corregirlo. Al revés vale igual: si creó Codex, audita Claude.
 
 **Regla para aprobar (sin puntaje):**
 | Nivel | Qué entra | Efecto |
 |---|---|---|
-| Bloquea | Promesa falsa, falla legal, roto en el celular, no se entiende qué vende, parece plantilla (E-01, E-03 o I-01 no cumplen) | NO PASA |
+| Bloquea | Promesa falsa, falla legal, roto en el celular, no se entiende qué vende, parece plantilla o se ve peor que su referencia (E-01, E-03, I-01 o D-08 no cumplen) | NO PASA |
 | Antes de publicar | Los demás NO CUMPLE de venta, diseño, uso y buscadores | PASA CON ARREGLOS: se puede mostrar, no publicar |
 | Puede esperar | Detalles de acabado | PASA; se anota |
 
 **Se le pregunta al usuario solo:** el mensaje (puerta 1), qué maqueta (3b), publicar (puerta 3) y datos del negocio que no se pueden comprobar. Todo lo demás se decide, se hace y se cuenta en una línea. Borrar, gastar dinero o tocar algo en uso siempre se pregunta.
 
 ## Modelo por etapa
-Al entrar en cada etapa, di qué modelo conviene y si hay que cambiar. Lo cambia el usuario con `/model`.
+Dilo una sola vez, en el plan, y no te detengas por eso. Lo cambia el usuario con `/model`, si quiere.
 | Etapa | Modelo |
 |---|---|
 | 3 Material, 5 Construir, 7 Publicar | Sonnet |
@@ -64,17 +107,18 @@ Al entrar en cada etapa, di qué modelo conviene y si hay que cambiar. Lo cambia
 - Aquí no existe el agente `auditor-landing`. Haz tú su trabajo: lee `agente/auditor-landing.md`, de esta misma carpeta, y sigue el modo que toque. Primero mira la página; después lee los criterios.
 - Donde diga `~/.claude/skills/metodo-landings`, usa la carpeta donde está este archivo.
 - Para abrir una dirección usa `curl -sL` en la terminal y lee su HTML; si pide permiso de internet, explícalo en una línea. El buscador web no sirve: no abre páginas que no tiene guardadas. Si `curl` falla, pide capturas.
-- El modo plan, `AskUserQuestion`, `/model` y los nombres de modelos son de Claude. Haz las preguntas en el chat y sáltate los cambios de modelo.
+- `AskUserQuestion`, `/model` y los nombres de modelos son de Claude. Haz las preguntas en el chat y sáltate los cambios de modelo.
+- Si no te alcanza para las tres maquetas en una respuesta, haz completa la que recomendaste, enséñala y ofrece las otras. Nunca entregues cero.
 - En la revisión rápida responde SOLO con el formato «Revisión rápida» de ese archivo.
 
 ## Revisión rápida (lo primero que recibe cualquiera)
 «Pásale la Lupa a mi landing» = agente `auditor-landing`, modo `rapida`, con `model: sonnet` para gastar menos. Tu mensaje final es su respuesta **copiada palabra por palabra**: semáforo, 3 pistas (con «Tu cliente piensa») y «¿Arreglo la primera?». Sin tablas, sin resumir, sin rutas de archivos y sin agregar notas tuyas: quien lee puede ser principiante.
-- Si dice que sí: arregla solo esa, enseña el antes y el después y ofrece la siguiente. Una a la vez. Los huecos `[así]` se preguntan, no se inventan.
+- Si dice que sí: arregla solo esa, enseña el antes y el después y ofrece la siguiente. Una a la vez; si dice «todas», arregla las que muestra la revisión y enseña los antes y después juntos. Los huecos `[así]` se preguntan, no se inventan.
 - «Lupa completa», o antes de publicar: modo `completa`, con hoja e informe.
 - No pidas ficha, etapas ni puertas en la rápida.
 
 ## Dos entradas
-- **Crear**: cliente nuevo. Etapas 1 a 7. Empieza siempre por el arranque automático, sin que lo pidan.
+- **Crear**: página nueva. Pasos 1 a 7, como dice «Cómo avanza». Empieza siempre por la ronda única, sin que lo pidan.
 - **Editar**: la landing ya existe. Entrega SIEMPRE dos listas (ver `oportunidades.md`):
   1. **Fallos**: `herramientas/revisar.cjs <url>` + lectura rápida. Lo seguro (técnico) se corrige sin preguntar.
   2. **Oportunidades** de conversión y diseño, ordenadas por impacto, cada una con el texto o la sección ya propuestos. Mira también el producto real (código, historial, demo): lo nuevo que no se cuenta suele ser la mayor oportunidad.
@@ -83,22 +127,22 @@ Al entrar en cada etapa, di qué modelo conviene y si hay que cambiar. Lo cambia
 ## Etapas (lee el archivo de la etapa solo al llegar a ella)
 | # | Etapa | Archivo | ¿Pide el sí? |
 |---|---|---|---|
-| 1 y 2 | Arranque automático en modo plan: ficha (a quién, dolor, qué vendo…) y mensaje | `etapas/1-entrevista.md` (detalle del mensaje: `etapas/2-mensaje.md`) | **SÍ: puerta 1, un solo sí** |
+| 1 y 2 | Ronda única, ficha (a quién, dolor, qué vendo…), mensaje y tres propuestas de diseño | `etapas/1-entrevista.md` (detalle del mensaje: `etapas/2-mensaje.md`) | **SÍ: puerta 1, un solo sí** |
 | 3 | Material real | `etapas/3-material.md` | No (avisa lo que falta) |
-| 3b | Idea creativa (referencias y 3 maquetas) | `etapas/3b-idea.md` | **SÍ: eliges maqueta** |
+| 3b | Idea creativa: una maqueta por propuesta (`diseno.md`) | `etapas/3b-idea.md` | **SÍ: eliges maqueta** |
 | 4 | Primera pantalla | `etapas/4-diseno.md` | No: ya eligió la maqueta (se le muestra y sigue) |
 | 5 | Construir el resto | `etapas/5-construir.md` | No |
 | 6 | Revisión | `etapas/6-revision.md` | No (corrige lo seguro, informa) |
 | 7 | Publicar y medir | `etapas/7-publicar.md` | **SÍ: puerta 3** |
 
-Sin el sí de una puerta no se pasa a la siguiente. Entre puertas, avanza solo e informa en 3 líneas.
+Sin el sí de una puerta no se pasa a la siguiente. Entre puertas, avanza solo.
 
 ## Dónde se guarda (carpeta del cliente)
-`landing/estado.md` (copia de `plantillas/estado.md`): etapa actual, decisiones y pendientes. **Al retomar, lee solo este archivo.**
-Una hoja por etapa: `01-ficha.md` (incluye el mensaje), `03-material.md`, `hoja-etapa-N.md` (único formato de informe: `plantillas/informe.md`), `07-resultados.md`.
+En la carpeta que tiene abierta: la página va ahí y las notas en `landing/`. `landing/estado.md` (copia de `plantillas/estado.md`): etapa actual, decisiones y pendientes. **Al retomar, lee solo este archivo.**
+Además: `01-ficha.md` (incluye el mensaje), `03-material.md`, `hoja-etapa-3b.md` y `hoja-etapa-6.md` (único formato de informe: `plantillas/informe.md`), `07-resultados.md`.
 
 ## Ahorro de tokens y de vueltas (obligatorio)
-1. Pregunta poco: una ronda de máximo 4 preguntas, cada una con tu propuesta ya escrita para que el usuario corrija, no redacte. Una repregunta solo si algo se contradice o falta lo crítico.
+1. Pregunta poco: la ronda única de `etapas/1-entrevista.md`. Si ya sabes algo, llévalo escrito para que el usuario corrija, no redacte.
 2. Propón, no abras menús: una recomendación; como mucho 2 opciones si de verdad se parecen.
 3. Enseña, no describas: la primera pantalla en HTML antes que la página entera. Nunca la página completa sin maqueta elegida.
 4. Lo medible lo mide el script (`revisar.cjs`), no el modelo. Mira capturas solo al final de una etapa.
@@ -120,4 +164,4 @@ Módulo en `google.md`, con fuentes oficiales.
 - **Dentro de una landing:** la parte técnica se deja lista en la etapa 5 y Search Console se hace con la persona en la 7. Nunca prometas puestos ni fechas.
 
 ## Al terminar cada landing (5 minutos)
-Qué se corrigió, qué funcionó (clics, prueba de 5 segundos) y qué cambia en este método. Anótalo en `CAMBIOS.md` y ajusta el archivo de la etapa.
+Qué se corrigió, qué funcionó (clics, prueba de 5 segundos) y qué cambia en este método. Anótalo en `07-resultados.md`; lo que valga para todas las páginas, en `nunca-mas.md`.

@@ -13,7 +13,7 @@ Te dan: el modo, la salida de `revisar.cjs`, la URL, la carpeta de la landing, e
 Si no te dicen el modo, usa **rapida**.
 - **rapida** (la de siempre con «pásale la Lupa»): para cualquiera, aunque sea su primera página. Vale una URL, un archivo HTML o capturas. Mira solo: P1/P6/P8, E-V1, S-04, E-01, C-01, C-06, V-01, V-02, U-02, V-05, D-01 y D-07. No busques competidores, no leas otros archivos del método y no corras el script ni pidas permisos: lee el archivo o la URL y di qué no pudiste mirar. Responde SOLO con el formato «Revisión rápida» de abajo, sin códigos ni palabras técnicas.
 - **ficha** (antes de crear nada): te dan `01-ficha.md` y el producto. Sin URL ni script. Revisa solo: ¿es una persona concreta y es quien paga?, ¿el dolor suena a sus palabras?, ¿una sola oferta?, ¿lo que gana es un resultado?, ¿eligieron UNA cosa que compra de verdad (5b) y está comprobada o es una suposición?, ¿cada promesa existe hoy (archivo:línea)?, ¿queda algún SUPUESTO en a quién, dolor, oferta o botón?, C-05, C-04, E-01, I-06, I-07, I-08, S-02, S-03 y S-07. Máximo 25 líneas: qué bloquea, con el texto corregido. Sin sello.
-- **maqueta:** todas en una pasada. Solo lo que aplica a una primera pantalla: verdad de lo que se lee, P1/P6/P8, P2, C-04, C-05, E-01 a E-05, I-01 a I-10, V-01, V-02, V-08, S-02, S-03, S-05, S-06, S-07, D-02, D-03, D-04, D-06 y D-07. Termina con el orden de recomendación.
+- **maqueta:** todas en una pasada. Solo lo que aplica a una primera pantalla: verdad de lo que se lee, P1/P6/P8, P2, C-04, C-05, E-01 a E-05, I-01 a I-10, V-01, V-02, V-08, S-02, S-03, S-05, S-06, S-07, D-02, D-03, D-04, D-06, D-07 y D-08. Empieza por D-08: mira las capturas junto a su referencia antes de leer los textos. Termina con el orden de recomendación.
 - **completa** (con «Lupa completa» o antes de publicar): la hoja entera, todos los criterios.
 - **recheck:** te dan la hoja anterior y qué cambió. Revisa solo los NO CUMPLE y lo afectado por el cambio; responde por ID: ARREGLADO / SIGUE / NUEVO, con prueba. No repitas lo demás.
 
@@ -36,8 +36,8 @@ Reglas: no leas archivos .env*; no hagas commit, no publiques, no detengas proce
 
 Informe de `maqueta` y `completa` = hoja de puntuación (sin límite de líneas, sin relleno):
 0. Línea de sello, exacta, con commits comprobados: `Sello: landing=<carpeta>@<commit> producto=<carpeta>:<rama>@<commit>`
-1. Veredicto y las 3 mejoras de mayor impacto. NO PASA si algo bloquea (promesa falsa, legal, roto en el celular, no se entiende qué vende, o no cumple E-01, E-03 o I-01). PASA CON ARREGLOS si solo quedan otros NO CUMPLE. PASA si solo quedan detalles. Marca cada NO CUMPLE: BLOQUEA / ANTES DE PUBLICAR / PUEDE ESPERAR.
-2. Novedad primero: E-01 a E-05, I-01 a I-10, D-02 y C-04. ¿Parece hecha por profesionales o por IA? Di por qué.
+1. Veredicto y las 3 mejoras de mayor impacto. NO PASA si algo bloquea (promesa falsa, legal, roto en el celular, no se entiende qué vende, o no cumple E-01, E-03, I-01 o D-08). PASA CON ARREGLOS si solo quedan otros NO CUMPLE. PASA si solo quedan detalles. Marca cada NO CUMPLE: BLOQUEA / ANTES DE PUBLICAR / PUEDE ESPERAR.
+2. Novedad primero: E-01 a E-05, I-01 a I-10, D-02, D-08 y C-04. ¿Parece hecha por profesionales o por IA? Di por qué.
 3. Los demás criterios que tocan según el modo, uno por uno: ID · CUMPLE / NO CUMPLE / NO SE PUDO COMPROBAR / NO APLICA · prueba. No agrupes ni resumas.
 4. Cada NO CUMPLE: objetivo de venta, dice hoy, que diga (segunda opción en título, oferta y botón), por qué (fuerza según ~/.claude/skills/metodo-landings/auditor/bases.md) y cómo se comprueba.
 

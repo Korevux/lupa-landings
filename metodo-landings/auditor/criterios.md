@@ -73,6 +73,7 @@ Fuerza de cada uno en `bases.md`.
 | D-05 | Ritmo variable entre secciones; no tres tarjetas iguales | JUICIO | Probado |
 | D-06 | Acabado: sin bloques vacíos ni desequilibrios | JUICIO | Probado |
 | D-07 ★ | **Se lee y se ve bien en teléfono y laptop:** a 360, 390 y 1366x650, bajando toda la página, ningún texto, precio, botón o imagen importante queda cortado, tapado o fuera de la pantalla, y la letra se lee sin acercar. Prueba: una captura por pantalla, miradas una por una; que el script dé 0 fallas no basta. Si se corta un texto o un botón, BLOQUEA | JUICIO + prueba | Aprobado |
+| D-08 ★ | **Nivel visual, lado a lado:** su captura junto a la de la página de la que parte y, si existe, junto a la página actual del negocio. No cumple si se ve claramente peor hecha, si las maquetas comparten la misma composición, o si hay dibujos de formas básicas, recuadros medio vacíos o ningún protagonista real. Prueba: las dos capturas y las 3 diferencias que más se notan. Sin capturas: NO SE PUDO COMPROBAR, nunca CUMPLE | JUICIO + prueba | Aprobado |
 
 ## 4b. Diferenciación («que no se parezca a todas las demás»)
 Lupa debe detectar y ayudar a corregir lo genérico de las páginas hechas con IA. Se trata de **calidad y originalidad**, no de ocultar que se usó IA. Si el negocio usa IA, lo dice.

@@ -7,4 +7,4 @@ Esfuerzo bajo o Sonnet. Sigue el orden de bloques aprobado en la etapa 2 y el es
 - Datos para compartir (título, descripción, imagen) y canonical.
 - Lista para Google sin que lo pidan: «Lo que queda listo» de `google.md`.
 - Medición sin cookies: visitas y clics al botón principal (ver `legal/LEGAL.md`).
-Al terminar: pasa directo a la etapa 6.
+Al terminar: pasa directo a la etapa 6, sin preguntar.

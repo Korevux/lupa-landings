@@ -17,6 +17,14 @@ Cada respuesta lleva su origen: (cliente) · (visto en el producto/web) · (SUPU
 | 11 | **Qué no se puede decir** y qué no existe todavía | | |
 | 12 | **Dónde se publica, para cuándo y marca** (logo, colores, fotos) | | |
 
+## Estilo y referencias
+- Lo que pidió (sus palabras, o «déjamelo a ti»):
+| Propuesta | Página o captura de la que parte | ¿La abriste hoy? | Título, protagonista y qué se toca | Qué tomamos y qué no | ¿Elegida? |
+|---|---|---|---|---|---|
+| 1 | | | | | |
+| 2 | | | | | |
+| 3 | | | | | |
+
 ## Mensaje propuesto
 - Título: · Otra opción:
 - Subtítulo (qué es y para quién):
@@ -24,7 +32,7 @@ Cada respuesta lleva su origen: (cliente) · (visto en el producto/web) · (SUPU
 - Orden de la página (4 a 6 bloques, cada uno con «Tu cliente» y «Tú ganas»):
 
 ## Plan
-| Paso | Modelo sugerido | Tú decides |
+| Lo que sigue | Modelo sugerido | Tú decides |
 |---|---|---|
 | 3 maquetas auditadas | Opus | Cuál |
 | Construir el resto | Sonnet | No |
