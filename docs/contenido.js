@@ -147,7 +147,7 @@ window.GUIA = {
       trae: [['🔍', 'Dice qué frase falla y da otra'], ['🎨', '3 diseños para crear la tuya'], ['📐', 'Ajusta tamaños a la pantalla'], ['🔒', 'No publica sin tu sí']],
       boton: 'Empezar con mi página', info: ['¿No es lo mismo sin Lupa?', [
         ['Sin Lupa', 'Tú tienes que saber qué preguntar y en qué fijarte.'],
-        ['Con Lupa', 'Ya trae la lista (más de 50 criterios), el orden y la forma de responder: la frase que falla, lo que piensa tu cliente y el texto nuevo.'],
+        ['Con Lupa', 'Ya trae la lista (más de 60 criterios), el orden y la forma de responder: la frase que falla, lo que piensa tu cliente y el texto nuevo.'],
         ['Ajusta las medidas', 'Al crear tu página, mide que cada mensaje quepa entero en una laptop. Así no se corta al subir ni al bajar.'],
         ['También trae', 'Borradores de tus páginas legales, con las leyes de 6 países, y los pasos para que Google te encuentre.'],
         ['Qué no hace', 'No garantiza ventas. Te muestra lo que no estás viendo.']
@@ -183,6 +183,7 @@ window.GUIA = {
       pasos: [
         { haz: 'Copia esta frase', copiar: { claude: 'Pásale la Lupa a mi landing', codex: '$metodo-landings Pásale la Lupa a mi landing' }, agrega: 'url', luego: '¡Copiada! Ahora pégala.' },
         { haz: 'Pégala en {donde} y envía', boton: 'Ya respondió', info: [
+          ['Está tardando', 'Es normal: la mira entera, punto por punto. Déjala terminar.'],
           ['Me pide permiso', 'Va a abrir tu página. Acepta.'],
           ['No puede abrir mi página', 'Pon sus archivos o unas capturas en la carpeta y pega la frase otra vez.'],
           NO_SABE] }
@@ -202,10 +203,11 @@ window.GUIA = {
     /* Señal: cómo saber que funcionó, con la página propia */
     { tipo: 'senal', fase: 'Tu página', solo: { tengo: 'si' }, emocion: 'sospecha',
       titulo: '¿Te salió algo así?', texto: 'Busca en tu página el texto que sale después de «Dice». Si está ahí, Lupa la leyó.', inspector: 'Compara con lo tuyo.',
-      muestra: ['🔴 Frénala', '🔍 Pista 1: no dice qué vendes', 'Dice: «Hacemos realidad tus sueños»', 'Tu cliente piensa: «No entendí qué vendes.»', 'Cámbialo por: «Apartamentos de 1 a 3 cuartos, listos para mudarte»'],
+      muestra: ['🔴 Frénala', '1. No dice qué vendes', 'Dice: «Hacemos realidad tus sueños»', 'Tu cliente piensa: «No entendí qué vendes.»', 'Cámbialo por: «Apartamentos de 1 a 3 cuartos, listos para mudarte»'],
       tropiezo: [
         ['Salió 🟡 o 🟢', 'También vale: encontró poco o nada grave. Toca «Sí».'],
-        ['Salieron 1 o 2 pistas', 'Está bien: Lupa no rellena. Toca «Sí».'],
+        ['Salieron muchas fallas', 'Es normal: te las dice todas. Se empieza por las 🔴. Toca «Sí».'],
+        ['Salieron pocas', 'Está bien: Lupa no rellena. Toca «Sí».'],
         ['Ese texto no está en mi página', 'Escríbele: «Usa solo lo que ves en mi página».'],
         ['Respondió otra cosa', 'Cierra {donde}, ábrelo otra vez y pega la frase de nuevo.']
       ] },
@@ -219,23 +221,24 @@ window.GUIA = {
         ['Algo de la lista no se cumple', 'Escríbele: «Pásale la Lupa a mi landing».']
       ] },
     { tipo: 'paso', fase: 'Tu página', solo: { tengo: 'si' }, emocion: 'hallazgo',
-      titulo: '¡Funciona!', inspector: '¡Vamos por la primera!',
-      pasos: [{ haz: 'Responde «sí» en {donde} y arregla la primera', nota: 'Es la que más ventas frena. Una a la vez, y tú decides.', boton: 'Terminar', info: [
+      titulo: '¡Funciona!', inspector: '¡Vamos por las rojas!',
+      pasos: [{ haz: 'Responde «sí» en {donde} y arregla las 🔴', nota: 'Son las que más ventas frenan. Después, las demás. Tú decides.', boton: 'Terminar', info: [
         ['Mi página está hecha en otra herramienta', 'Pídele: «Dame el texto nuevo para pegarlo yo».'],
         ['Mi página sigue igual', 'El cambio quedó en tu carpeta. Escríbele: «Ayúdame a publicarlo».'],
         ['No me gustó un arreglo', 'Escríbele: «Déjalo como estaba».'],
-        ['Ya la voy a publicar', 'Pide «Lupa completa». Tarda más y gasta más de tu plan.']] }] },
+        ['Ya la voy a publicar', 'Pídele: «Vuelve a revisarla entera». No debe quedar ninguna 🔴.'],
+        ['Quiero gastar menos de mi plan', 'Pídele «Lupa rápida»: mira solo lo principal.']] }] },
 
     { tipo: 'final', fase: 'Tu página', emocion: 'orgulloso',
       titulo: 'Ya sabes mirar como tu cliente', inspector: '¡Buen trabajo, colega!', sello: 'CASO CERRADO',
       texto: { claude: '¿Te faltan las páginas legales? Escríbele: «Prepara mis páginas legales» y te hace los borradores.', codex: '¿Te faltan las páginas legales? Escríbele: «$metodo-landings Prepara mis páginas legales» y te hace los borradores.' },
-      porque: ['¿En qué se basa Lupa?', 'Son más de 50 criterios sobre cómo la gente lee, decide y compra. Los principales dicen en qué estudio se apoyan y qué tan fuerte es la prueba.', 'No garantiza ventas: te muestra lo que no estás viendo.'],
+      porque: ['¿En qué se basa Lupa?', 'Son más de 60 criterios sobre cómo la gente lee, decide y compra. Los principales dicen en qué estudio se apoyan y qué tan fuerte es la prueba.', 'No garantiza ventas: te muestra lo que no estás viendo.'],
       // Opcional: solo para quien paga los dos. Uno crea y el otro revisa, en cualquier orden
       info: ['¿Tienes Claude y Codex?', [
         ['Crea con uno y que el otro la revise', 'Una segunda mirada ve lo que la primera dejó pasar. Es opcional y gasta de los dos planes.'],
         [{ claude: '1. Abre Codex en esta misma carpeta', codex: '1. Abre Claude, en «Code», en esta misma carpeta' }, 'Escríbele: «Sigue el INSTALAR.md de la carpeta lupa». Cuando salga ✅, abre un chat nuevo ahí mismo.'],
         ['2. Pídele que la revise', { claude: 'Escríbele: «$metodo-landings Pásale la Lupa a mi landing». Que no arregle nada.', codex: 'Escríbele: «Pásale la Lupa a mi landing». Que no arregle nada.' }],
-        ['3. Vuelve a {donde} con las pistas', 'Pégaselas y que las arregle él. Si los dos cambian la página, se pisan.']
+        ['3. Vuelve a {donde} con las fallas', 'Pégaselas y que las arregle él. Si los dos cambian la página, se pisan.']
       ], 'Dos detectives ven más que uno.'],
       enlaces: [['Hecho por Korevux · Gratis y libre (MIT)', 'https://github.com/Korevux/lupa-landings']] }
   ]

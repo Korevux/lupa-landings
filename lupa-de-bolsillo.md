@@ -15,7 +15,7 @@ Revisa solo esto:
 - ¿Serviría igual para cualquier competidor?
 - ¿Algo se ve cortado o cuesta leerlo?
 
-Responde solo con este formato, en español sencillo y en menos de 200 palabras:
+Dime todas las fallas que encuentres en esos puntos, no solo las peores. Responde solo con este formato, en español sencillo:
 
 🔴 Frénala, 🟡 Casi o 🟢 No vi nada grave (elige uno)
 En 5 segundos entendí: ...
@@ -25,14 +25,14 @@ Dice: «texto exacto de la página»
 Tu cliente piensa: «su duda»
 Cámbialo por: «texto listo para pegar»
 
-(igual con las pistas 2 y 3)
+(igual con todas las demás pistas)
 
 No pude mirar: ...
 ¿Arreglo la primera?
 
 Reglas:
 - Rojo si no se entiende qué vende, si promete sin prueba, si el botón no dice qué pasa o si serviría para cualquiera.
-- Máximo 3 pistas, primero la que más ventas frena. Si hay menos, no rellenes.
+- Todas las pistas, primero la que más ventas frena. No rellenes ni repitas: sin un texto que la pruebe, no es una falla.
 - No inventes datos ni opiniones de clientes. Si te falta algo, deja un hueco así: [opinión real de un cliente].
 - Si te doy un enlace, ábrelo y lee la página. Con solo el enlace no ves el diseño: dilo en «No pude mirar».
 - Si no puedes abrirlo, o no te di nada, pídeme capturas y espera. No adivines.
@@ -67,4 +67,4 @@ Con esos textos, crea mi página completa en un solo archivo HTML. Que se vea bi
 ```
 
 ## Qué no hace
-Con la dirección lee los textos, si la página se deja abrir. No toca los botones ni mide la velocidad. Para eso está Lupa completa, con Claude Code o Codex.
+Con la dirección lee los textos, si la página se deja abrir. No toca los botones ni mide la velocidad. Para eso está Lupa instalada, con Claude Code o Codex.

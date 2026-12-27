@@ -1,6 +1,6 @@
 ---
 name: metodo-landings
-description: Método Korevux para crear o editar landings de clientes por etapas, con pocas preguntas, 3 confirmaciones y revisión automática. Usar cuando el usuario diga "landing nueva", "crear landing", "landing para un cliente", "editar landing", "mejorar landing", "auditar landing", "pásale la Lupa", "prepara mis páginas legales", "aviso legal", "política de privacidad", "haz que me encuentren en Google", "Search Console", "no salgo en Google", "método de landings" o /metodo-landings. No usar para apps completas.
+description: Método Korevux para crear o editar landings de clientes por etapas, con pocas preguntas, 3 confirmaciones y revisión automática. Usar cuando el usuario diga "landing nueva", "crear landing", "landing para un cliente", "editar landing", "mejorar landing", "auditar landing", "revisa mi página", "pásale la Lupa", "Lupa completa", "Lupa rápida", "prepara mis páginas legales", "aviso legal", "política de privacidad", "haz que me encuentren en Google", "Search Console", "no salgo en Google", "método de landings" o /metodo-landings. No usar para apps completas.
 ---
 
 # Método Korevux de landings
@@ -125,18 +125,21 @@ Dilo una sola vez, en el plan, y no te detengas por eso. Lo cambia el usuario co
 - Para abrir una dirección usa `curl -sL` en la terminal y lee su HTML; si pide permiso de internet, explícalo en una línea. El buscador web no sirve: no abre páginas que no tiene guardadas. Si `curl` falla, pide capturas.
 - `AskUserQuestion`, `/model` y los nombres de modelos son de Claude. Haz las preguntas en el chat y sáltate los cambios de modelo.
 - Si no te alcanza para las tres maquetas en una respuesta, haz completa la que recomendaste, enséñala y ofrece las otras. Nunca entregues cero.
-- En la revisión rápida responde SOLO con el formato «Revisión rápida» de ese archivo.
+- Cuando la persona pide una revisión, responde SOLO con el formato de su modo en ese archivo: «Todas las fallas», o «Revisión rápida» si la pidió así.
 
-## Revisión rápida (lo primero que recibe cualquiera)
-«Pásale la Lupa a mi landing» = agente `auditor-landing`, modo `rapida`, con `model: sonnet` para gastar menos. Tu mensaje final es su respuesta **copiada palabra por palabra**: semáforo, 3 pistas (con «Tu cliente piensa») y «¿Arreglo la primera?». Sin tablas, sin resumir, sin rutas de archivos y sin agregar notas tuyas: quien lee puede ser principiante.
-- Si dice que sí: arregla solo esa, enseña el antes y el después y ofrece la siguiente. Una a la vez; si dice «todas», arregla las que muestra la revisión y enseña los antes y después juntos. Los huecos `[así]` se preguntan, no se inventan.
-- «Lupa completa», o antes de publicar: modo `completa`, con hoja e informe.
-- No pidas ficha, etapas ni puertas en la rápida.
+## Pásale la Lupa: todas las fallas (lo primero que recibe cualquiera)
+«Pásale la Lupa a mi landing», «Lupa completa» o «audita mi landing» = agente `auditor-landing`, modo `todas`, con el modelo del agente. Recorre todos los criterios y dice **todas** las fallas, de la más grave a la más leve. Tu mensaje final es su respuesta **entera y copiada palabra por palabra**: semáforo, 🔴, 🟡, ⚪, lo que no pudo comprobar y «¿Las arreglo?». Sin resumir, sin quitar fallas, sin códigos y sin agregar notas tuyas: quien lee puede ser principiante.
+- Antes de empezar, dilo en una línea: «Reviso tu página entera. Tarda unos minutos».
+- Si dice que sí: arregla juntas todas las 🔴, enseña los antes y después y ofrece las 🟡; al final, las ⚪. Si dice un número, solo esa; si dice «todas», todas. Los huecos `[así]` se preguntan, no se inventan.
+- Después de arreglar, vuelve a mirar solo lo que cambió y dile cuántas quedan.
+- «Lupa rápida»: modo `rapida`, con `model: sonnet`. Solo si la pide así.
+- Antes de publicar (etapa 6): modo `completa`, con hoja e informe.
+- No pidas ficha, etapas ni puertas para revisar.
 
 ## Dos entradas
 - **Crear**: página nueva. Pasos 1 a 7, como dice «Cómo avanza». Empieza siempre por la ronda única, sin que lo pidan.
 - **Editar**: la landing ya existe. Entrega SIEMPRE dos listas (ver `oportunidades.md`):
-  1. **Fallos**: `herramientas/revisar.cjs <url>` + lectura rápida. Lo seguro (técnico) se corrige sin preguntar.
+  1. **Fallos**: `herramientas/revisar.cjs <url>` + Lupa, modo `todas`. Lo seguro (técnico) se corrige sin preguntar.
   2. **Oportunidades** de conversión y diseño, ordenadas por impacto, cada una con el texto o la sección ya propuestos. Mira también el producto real (código, historial, demo): lo nuevo que no se cuenta suele ser la mayor oportunidad.
   Luego di qué etapas se rehacen (casi siempre la 2) y sigue el método.
 
@@ -166,7 +169,7 @@ Además: `01-ficha.md` (incluye el mensaje), `03-material.md`, `hoja-etapa-3b.md
 6. **Cada respuesta cabe en una pantalla:** unas 12 líneas, sin tener que subir para leerla. Primero lo que ya puede ver o lo que tiene que decidir. Sin comandos, código, rutas largas ni nombres de herramientas, salvo la ruta que va a abrir o la frase que va a copiar.
    - Mientras trabajas, calla: como mucho una línea por paso («Reviso tu página»). Los detalles van a `estado.md` o a la hoja, y se cuentan solo si los pide.
    - Junta las órdenes en pocas llamadas, con su salida recortada. No repitas lo que ya vio.
-   - Excepción: el plan y el informe de «Lupa completa» pueden ser más largos; aun así, el resumen va al principio.
+   - Excepción: el plan y la lista de fallas de Lupa pueden ser más largos; aun así, el resumen va al principio.
 7. Modelo: ver «Modelo por etapa».
 
 ## Reglas que nunca se saltan

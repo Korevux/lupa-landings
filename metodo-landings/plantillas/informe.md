@@ -1,4 +1,4 @@
-<!-- Solo para «Lupa completa» y maquetas. La revisión rápida usa el formato del agente auditor-landing. -->
+<!-- Solo para maquetas y el modo `completa` (etapa 6). Cuando la persona pide una revisión, se usa el formato del agente auditor-landing. -->
 # Hoja etapa <N>: <cliente> (<fecha>) · modo <maqueta | completa | recheck>
 Sello: landing=<carpeta>@<commit> producto=<carpeta>:<rama>@<commit>
 Veredicto: <PASA | PASA CON ARREGLOS | NO PASA>
