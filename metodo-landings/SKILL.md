@@ -78,7 +78,7 @@ Los 7 pasos: 1 Tu negocio · 2 El mensaje · 3 Material y maquetas · 4 Primera 
 | 4 | `03-material.md`, `hoja-etapa-3b.md` con D-08 y sin «NO PASA», y la maqueta elegida (puerta 2) |
 | 5 | La página en su sitio, anotada en `estado.md` |
 | 6 | Los borradores legales y su `0-resumen.md` |
-| 7 | `hoja-etapa-6.md` con «PASA», nada cambiado después y ningún hueco a la vista |
+| 7 | `hoja-etapa-6.md` con «PASA», nada cambiado después, ningún hueco a la vista y `capturas/alto.txt` sin «NO CABE» (cada mensaje cabe entero en una laptop) |
 | Publicar | «Publícala», dicho con la página ya terminada (puerta 3) |
 
 **Lo que la prisa no quita:**
@@ -93,7 +93,7 @@ Los 7 pasos: 1 Tu negocio · 2 El mensaje · 3 Material y maquetas · 4 Primera 
 
 ## Circuito automático del auditor
 Se hace seguido, sin preguntar entre pasos:
-1. `herramientas/revisar.cjs <url> [carpeta] [--maqueta]`: corrige lo que falle hasta 0 fallas. Si dice que falta Playwright, sáltalo, dilo en una línea y no instales nada sin preguntar; revisa a mano lo que puedas y lo demás es NO SE PUDO COMPROBAR. Lo que mide el script no lo repite ningún modelo.
+1. `herramientas/revisar.cjs <url> [carpeta] [--maqueta]`: corrige lo que falle hasta 0 fallas, también lo que no cabe a lo alto (`diseno.md`, parte 5). Si dice que falta Playwright, sáltalo (el alto lo mide igual `mirar.cjs`), dilo en una línea y no instales nada sin preguntar; revisa a mano lo que puedas y lo demás es NO SE PUDO COMPROBAR. Lo que mide el script no lo repite ningún modelo.
 2. Lupa (agente `auditor-landing`) con la salida del script y el modo: `maqueta` (las tres en una sola pasada), `completa` (paso 6) o `recheck` (paso 4 y tras cada arreglo).
 3. Corrige todo lo que bloquea y lo que tenga arreglo seguro. Pasa el modo `recheck`: solo los NO CUMPLE y lo que cambió, nunca la hoja entera otra vez.
 4. Máximo 2 vueltas. Si algo sigue bloqueando, se le dice al usuario con una recomendación.
@@ -163,7 +163,10 @@ Además: `01-ficha.md` (incluye el mensaje), `03-material.md`, `hoja-etapa-3b.md
 3. Enseña, no describas: la primera pantalla en HTML antes que la página entera. Nunca la página completa sin maqueta elegida.
 4. Lo medible lo mide el script (`revisar.cjs`), no el modelo. Mira capturas solo al final de una etapa.
 5. Cambios del usuario: júntalos y aplícalos en una sola pasada.
-6. Respuestas cortas y sin jerga. No repitas lo que el usuario ya ve.
+6. **Cada respuesta cabe en una pantalla:** unas 12 líneas, sin tener que subir para leerla. Primero lo que ya puede ver o lo que tiene que decidir. Sin comandos, código, rutas largas ni nombres de herramientas, salvo la ruta que va a abrir o la frase que va a copiar.
+   - Mientras trabajas, calla: como mucho una línea por paso («Reviso tu página»). Los detalles van a `estado.md` o a la hoja, y se cuentan solo si los pide.
+   - Junta las órdenes en pocas llamadas, con su salida recortada. No repitas lo que ya vio.
+   - Excepción: el plan y el informe de «Lupa completa» pueden ser más largos; aun así, el resumen va al principio.
 7. Modelo: ver «Modelo por etapa».
 
 ## Reglas que nunca se saltan
@@ -181,3 +184,6 @@ Módulo en `google.md`, con fuentes oficiales.
 
 ## Al terminar cada landing (5 minutos)
 Qué se corrigió, qué funcionó (clics, prueba de 5 segundos) y qué cambia en este método. Anótalo en `07-resultados.md`; lo que valga para todas las páginas, en `nunca-mas.md`.
+
+---
+Hecho por Korevux. Licencia MIT: https://github.com/Korevux/lupa-landings

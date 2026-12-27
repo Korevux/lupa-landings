@@ -26,6 +26,7 @@ const pag = (estado.match(/^Página: *`?([^`<\n]+?)`? *$/m) || [])[1], rutas = p
 if (meta >= 5 && !ruta) falta.push(pag ? `La página «${pag}» no existe. Corrige la línea «Página:» de estado.md` : 'estado.md no dice dónde está la página (línea «Página: index.html»)');
 const legal = ['paginas-legales', '../paginas-legales'].map((d) => path.join(dir, d)).find((d) => fs.existsSync(path.join(d, '0-resumen.md')));
 if (meta >= 6 && !legal) falta.push('Faltan los borradores legales (paginas-legales/0-resumen.md)');
+let sinMedir = false;   // sin navegador no se frena: lo mira la persona
 // Al 7: revisión aprobada, nada cambiado después y ningún hueco a la vista
 if (meta >= 7) {
   const v = veredicto('hoja-etapa-6.md'); if (v && v !== 'PASA') falta.push(`hoja-etapa-6.md dice ${v}: corrige y pide un recheck`);
@@ -33,6 +34,13 @@ if (meta >= 7) {
   if (ruta) {
     const hoja = path.join(dir, 'hoja-etapa-6.md'), t = fs.existsSync(hoja) ? fs.statSync(hoja).mtimeMs + 2000 : Infinity;
     for (const f of junta(path.dirname(ruta))) { const corto = path.relative(dir, f); if (fs.statSync(f).mtimeMs > t) falta.push(`${corto} cambió después de la revisión: pide un recheck`); const m = /\.(m?js|[jt]s)$/i.test(f) ? null : fs.readFileSync(f, 'utf8').match(HUECO); if (m) falta.push(`${corto} todavía tiene un hueco: ${m[0]}`); }
+  }
+  // Que cada mensaje quepa entero en una laptop: lo mide mirar.cjs, no se da por hecho
+  if (ruta) {
+    const alto = lee('capturas/alto.txt'), ult = (alto || '').trim().split('\n').filter((l) => l.endsWith(' ' + require('url').pathToFileURL(ruta).href) || / https?:\/\/(localhost|127\.0\.0\.1)\b/.test(l)).pop() || '', mide = `node "${path.join(__dirname, 'mirar.cjs')}" "${path.join(dir, 'capturas')}" "${ruta}"`;
+    if (!ult) falta.push(`Falta medir si todo cabe en una laptop: ${mide} (si es un proyecto con servidor, usa su dirección localhost)`);
+    else if (/^NO CABE/.test(ult)) falta.push(`Hay mensajes que no caben enteros en una laptop: corrígelos (diseno.md, parte 5) y mide otra vez: ${mide}`);
+    else { sinMedir = /^SIN MEDIR/.test(ult); const t = fs.statSync(path.join(dir, 'capturas/alto.txt')).mtimeMs + 2000; if (junta(path.dirname(ruta)).some((f) => fs.statSync(f).mtimeMs > t)) falta.push(`La página cambió después de medir su alto: ${mide}`); }
   }
   if (legal) for (const f of fs.readdirSync(legal).filter((x) => /\.(md|html?)$/i.test(x) && !/^(0-resumen|ficha)/.test(x))) { const m = fs.readFileSync(path.join(legal, f), 'utf8').match(HUECO); if (m) falta.push(`${f} todavía tiene un hueco: ${m[0].slice(0, 60)}`); }
 }
@@ -42,7 +50,8 @@ if (falta.length) { console.log(`⛔ NO PASES a ${meta === 8 ? 'publicar' : `«P
 // Lo último que se lee antes de cada paso: qué hacer ahora y dónde se puede parar
 const AHORA = { 3: 'Haz las maquetas ahora, en esta misma respuesta. No contestes hasta tenerlas: la próxima parada es enseñarlas.\nTodo lo que necesitas está en 01-ficha.md. Que cada una tenga el título en un lugar distinto y un protagonista grande: su foto, o una CC0 de api.openverse.org, y una letra con carácter (@font-face). ¿No se pueden bajar? Hazlas solo con letra muy grande y color, y anótalo como hueco. Nunca un dibujo de círculos y líneas. Nada de esto frena ni se pregunta.',
   4: 'Pasa la maqueta elegida a su archivo definitivo (index.html, fuera de landing/), anótalo en «Página:» de estado.md y sigue con el paso 5. No contestes todavía.',
-  5: 'Construye la página entera, los borradores legales y lo de Google. Lo que falte va como hueco, no frena. Después sigue con el paso 6. No contestes todavía.',
+  5: 'Construye la página entera, los borradores legales y lo de Google. Lo que falte va como hueco, no frena. Mídela con mirar.cjs hasta que diga CABE (diseno.md, parte 5). Después sigue con el paso 6. No contestes todavía.',
   6: 'Revísala con Lupa, corrige y ahora sí contesta: página lista y su ruta, qué se corrigió y, en una sola lista, los datos que faltan.',
   7: 'Pregunta «¿La publico?» y espera. Sin ese sí, no se publica.' };
+if (sinMedir) console.log('⚠️ Este equipo no pudo medir el alto. Pídele que baje la página entera en su laptop y diga si algún mensaje se corta.');
 console.log(meta === 8 ? '✅ PUEDES PASAR: publícala' : `✅ PUEDES PASAR · Paso ${n} de 7 · ${PASOS[n - 1]}\n→ ${AHORA[n]}`);

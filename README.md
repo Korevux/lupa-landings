@@ -2,6 +2,8 @@
 
 Lupa mira tu página como un cliente desconfiado y te dice qué falla, qué piensa él y qué texto poner.
 
+**¿Todavía no tienes página?** Respondes 4 preguntas, eliges un diseño y Lupa la construye contigo, paso a paso. Está pensada para que tengas tu primera versión el primer día, aunque nunca hayas hecho una.
+
 ## 👉 [Abrir la guía (se juega)](https://korevux.github.io/lupa-landings/)
 
 Necesitas una computadora con la app de Claude (plan Pro o más) o la de ChatGPT, con Codex (tu plan de ChatGPT). Lupa es gratis.
@@ -16,6 +18,7 @@ Lupa son instrucciones que se agregan a Claude o a Codex. Sin ella, tú tienes q
 - **Señala, no opina:** copia la frase de tu página que falla, dice qué piensa tu cliente y te da el texto nuevo.
 - **Trae su lista:** más de 50 criterios con su porqué. Los principales dicen en qué estudio se apoyan.
 - **Revisa y también crea:** 4 preguntas, 3 propuestas de diseño y tú eliges.
+- **Ajusta tamaños y medidas:** en muchas páginas bajas y el mensaje se corta arriba; subes y se corta abajo. Lupa mide que cada mensaje quepa entero en una laptop, con su imagen y su botón, y lo corrige antes de darte la página.
 - **Tú mandas:** arregla una cosa a la vez y no publica nada sin tu sí. Lo que no sabe lo pregunta o lo deja marcado; no lo inventa.
 - **Lo que casi nadie recuerda:** borradores de tus páginas legales y los pasos para que Google te encuentre.
 
@@ -61,5 +64,10 @@ npm install --no-save playwright && npx playwright install chromium
 node herramientas/revisar.cjs <url> [carpeta-capturas] [--maqueta]
 ```
 
+**Medir si todo cabe en una laptop:** `node herramientas/mirar.cjs capturas <url o archivo> --medir` dice CABE o NO CABE y, si no cabe, cuántos píxeles sobran. Usa Playwright si lo tienes; si no, el Chrome o Edge del equipo (ahí hace falta Node 22 o más). Al crear una página, Lupa lo corre sola; si el equipo no puede medir, lo dice y te pide mirarla.
+
 **Consumo:** la revisión rápida usa Sonnet; la completa usa Opus. Se cambia en `model:` de `agente/auditor-landing.md`.
 </details>
+
+## Licencia
+**Hecho por [Korevux](https://korevux.com).** Es libre, con licencia [MIT](LICENSE): puedes usarla, cambiarla y compartirla, también en tu trabajo. Solo conserva el aviso de Korevux en las copias. Las letras de la guía (Figtree y Unbounded) tienen su propia licencia, la [SIL OFL 1.1](docs/LICENCIA-letras.txt).

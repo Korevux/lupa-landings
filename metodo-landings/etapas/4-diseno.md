@@ -10,7 +10,7 @@ Esfuerzo alto. Solo la primera pantalla, en computadora y celular.
 
 ## Cómo enseñarla
 - 1 propuesta.
-- `herramientas/revisar.cjs` para medir; capturas en 390 y 1280; enlace temporal para el teléfono.
+- `herramientas/revisar.cjs` para medir; capturas en 390 y en laptop (1366x650, lo que de verdad se ve); enlace temporal para el teléfono.
 - Muéstrala y sigue con la etapa 5 sin esperar. Si el usuario pide cambios, júntalos y aplícalos de una vez.
 
 ## Señal de alarma

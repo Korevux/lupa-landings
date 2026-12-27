@@ -1,13 +1,13 @@
 // Revisión automática de una landing: lo que se mide con reglas, sin opinión.
 // Uso: node revisar.cjs <url> [carpeta-capturas] [--maqueta]
 // --maqueta: no exige legal, metadatos ni canonical. Sale con código 2 si hay fallas.
-const { chromium } = require('playwright');
+const { chromium } = require('playwright'), ALTO = require('./alto.cjs');
 const args = process.argv.slice(2), MAQUETA = args.includes('--maqueta');
 const [url, dir] = args.filter((a) => !a.startsWith('--'));
 if (!url) { console.log('Uso: node revisar.cjs <url> [carpeta-capturas] [--maqueta]'); process.exit(1); }
-const PANTALLAS = [[360, 640], [390, 844], [768, 1024], [1280, 800], [1366, 650], [1920, 1080]];
+const PANTALLAS = [[360, 640], [390, 844], [768, 1024], [1280, 800], [1366, 650], [1536, 730], [1920, 950]];   // en laptop, lo que deja libre el navegador, no la pantalla entera
 const FRASES = ['solución integral', 'siguiente nivel', 'en el mundo actual', 'potencia tu', 'impulsa tu negocio', 'bienvenido a', 'revoluciona'];
-const res = []; const nota = (nivel, txt) => res.push(`${nivel.padEnd(5)} ${txt}`);
+const altos = new Map(), res = []; const nota = (nivel, txt) => res.push(`${nivel.padEnd(5)} ${txt}`);
 (async () => {
   const b = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist'] });
   const bajar = (p) => p.evaluate(async () => { const paso = innerHeight * 0.8; for (let y = 0, i = 0; y < document.documentElement.scrollHeight && i < 60; y += paso, i++) { scrollTo({ top: y, behavior: 'instant' }); await new Promise((r) => setTimeout(r, 120)); } });
@@ -62,6 +62,8 @@ const res = []; const nota = (nivel, txt) => res.push(`${nivel.padEnd(5)} ${txt}
     }, w);
     if (corte.cortes.length) nota('FALLA', `${t}: textos o botones cortados por el borde: ${corte.cortes.slice(0, 5).join(' | ')}`);
     if (corte.puntos.length) nota('AVISO', `${t}: textos recortados con «…»: ${corte.puntos.slice(0, 5).join(' | ')}`);
+    // Lo que no cabe a lo alto se junta: un aviso por mensaje, con todos los tamaños donde pasa
+    for (const [nivel, x] of ALTO.frases(await p.evaluate(ALTO.medir))) { const k = nivel + (x.match(/«[^»]*»/) || [x])[0]; if (!altos.has(k)) altos.set(k, { nivel, x, en: [] }); const a = altos.get(k); if (h < (a.h || 1e9)) { a.h = h; a.x = x; a.en.unshift(t); } else a.en.push(t); }
     if (abajo.des > 1 && d.desborde <= 1) nota('FALLA', `${t}: al bajar, la página se sale ${abajo.des}px a lo ancho`);
     if (abajo.rotas.length) nota('FALLA', `${t}: imágenes rotas: ${abajo.rotas.slice(0, 4).join(' | ')}`);
     if (errores.length) nota('FALLA', `${t}: errores de consola: ${errores.slice(0, 3).join(' | ').slice(0, 300)}`);
@@ -140,6 +142,8 @@ const res = []; const nota = (nivel, txt) => res.push(`${nivel.padEnd(5)} ${txt}
   };
   const tareas = [...PANTALLAS.map((x, i) => () => pantalla(x, i)), quieto, teclado];
   await Promise.all([0, 1, 2].map(async () => { while (tareas.length) await tareas.shift()(); }));
+  for (const a of altos.values()) nota(a.nivel, `${a.en[0]}: ${a.x}${a.en.length > 1 ? ` (también en ${a.en.slice(1).join(', ')})` : ''}`);
+  if (![...altos.values()].some((a) => a.nivel === 'FALLA')) nota('OK', 'En laptop, cada mensaje cabe entero con su imagen');
   await velocidad();
   await b.close();
   const orden = ['FALLA', 'AVISO', 'OK']; res.sort((x, y) => orden.indexOf(x.split(' ')[0]) - orden.indexOf(y.split(' ')[0]) || x.localeCompare(y));

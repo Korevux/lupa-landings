@@ -42,7 +42,16 @@ En este orden:
 4. **Dibujo hecho con código,** solo si se ve cuidado junto a la referencia: capas, luz y detalle. Si parece un ícono agrandado, no va: mejor una composición solo de letra, grande y con intención.
 
 ## 4. Mírate antes de enseñar (obligatorio)
-1. Captura cada maqueta en teléfono y laptop: `node <carpeta de esta skill>/herramientas/mirar.cjs landing/capturas landing/maquetas/a.html`. Usa Playwright o el Chrome o Edge que ya tenga el equipo; no instala nada.
+1. Captura cada maqueta en teléfono y laptop: `node <carpeta de esta skill>/herramientas/mirar.cjs landing/capturas landing/maquetas/a.html`. Usa Playwright o el Chrome o Edge que ya tenga el equipo; no instala nada. También dice si cada mensaje cabe entero (parte 5): sin CABE no se enseña.
 2. **Ponla junto a su referencia** y, si existe, junto a la página actual de la persona. Escribe las 3 cosas en que se ve peor y arréglalas. Vuelve a mirar. Hasta 3 vueltas.
 3. **La que siga viéndose claramente peor no se enseña:** rehazla con otra composición. No la salves con efectos.
 4. **Si este equipo no puede tomar capturas,** no te detengas ni pongas NO PASA: D-08 y D-07 van como NO SE PUDO COMPROBAR y el veredicto es PASA CON ARREGLOS. Al enseñarlas dilo en una línea: «no pude mirarlas; ábrelas tú y dime si algo se ve cortado». Que la persona las abra y elija una cuenta como haberlas visto. Nunca digas que se ven bien sin haberlas mirado.
+
+## 5. Que cada mensaje quepa entero (el defecto más repetido)
+Bajas y se corta arriba; subes y se corta abajo. Pasa porque se diseña mirando el ancho: una laptop de 768 px de alto deja unos **650** a la página, y la barra fija quita más.
+- **La medida:** título, imagen y botón de un mismo mensaje caben juntos en 650 px menos la barra fija. Se piensa al dibujar, no al final.
+- **Que se adapte al alto, no solo al ancho:** `max-height: calc(100svh - <barra> - <título> - <aire>)` en la imagen, con `width: auto` y `object-fit: contain`; aire entre bloques con `clamp(40px, 8svh, 130px)`; en laptop, el título al lado de la imagen y no encima.
+- **Una escena que se queda fija al bajar** mide `100svh` como mucho, y lo de adentro cabe completo.
+- **Qué se achica:** primero el aire, después la imagen, después el título. El texto de leer nunca baja de 16 px. Si aun así no cabe, son dos mensajes: sepáralos.
+- **No se fuerza** en preguntas, formularios, tablas, precios largos ni textos legales. En el teléfono bajar es normal; lo que no puede pasar es una escena fija más alta que la pantalla.
+- **Se mide sola:** `mirar.cjs` dice CABE o NO CABE y, si no cabe, cuántos píxeles sobran. Con NO CABE, corrige y mide otra vez. Lo que marca con «·» es un aviso: míralo y decide.

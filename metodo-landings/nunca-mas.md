@@ -11,4 +11,5 @@ Cada regla: qué pasó y qué hacer. Se lee en las etapas 2 y 6. Añade las tuya
 - **No hablar a dos públicos en el título.** Un dolor común arriba.
 - **No usar siglas como gancho.** El beneficio arriba; el nombre técnico, más abajo.
 - **Vender lo que un cliente nuevo puede lograr.** Recorrer su camino desde el botón hasta lo prometido. Si pide aprobación, activación o trabajo a mano, se dice o no se promete.
+- **Un mensaje que no cabe se lee a medias.** Bajas y se corta arriba, subes y se corta abajo: el defecto que más se repite en laptop. Medir el alto en 1366x650 antes de enseñar (`diseno.md`, parte 5).
 - **No esperar a que lo pidan.** Aplicar el auditor y proponer antes de entregar.

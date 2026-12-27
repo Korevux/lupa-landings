@@ -143,11 +143,12 @@ window.GUIA = {
 
     // Qué es, qué trae y por qué es distinta. Solo lo que Lupa hace de verdad (SKILL.md, criterios.md, paso.cjs); no hay medición contra «sin Lupa», así que no se promete
     { tipo: 'trae', fase: 'Juega', emocion: 'orgulloso',
-      titulo: 'Qué es Lupa', inspector: '¡Mucho gusto!', texto: 'Enseña a Claude o Codex a mirar tu página como un cliente.',
-      trae: [['🔍', 'Dice qué frase falla y da otra'], ['📚', 'Más de 50 criterios explicados'], ['🎨', '3 diseños para crear la tuya'], ['🔒', 'No publica sin tu sí']],
+      titulo: 'Qué es Lupa', inspector: '¡Mucho gusto!', texto: 'Enseña a Claude o Codex a mirar como tu cliente.',
+      trae: [['🔍', 'Dice qué frase falla y da otra'], ['🎨', '3 diseños para crear la tuya'], ['📐', 'Ajusta tamaños a la pantalla'], ['🔒', 'No publica sin tu sí']],
       boton: 'Empezar con mi página', info: ['¿No es lo mismo sin Lupa?', [
         ['Sin Lupa', 'Tú tienes que saber qué preguntar y en qué fijarte.'],
-        ['Con Lupa', 'Ya trae la lista, el orden y la forma de responder: la frase que falla, lo que piensa tu cliente y el texto nuevo.'],
+        ['Con Lupa', 'Ya trae la lista (más de 50 criterios), el orden y la forma de responder: la frase que falla, lo que piensa tu cliente y el texto nuevo.'],
+        ['Ajusta las medidas', 'Al crear tu página, mide que cada mensaje quepa entero en una laptop. Así no se corta al subir ni al bajar.'],
         ['También trae', 'Borradores de tus páginas legales, con las leyes de 6 países, y los pasos para que Google te encuentre.'],
         ['Qué no hace', 'No garantiza ventas. Te muestra lo que no estás viendo.']
       ], 'Buena pregunta. Compara.'] },
@@ -236,6 +237,6 @@ window.GUIA = {
         ['2. Pídele que la revise', { claude: 'Escríbele: «$metodo-landings Pásale la Lupa a mi landing». Que no arregle nada.', codex: 'Escríbele: «Pásale la Lupa a mi landing». Que no arregle nada.' }],
         ['3. Vuelve a {donde} con las pistas', 'Pégaselas y que las arregle él. Si los dos cambian la página, se pisan.']
       ], 'Dos detectives ven más que uno.'],
-      enlaces: [['Ver los criterios y recibir mejoras', 'https://github.com/Korevux/lupa-landings']] }
+      enlaces: [['Hecho por Korevux · Gratis y libre (MIT)', 'https://github.com/Korevux/lupa-landings']] }
   ]
 };

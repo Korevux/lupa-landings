@@ -28,7 +28,7 @@ Revisa en este orden. Si el paso 1 falla, el veredicto es NO PASA.
 1. VERDAD: cada promesa (textos, planes, preguntas, textos legales) contra el código en producción. Recorre el camino de un cliente nuevo desde el botón. No confíes en notas: prueba con archivo:línea.
 2. VENTA: quién es, dolor, se ve reflejado, quiere resolverlo hoy, solución; un solo botón principal; captura, seguimiento y medición.
 3. NOVEDAD: compara con 3 competidores reales (búscalos y di cuáles miraste). ¿Hay un momento que alguien contaría? ¿El movimiento enseña el beneficio? ¿Se ve actual, profesional y propia, o parece plantilla (letra, color, ritmo, imágenes, detalle)? Si parece plantilla, di por qué y qué idea la sacaría de ahí.
-4. TÉCNICA: lo que el script no ve, en 360, 390 y 1366x650, bajando toda la página con capturas (D-07): textos, precios o botones cortados o tapados (el script no detecta los que se cortan sin crear desborde), contraste sobre fotos y que las imágenes servidas en cada ancho sean las actuales.
+4. TÉCNICA: lo que el script no ve, en 360, 390 y 1366x650, bajando toda la página con capturas (D-07): textos, precios o botones cortados o tapados (el script no detecta los que se cortan sin crear desborde), si cada mensaje cabe entero en laptop con su imagen y su botón (lo mide el script: «no cabe entero» o NO CABE; si no hay medida, míralo tú: lo que solo se ve parando en el punto exacto no cumple), contraste sobre fotos y que las imágenes servidas en cada ancho sean las actuales.
 
 **Votaciones:** una idea que el público votó no se descarta por mala ejecución: di qué parte gustó, consérvala y corrige el resto. El voto mide gusto; quién compra se comprueba con 3 clientes objetivo («¿qué vende?», «¿qué harías ahora?»).
 
