@@ -45,4 +45,4 @@ En este orden:
 1. Captura cada maqueta en teléfono y laptop: `node <carpeta de esta skill>/herramientas/mirar.cjs landing/capturas landing/maquetas/a.html`. Usa Playwright o el Chrome o Edge que ya tenga el equipo; no instala nada.
 2. **Ponla junto a su referencia** y, si existe, junto a la página actual de la persona. Escribe las 3 cosas en que se ve peor y arréglalas. Vuelve a mirar. Hasta 3 vueltas.
 3. **La que siga viéndose claramente peor no se enseña:** rehazla con otra composición. No la salves con efectos.
-4. Si no pudiste verla, no digas que se ve bien: «no pude mirarla; mándame una captura».
+4. **Si este equipo no puede tomar capturas,** no te detengas ni pongas NO PASA: D-08 y D-07 van como NO SE PUDO COMPROBAR y el veredicto es PASA CON ARREGLOS. Al enseñarlas dilo en una línea: «no pude mirarlas; ábrelas tú y dime si algo se ve cortado». Que la persona las abra y elija una cuenta como haberlas visto. Nunca digas que se ven bien sin haberlas mirado.

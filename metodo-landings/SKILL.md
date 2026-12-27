@@ -94,6 +94,8 @@ Se hace seguido, sin preguntar entre pasos:
 | Antes de publicar | Los demás NO CUMPLE de venta, diseño, uso y buscadores | PASA CON ARREGLOS: se puede mostrar, no publicar |
 | Puede esperar | Detalles de acabado | PASA; se anota |
 
+**NO SE PUDO COMPROBAR nunca es NO PASA.** Si falta una herramienta, sigue y pídele a la persona que lo mire al elegir. Antes de publicar, que ella abra la página en su teléfono y diga que se ve bien: con sus palabras en la hoja, ese punto queda comprobado.
+
 **Se le pregunta al usuario solo:** el mensaje (puerta 1), qué maqueta (3b), publicar (puerta 3) y datos del negocio que no se pueden comprobar. Todo lo demás se decide, se hace y se cuenta en una línea. Borrar, gastar dinero o tocar algo en uso siempre se pregunta.
 
 ## Modelo por etapa
