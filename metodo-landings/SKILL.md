@@ -85,7 +85,7 @@ Se hace seguido, sin preguntar entre pasos:
 4. Máximo 2 vueltas. Si algo sigue bloqueando, se le dice al usuario con una recomendación.
 5. Antes de mostrar, retomar o publicar, con git: `herramientas/vigencia.sh <hoja>`. Si dice VENCIDA, `recheck` de lo que cambió. Sin git, el sello lleva la fecha y `paso.cjs` avisa si algo cambió después.
 
-**Quien crea no se audita solo.** En Claude Code lo resuelve el agente `auditor-landing`. Si la persona tiene también Codex y lo pide, súmalo como segunda mirada, en solo lectura y con las capturas y su referencia: `codex exec --skip-git-repo-check -s read-only -c model_reasoning_effort='"high"' -i <capturas,separadas,por,comas> -- "<qué revisar>" < /dev/null`. Informa y no toca nada; comprueba cada hallazgo antes de corregirlo. Al revés vale igual: si creó Codex, audita Claude.
+**Quien crea no se audita solo.** En Claude Code lo resuelve el agente `auditor-landing`. Si la persona tiene también Codex y lo pide, súmalo como segunda mirada, en solo lectura y con las capturas y su referencia: `codex exec --skip-git-repo-check -s read-only -c model_reasoning_effort='"high"' -i <capturas,separadas,por,comas> -- "<qué revisar>" < /dev/null`. Informa y no toca nada; comprueba cada hallazgo antes de corregirlo. Al revés vale igual: si creó Codex, audita Claude, también sin tocar nada: `claude -p --permission-mode plan "Pásale la Lupa a <archivo>. Solo revisa"`. Si la orden no corre, que la persona abra el otro programa en la misma carpeta y le pida «Pásale la Lupa a mi landing».
 
 **Regla para aprobar (sin puntaje):**
 | Nivel | Qué entra | Efecto |

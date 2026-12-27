@@ -24,6 +24,13 @@ Se usan dentro de [VS Code](https://code.visualstudio.com/download), que tambié
 
 En Codex, si no la reconoce, empieza con `$metodo-landings`.
 
+### ¿Tienes Claude Code y Codex? Crea con uno y que el otro la revise
+Es opcional y sirve en los dos sentidos. Una segunda mirada ve lo que la primera dejó pasar; gasta de los dos planes.
+1. Crea tu página con el que prefieras.
+2. Abre el otro en la misma carpeta y escribe: `Sigue el INSTALAR.md de la carpeta lupa`. Cuando salga ✅, ciérralo y ábrelo otra vez.
+3. Pídele que la revise, sin arreglar nada: en Claude Code, `Pásale la Lupa a mi landing`; en Codex, `$metodo-landings Pásale la Lupa a mi landing`.
+4. Pega las pistas en el que la creó, para que las arregle él. Si los dos cambian la página, se pisan.
+
 ## En qué se basa
 Más de 50 criterios (`metodo-landings/auditor/criterios.md`). Los principales dicen en qué estudio se apoyan y qué tan fuerte es la prueba (`metodo-landings/auditor/bases.md`). Algunas fuentes solo se leyeron en resumen; el archivo lo dice.
 
