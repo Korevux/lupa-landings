@@ -11,6 +11,14 @@ Necesitas una computadora con la app de Claude (plan Pro o más) o la de ChatGPT
 
 ¿Usas VS Code o la terminal? También vale. En VS Code: Archivo, Abrir carpeta, y abre ahí Claude Code o Codex. En la terminal: entra en la carpeta y escribe `claude` o `codex`. Lo demás es igual.
 
+## Por qué usarla
+Lupa son instrucciones que se agregan a Claude o a Codex. Sin ella, tú tienes que saber qué preguntar y en qué fijarte. Con ella:
+- **Señala, no opina:** copia la frase de tu página que falla, dice qué piensa tu cliente y te da el texto nuevo.
+- **Trae su lista:** más de 50 criterios con su porqué. Los principales dicen en qué estudio se apoyan.
+- **Revisa y también crea:** 4 preguntas, 3 propuestas de diseño y tú eliges.
+- **Tú mandas:** arregla una cosa a la vez y no publica nada sin tu sí. Lo que no sabe lo pregunta o lo deja marcado; no lo inventa.
+- **Lo que casi nadie recuerda:** borradores de tus páginas legales y los pasos para que Google te encuentre.
+
 ## Instalar
 1. [Descarga el zip](https://korevux.github.io/lupa-landings/lupa.zip). No lo abras ni lo muevas.
 2. En la app, abre la carpeta de tu página (o una vacía, si no tienes o la hiciste en otra herramienta). En Claude: debajo de donde escribes, «Local» y luego «Open folder…». Ahí escribe: `Busca lupa.zip en mis Descargas o aquí (quizá ya es una carpeta lupa). Descomprímelo en esta carpeta y sigue su INSTALAR.md`

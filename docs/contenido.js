@@ -60,7 +60,7 @@ const CASA = {
   cuota: ['img/casa-cuota-1.webp', 'img/casa-cuota-2.webp', 'img/casa-cuota-3.webp'],
   camino: ['img/casa-camino-1.webp', 'img/casa-camino-2.webp', 'img/casa-camino-3.webp']
 };
-// Solo se bajan si la persona abre la práctica, y desde la primera pregunta, para que ninguna aparezca tarde
+// Solo se bajan si la persona abre el ejemplo, y desde la primera pregunta, para que ninguna aparezca tarde
 let bajadas = false;
 const baja = () => { if (!bajadas) { bajadas = true; Object.values(CASA).flat().forEach(s => { new Image().src = s; }); } };
 const foto = (k, n) => `<img src="${CASA[k][n]}" alt="" width="560" height="${k === 'sol' ? 504 : 408}">`;
@@ -126,11 +126,11 @@ window.GUIA = {
         { clase: 'boton-falso', texto: 'Enviar', mejor: 'Agendar visita por WhatsApp', piensa: '¿Enviar qué? ¿A quién?', emocion: 'hallazgo', inspector: 'Yo no toco botones misteriosos.' }
       ],
       tituloFin: 'Ahora sí se entiende qué vende', cierre: 'Esto mismo hago con la tuya.', boton: 'Seguir',
-      // La práctica solo sale si la persona la pide: obligatoria quitaba tiempo y se confundía con crear la propia
-      opcional: { guarda: 'practica', boton: 'Práctica: crea una de ejemplo', nota: 'Opcional, son 3 toques. No es tu página: la tuya viene después.' } },
+      // El ejemplo solo sale si la persona lo pide: obligatorio quitaba tiempo y se confundía con crear la propia
+      opcional: { guarda: 'ejemplo', boton: 'Ver un ejemplo de cómo crearla con Lupa', nota: 'Opcional, son 3 toques. La tuya viene después.' } },
 
-    { tipo: 'construye', fase: 'Juega', solo: { practica: 'si' }, emocion: 'saluda',
-      lema: 'Práctica: no es tu página', titulo: 'Ejemplo: así se crea una con Lupa', inspector: 'Umbral es inventada. Toca sin miedo.', saltar: 'Salir de la práctica',
+    { tipo: 'construye', fase: 'Juega', solo: { ejemplo: 'si' }, emocion: 'saluda',
+      lema: 'Ejemplo: no es tu página', titulo: 'Así podrías crear la tuya con Lupa', inspector: 'Umbral es inventada. Toca sin miedo.', saltar: 'Salir del ejemplo',
       revisa: ['A quién', 'Qué le preocupa', 'La idea', 'Revisión final'],
       preguntas: [
         { clave: 'quien', titulo: '¿A quién le vende Umbral?', opciones: opciones(QUIEN), emocion: 'sospecha', dice: 'Si le hablas a todos, nadie se siente llamado.' },
@@ -139,7 +139,18 @@ window.GUIA = {
       ],
       plano, pagina, vive, levanta: 'Reviso todo antes de mostrarla…', sello: 'PASA',
       tituloFin: 'Así quedó el ejemplo. Tócalo', cierre: 'Salió de tus respuestas: a quién, qué le preocupa y la idea.',
-      nota: 'Era una práctica. Con la tuya, Lupa te hace 4 preguntas y tú eliges entre 3 diseños.', boton: 'Terminar la práctica' },
+      nota: 'Era un ejemplo. Con la tuya, Lupa te hace 4 preguntas y tú eliges entre 3 diseños.', boton: 'Terminar el ejemplo' },
+
+    // Qué es, qué trae y por qué es distinta. Solo lo que Lupa hace de verdad (SKILL.md, criterios.md, paso.cjs); no hay medición contra «sin Lupa», así que no se promete
+    { tipo: 'trae', fase: 'Juega', emocion: 'orgulloso',
+      titulo: 'Qué es Lupa', inspector: '¡Mucho gusto!', texto: 'Enseña a Claude o Codex a mirar tu página como un cliente.',
+      trae: [['🔍', 'Dice qué frase falla y da otra'], ['📚', 'Más de 50 criterios explicados'], ['🎨', '3 diseños para crear la tuya'], ['🔒', 'No publica sin tu sí']],
+      boton: 'Seguir', info: ['¿No es lo mismo sin Lupa?', [
+        ['Sin Lupa', 'Tú tienes que saber qué preguntar y en qué fijarte.'],
+        ['Con Lupa', 'Ya trae la lista, el orden y la forma de responder: la frase que falla, lo que piensa tu cliente y el texto nuevo.'],
+        ['También trae', 'Borradores de tus páginas legales, con las leyes de 6 países, y los pasos para que Google te encuentre.'],
+        ['Qué no hace', 'No garantiza ventas. Te muestra lo que no estás viendo.']
+      ], 'Buena pregunta. Compara.'] },
 
     { tipo: 'caso', fase: 'Juega', emocion: 'susto',
       titulo: 'A mi propia idea le dijo «No pasa»', inspector: 'Ni a quien me creó le perdono una.',

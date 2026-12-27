@@ -1,8 +1,11 @@
 /* Motor de guías (método PISTA). No se toca para hacer una guía nueva: todo sale de contenido.js */
 (() => {
   const G = window.GUIA, $ = q => document.querySelector(q);
-  let sonido = false, audio;                     // apagado hasta que la persona lo enciende
-  const suena = tono => { if (!sonido) return; try { audio = audio || new AudioContext(); const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime;
+  // Encendido desde el inicio; quien lo apaga no lo vuelve a oír al regresar. El navegador solo deja sonar después del primer toque: ahí se abre el audio
+  let sonido = true, audio; try { sonido = localStorage.getItem('guia-sonido') !== 'no'; } catch {}
+  const abreAudio = () => { if (!sonido) return; try { audio = audio || new AudioContext(); if (audio.state === 'suspended') audio.resume(); } catch {} };
+  addEventListener('click', abreAudio, true);
+  const suena = tono => { if (!sonido || !audio) return; try { const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime;
     o.type = 'sine'; o.frequency.setValueAtTime(tono, t); o.frequency.exponentialRampToValueAtTime(tono * 1.5, t + .12); g.gain.setValueAtTime(.12, t); g.gain.exponentialRampToValueAtTime(.001, t + .22);
     o.connect(g).connect(audio.destination); o.start(t); o.stop(t + .23); } catch {} };
   const caja = $('#pantalla'), clave = 'guia5-' + G.id;
@@ -157,6 +160,8 @@
       salta.style.fontSize = '17px'; pregunta();
       tramo.append(obra, zona, salta); return [tramo];
     },
+    // Qué trae y por qué usarlo: tarjetas de una línea; el detalle va plegado
+    trae: p => [el('ul', { className: 'trae' }, ...p.trae.map(([i, t]) => el('li', {}, el('span', { textContent: i, ariaHidden: 'true' }), el('b', { textContent: t })))), boton(p.boton, sigue), ...(p.info ? [ayudas(p.info[1], p.info[0], 'saluda', p.info[2])] : [])],
     // Un caso real: antes, después y dónde verlo
     caso: p => [casos(p), boton(p.boton, sigue), ...enlaces(p)],
     // Pide un dato corto (la dirección de la página). Se puede seguir sin él.
@@ -248,7 +253,8 @@
     if (mueve) { scrollTo(0, 0); caja.focus({ preventScroll: true }); }
   }
   $('#figura').innerHTML = window.PERSONAJE;
-  $('#sonido').onclick = () => { sonido = !sonido; $('#sonido').setAttribute('aria-pressed', sonido); suena(660); };
+  $('#sonido').setAttribute('aria-pressed', sonido);
+  $('#sonido').onclick = () => { sonido = !sonido; try { localStorage.setItem('guia-sonido', sonido ? 'si' : 'no'); } catch {} $('#sonido').setAttribute('aria-pressed', sonido); abreAudio(); suena(660); };
   $('#atras').onclick = () => { if (e.s) { e.s--; guarda(); pinta(true); } else ir(e.n - 1, true); };
   // El mundo: la luz sigue al mouse o al dedo; en el teléfono, si nadie toca, pasea sola
   const dicen = $('.dicen'), raiz = document.documentElement.style, luz = (x, y) => { dicen.style.setProperty('--mx', x); dicen.style.setProperty('--my', y); };

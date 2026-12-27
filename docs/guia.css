@@ -158,6 +158,7 @@ details pre,.frase pre{white-space:pre-wrap;overflow-wrap:anywhere;font:500 15px
 .chat p:first-child{font-size:23px;font-weight:900}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .sello{justify-self:center;color:#14804a;background:var(--claro);border:7px solid;border-radius:16px;padding:6px 22px;font-size:clamp(28px,8vw,42px);font-weight:900;transform:rotate(-5deg);animation:sella .4s .2s both}
+.trae{list-style:none;margin:0;padding:0;display:grid;gap:9px}.trae li{display:flex;align-items:center;gap:14px;padding:11px 14px;border-radius:14px;background:var(--vidrio);box-shadow:inset 0 0 0 1.5px #ffffff2e}.trae span{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:#8ff0b51f;font-size:22px}.trae b{font-size:18px;line-height:1.25}
 .casos{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:calc(76vh + 12px)}   /* en laptop, las fotos dejan ver el botón */
 .casos figure{position:relative}.casos img{display:block;width:100%;height:auto;aspect-ratio:328/372;object-fit:cover;object-position:top;border-radius:14px}
 .casos figcaption{font-weight:800;padding-top:6px}
@@ -205,6 +206,7 @@ details pre,.frase pre{white-space:pre-wrap;overflow-wrap:anywhere;font:500 15px
   #globo:before{left:50%;top:auto;bottom:-10px;margin:0 0 0 -9px;border:10px solid transparent;border-bottom:0;border-top-color:var(--claro)}
   #pantalla{max-width:600px}
   #pantalla>.tramo>.boton.fijo{align-self:flex-end;width:auto;padding-inline:44px}   /* a un lado: no tapa lo que se toca */
+  .trae{grid-template-columns:1fr 1fr}
   .tres:not(.dibujos){grid-template-columns:repeat(3,1fr)}.tres:not(.dibujos) .ficha{text-align:center;min-height:66px;padding:10px}
 }
 @media(prefers-reduced-motion:reduce){.chispas{display:none}*,*:before,*:after{animation:none!important;transition:none!important}}
