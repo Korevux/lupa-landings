@@ -42,7 +42,7 @@ En Codex, si no la reconoce, empieza con `$metodo-landings` (en la app de ChatGP
 ### ¿Tienes Claude y Codex? Crea con uno y que el otro la revise
 Es opcional y sirve en los dos sentidos. Una segunda mirada ve lo que la primera dejó pasar; gasta de los dos planes.
 1. Crea tu página con el que prefieras.
-2. Abre el otro en la misma carpeta y escribe: `Sigue el INSTALAR.md de la carpeta lupa`. Cuando salga ✅, elige «Revisar mi página».
+2. Abre el otro en la misma carpeta y escribe: `Sigue el INSTALAR.md de la carpeta lupa`. Cuando salga ✅, te pregunta qué hacer: elige «Revisar mi página».
 3. Cuando te dé la lista de fallas, elige «Nada por ahora»: ahí no arregles nada.
 4. Pega las fallas en el que la creó, para que las arregle él. Si los dos cambian la página, se pisan.
 

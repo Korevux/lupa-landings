@@ -21,6 +21,8 @@ Si no te dicen el modo, usa **todas**.
 **Primero, antes de leer nada más:** mira la página y anota qué vende, para quién, qué harías ahora y qué no te crees.
 **No repitas lo que ya midió el script** (desbordes, consola, zonas táctiles, teclado, contraste medible, velocidad): cítalo como prueba. Tú miras lo que él marca «a ojo» y lo que pide juicio. Si no te dan su salida, córrelo una vez (nunca en `rapida`): `node ~/.claude/skills/metodo-landings/herramientas/revisar.cjs <url> [--maqueta]`.
 
+En Codex, donde diga `~/.claude/skills/metodo-landings` usa la carpeta donde está el `SKILL.md` de Lupa.
+
 Lee después (en `rapida`, solo criterios.md), y aplica sin rehacerlos:
 - ~/.claude/skills/metodo-landings/auditor/criterios.md
 - ~/.claude/skills/metodo-landings/{SKILL.md,nunca-mas.md,oportunidades.md}

@@ -220,7 +220,7 @@ window.GUIA = {
       ] },
     { tipo: 'paso', fase: 'Tu página', solo: { tengo: 'si' }, emocion: 'hallazgo',
       titulo: '¡Funciona!', inspector: '¡Vamos por las rojas!',
-      pasos: [{ haz: 'Responde «sí» en {donde} y arregla las 🔴', nota: 'Son las que más ventas frenan. Después, las demás. Tú decides.', boton: 'Terminar', info: [
+      pasos: [{ haz: 'En {donde}, elige que arregle las 🔴', nota: 'Son las que más ventas frenan. Después, las demás. Tú decides.', boton: 'Terminar', info: [
         ['Mi página está hecha en otra herramienta', 'Pídele: «Dame el texto nuevo para pegarlo yo».'],
         ['Mi página sigue igual', 'El cambio quedó en tu carpeta. Escríbele: «Ayúdame a publicarlo».'],
         ['No me gustó un arreglo', 'Escríbele: «Déjalo como estaba».'],
