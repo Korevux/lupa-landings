@@ -31,10 +31,7 @@ const instalar = (tengo, haz, nota, extra) => ({ tipo: 'paso', fase: 'Tu página
       ['Me pide permiso', 'Es normal: va a copiar los archivos de Lupa. Lee lo que pide y acepta.'],
       ['No me pidió permiso', 'También vale. Si salió el ✅, sigue.'],
       ['No encuentra el archivo', 'Arrastra lupa.zip a la carpeta que abriste y pega la frase otra vez.'],
-      ['Dice que ya existe', 'Ya tenías una versión. Dile: «Guarda una copia y reemplázala».']] },
-    { haz: 'Abre un chat nuevo en la misma carpeta', nota: 'Así {donde} reconoce a Lupa.', boton: 'Listo, está abierto', info: {
-      claude: [['¿Cómo lo abro?', 'En la app, pulsa Ctrl+N (en Mac, Cmd+N). Revisa que siga tu carpeta.'], ['Uso VS Code o la terminal', 'Cierra Claude Code y ábrelo otra vez en la misma carpeta.']],
-      codex: [['¿Cómo lo abro?', 'Empieza un chat nuevo en la app. Revisa que siga tu carpeta.'], ['Uso VS Code o la terminal', 'Cierra Codex y ábrelo otra vez en la misma carpeta.']] } }
+      ['Dice que ya existe', 'Ya tenías una versión. Dile: «Guarda una copia y reemplázala».']] }
   ] });
 
 /* ---- La inmobiliaria que se construye en el juego: «Umbral», negocio inventado ---- */
@@ -181,6 +178,7 @@ window.GUIA = {
     { tipo: 'paso', fase: 'Tu página', solo: { tengo: 'si' }, emocion: 'sospecha',
       titulo: 'Revisemos tu página', inspector: 'Ya estoy instalado. ¡A trabajar!',
       pasos: [
+        { haz: '¿Te preguntó qué hacemos? Elige «Revisar mi página»', nota: 'Si no te preguntó, sigue: la frase que viene también sirve.', boton: 'Seguir' },
         { haz: 'Copia esta frase', copiar: { claude: 'Pásale la Lupa a mi landing', codex: '$metodo-landings Pásale la Lupa a mi landing' }, agrega: 'url', luego: '¡Copiada! Ahora pégala.' },
         { haz: 'Pégala en {donde} y envía', boton: 'Ya respondió', info: [
           ['Está tardando', 'Es normal: la mira entera, punto por punto. Déjala terminar.'],
@@ -191,8 +189,8 @@ window.GUIA = {
     { tipo: 'paso', fase: 'Tu página', solo: { tengo: 'no' }, emocion: 'saluda',
       titulo: 'Crea tu página', inspector: 'Primero pregunto. Después se construye.',
       pasos: [
-        { haz: 'Copia esta frase', copiar: { claude: 'Landing nueva', codex: '$metodo-landings Landing nueva' }, luego: '¡Copiada! Ahora pégala.' },
-        { haz: 'Pégala en {donde} y envía', boton: 'Ya la envié', info: [
+        { haz: 'Elige «Crear una página desde cero»', nota: '{donde} te lo pregunta al terminar de instalar.', boton: 'Ya la elegí', info: [
+          ['No me preguntó nada', { claude: 'Escríbele: «Landing nueva».', codex: 'Escríbele: «$metodo-landings Landing nueva».' }],
           NO_SABE] },
         { haz: 'Responde sus preguntas y elige la idea que más te guste', boton: 'Ya elegí', info: [
           ['Me enseña un plan', 'Léelo. Si es tu negocio, acéptalo; si no, dile qué cambiar.'],
@@ -236,8 +234,8 @@ window.GUIA = {
       // Opcional: solo para quien paga los dos. Uno crea y el otro revisa, en cualquier orden
       info: ['¿Tienes Claude y Codex?', [
         ['Crea con uno y que el otro la revise', 'Una segunda mirada ve lo que la primera dejó pasar. Es opcional y gasta de los dos planes.'],
-        [{ claude: '1. Abre Codex en esta misma carpeta', codex: '1. Abre Claude, en «Code», en esta misma carpeta' }, 'Escríbele: «Sigue el INSTALAR.md de la carpeta lupa». Cuando salga ✅, abre un chat nuevo ahí mismo.'],
-        ['2. Pídele que la revise', { claude: 'Escríbele: «$metodo-landings Pásale la Lupa a mi landing». Que no arregle nada.', codex: 'Escríbele: «Pásale la Lupa a mi landing». Que no arregle nada.' }],
+        [{ claude: '1. Abre Codex en esta misma carpeta', codex: '1. Abre Claude, en «Code», en esta misma carpeta' }, 'Escríbele: «Sigue el INSTALAR.md de la carpeta lupa». Cuando salga ✅, te pregunta qué hacer.'],
+        ['2. Elige «Revisar mi página»', 'Cuando te dé la lista, elige «Nada por ahora»: ahí no arregles nada.'],
         ['3. Vuelve a {donde} con las fallas', 'Pégaselas y que las arregle él. Si los dos cambian la página, se pisan.']
       ], 'Dos detectives ven más que uno.'],
       enlaces: [['Hecho por Korevux · Gratis y libre (MIT)', 'https://github.com/Korevux/lupa-landings']] }

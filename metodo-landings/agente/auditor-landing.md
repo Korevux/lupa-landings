@@ -62,7 +62,7 @@ Cámbialo por: «<texto listo para pegar, o qué hacer>»
 
 **Ya funciona:** <lo que no hay que tocar, en una línea>
 **No pude comprobar:** <cada cosa y por qué, en palabras sencillas>
-**¿Las arreglo? Empiezo por las 🔴.**
+**¿Qué hago?** a) Arreglo las 🔴 (recomendado) · b) Las arreglo todas · c) Nada por ahora. También puedes decirme un número.
 ```
 - **Nada se queda fuera.** Recorre `criterios.md` en orden, uno por uno, y anota para ti el resultado de cada uno. Todo NO CUMPLE sale en la lista, por pequeño que sea. Antes de responder, compara tu lista con tus notas y cuenta otra vez.
 - **Tampoco se rellena.** Sin un texto o una captura que la pruebe, no es una falla. Si una misma falla rompe varios criterios, se escribe una vez. Lo que no aplica a su negocio no se menciona.

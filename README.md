@@ -19,17 +19,18 @@ Lupa son instrucciones que se agregan a Claude o a Codex. Sin ella, tú tienes q
 - **Trae su lista:** más de 60 criterios con su porqué. Los principales dicen en qué estudio se apoyan.
 - **Revisa y también crea:** 4 preguntas, 3 propuestas de diseño y tú eliges.
 - **Ajusta tamaños y medidas:** en muchas páginas bajas y el mensaje se corta arriba; subes y se corta abajo. Lupa mide que cada mensaje quepa entero en una laptop, con su imagen y su botón, y lo corrige antes de darte la página.
-- **Tú mandas:** arregla una cosa a la vez y no publica nada sin tu sí. Lo que no sabe lo pregunta o lo deja marcado; no lo inventa.
+- **Tú mandas:** te pregunta antes de arreglar y no publica nada sin tu sí. Lo que no sabe lo pregunta o lo deja marcado; no lo inventa.
 - **Lo que casi nadie recuerda:** borradores de tus páginas legales y los pasos para que Google te encuentre.
 
 ## Instalar
 1. [Descarga el zip](https://korevux.github.io/lupa-landings/lupa.zip). No lo abras ni lo muevas.
 2. En la app, abre la carpeta de tu página (o una vacía, si no tienes o la hiciste en otra herramienta). En Claude: debajo de donde escribes, «Local» y luego «Open folder…». Ahí escribe: `Busca lupa.zip en mis Descargas o aquí (quizá ya es una carpeta lupa). Descomprímelo en esta carpeta y sigue su INSTALAR.md`
-3. Cuando salga ✅, abre un chat nuevo en la misma carpeta y escribe: `Pásale la Lupa a mi landing` y la dirección de tu página (o `Landing nueva`, si todavía no tienes)
+3. Cuando salga ✅, te pregunta qué quieres hacer: revisar tu página o crear una. Elige y te lleva paso a paso, en ese mismo chat. Otro día, abre la carpeta y escribe solo `Lupa`
 
 **¿Funcionó?** Casi todas las fallas copian un texto de tu página después de «Dice». Búscalo: si está ahí, Lupa la leyó. ¿Quieres probar antes la revisión? [`practica/index.html`](practica/index.html) es una inmobiliaria inventada con 3 fallas graves puestas a propósito; Lupa encontrará más.
 
 ## Usar
+No hace falta recordar nada: escribe `Lupa` y te pregunta qué quieres hacer. Si prefieres ir directo:
 - `Pásale la Lupa a mi landing`: la revisa entera, con todos los criterios, y te dice todas las fallas que encuentre: 🔴 arregla ya, 🟡 antes de publicar y ⚪ puede esperar, cada una con su arreglo. Lo que no pudo comprobar, también te lo dice.
 - `Lupa rápida`: mira solo lo principal y te da hasta 3 fallas. Gasta menos de tu plan.
 - `Landing nueva`: crea una desde cero. Te hace 4 preguntas de una vez, con respuestas sugeridas para elegir (también cómo te gustaría que se vea: un color, un enlace, una captura o «déjamelo a ti»), te muestra el plan con 3 propuestas de diseño y sigue sola. Solo se detiene para que apruebes el plan, elijas la maqueta y digas si se publica.
@@ -41,8 +42,8 @@ En Codex, si no la reconoce, empieza con `$metodo-landings` (en la app de ChatGP
 ### ¿Tienes Claude y Codex? Crea con uno y que el otro la revise
 Es opcional y sirve en los dos sentidos. Una segunda mirada ve lo que la primera dejó pasar; gasta de los dos planes.
 1. Crea tu página con el que prefieras.
-2. Abre el otro en la misma carpeta y escribe: `Sigue el INSTALAR.md de la carpeta lupa`. Cuando salga ✅, abre un chat nuevo ahí mismo.
-3. Pídele que la revise, sin arreglar nada: en Claude Code, `Pásale la Lupa a mi landing`; en Codex, `$metodo-landings Pásale la Lupa a mi landing`.
+2. Abre el otro en la misma carpeta y escribe: `Sigue el INSTALAR.md de la carpeta lupa`. Cuando salga ✅, elige «Revisar mi página».
+3. Cuando te dé la lista de fallas, elige «Nada por ahora»: ahí no arregles nada.
 4. Pega las fallas en el que la creó, para que las arregle él. Si los dos cambian la página, se pisan.
 
 ## En qué se basa

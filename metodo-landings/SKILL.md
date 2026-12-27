@@ -1,6 +1,6 @@
 ---
 name: metodo-landings
-description: Método Korevux para crear o editar landings de clientes por etapas, con pocas preguntas, 3 confirmaciones y revisión automática. Usar cuando el usuario diga "landing nueva", "crear landing", "landing para un cliente", "editar landing", "mejorar landing", "auditar landing", "revisa mi página", "pásale la Lupa", "Lupa completa", "Lupa rápida", "prepara mis páginas legales", "aviso legal", "política de privacidad", "haz que me encuentren en Google", "Search Console", "no salgo en Google", "método de landings" o /metodo-landings. No usar para apps completas.
+description: Método Korevux para crear o editar landings de clientes por etapas, con pocas preguntas, 3 confirmaciones y revisión automática. Usar cuando el usuario diga "landing nueva", "crear landing", "landing para un cliente", "editar landing", "mejorar landing", "auditar landing", "revisa mi página", "pásale la Lupa", "Lupa completa", "Lupa rápida", "Lupa" (aunque escriba solo esa palabra), "prepara mis páginas legales", "aviso legal", "política de privacidad", "haz que me encuentren en Google", "Search Console", "no salgo en Google", "método de landings" o /metodo-landings. No usar para apps completas.
 ---
 
 # Método Korevux de landings
@@ -127,10 +127,17 @@ Dilo una sola vez, en el plan, y no te detengas por eso. Lo cambia el usuario co
 - Si no te alcanza para las tres maquetas en una respuesta, haz completa la que recomendaste, enséñala y ofrece las otras. Nunca entregues cero.
 - Cuando la persona pide una revisión, responde SOLO con el formato de su modo en ese archivo: «Todas las fallas», o «Revisión rápida» si la pidió así.
 
+## Tú la guías: nunca tiene que recordar nada
+Quien usa Lupa puede ser nuevo: no sabe comandos ni se acuerda de las frases.
+- **Si escribe solo «Lupa», saluda o no sabe qué pedir**, pregúntale qué quiere, con opciones para elegir (`AskUserQuestion` en Claude Code; letras en los demás): a) Revisar mi página · b) Crear una desde cero · c) Mis páginas legales o que me encuentren en Google. Si existe `landing/estado.md`, la primera opción es «Seguir con la que empezamos».
+- **Cada respuesta termina con el paso siguiente**, como pregunta con 2 o 3 opciones y la recomendada primero. Nunca con «escribe tal frase», «abre otro chat» ni «ejecuta esto». Al terminar de arreglar, por ejemplo: a) Seguir con las 🟡 · b) Publicarla · c) Parar aquí.
+- **Los comandos los corres tú.** Lo que solo puede hacer la persona (entrar en su cuenta, aceptar un aviso, tocar un botón) se lo pides de uno en uno: dónde está, qué toca y qué va a ver. Espera su respuesta antes del siguiente.
+- Después de una lista larga, la pregunta va escrita al final y no en una ventana, para que no tape la lista.
+
 ## Pásale la Lupa: todas las fallas (lo primero que recibe cualquiera)
-«Pásale la Lupa a mi landing», «Lupa completa» o «audita mi landing» = agente `auditor-landing`, modo `todas`, con el modelo del agente. Recorre todos los criterios y dice **todas** las fallas, de la más grave a la más leve. Tu mensaje final es su respuesta **entera y copiada palabra por palabra**: semáforo, 🔴, 🟡, ⚪, lo que no pudo comprobar y «¿Las arreglo?». Sin resumir, sin quitar fallas, sin códigos y sin agregar notas tuyas: quien lee puede ser principiante.
+«Pásale la Lupa a mi landing», «Lupa completa» o «audita mi landing» = agente `auditor-landing`, modo `todas`, con el modelo del agente. Recorre todos los criterios y dice **todas** las fallas, de la más grave a la más leve. Tu mensaje final es su respuesta **entera y copiada palabra por palabra**: semáforo, 🔴, 🟡, ⚪, lo que no pudo comprobar y «¿Qué hago?». Sin resumir, sin quitar fallas, sin códigos y sin agregar notas tuyas: quien lee puede ser principiante.
 - Antes de empezar, dilo en una línea: «Reviso tu página entera. Tarda unos minutos».
-- Si dice que sí: arregla juntas todas las 🔴, enseña los antes y después y ofrece las 🟡; al final, las ⚪. Si dice un número, solo esa; si dice «todas», todas. Los huecos `[así]` se preguntan, no se inventan.
+- Si dice que sí o elige a): arregla juntas todas las 🔴, enseña los antes y después y ofrece las 🟡; al final, las ⚪. Si dice un número, solo esa; con b) o «todas», todas. Los huecos `[así]` se preguntan, no se inventan.
 - Después de arreglar, vuelve a mirar solo lo que cambió y dile cuántas quedan.
 - «Lupa rápida»: modo `rapida`, con `model: sonnet`. Solo si la pide así.
 - Antes de publicar (etapa 6): modo `completa`, con hoja e informe.
