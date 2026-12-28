@@ -35,10 +35,10 @@ async function enlaces(html, url, texto) {
     else if (/^#(?!\/|!)/.test(h)) { let id = h.slice(1); try { id = decodeURIComponent(id); } catch {} if (!ids.has(id) && id !== 'top') nota('FALLA', `«${t}» no hace nada: apunta a una parte que no existe (${h})`); }
     else if (/^mailto:/i.test(h)) { const c = h.slice(7).split('?')[0]; if (!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(c) || /@(example|ejemplo|tudominio|tuempresa|correo)\./i.test(c)) nota('FALLA', `El correo «${c}» no sirve o es de ejemplo`); }
     else if (/^tel:/i.test(h)) { const n = h.replace(/\D/g, ''); if (n.length < 7 || EJEMPLO(n)) nota('FALLA', `El teléfono «${h.slice(4)}» no sirve o es de ejemplo`); }
-    else if (/^(https?:|\/|\.|[\w-]+[./]|\?)/i.test(h) && !/^(whatsapp|sms|data|blob):/i.test(h)) try { const u = new URL(h, base); u.hash = ''; if (/^https?:|^file:/.test(u.protocol) && !/(^|\.)(wa\.me|whatsapp\.com)$/.test(u.hostname) && u.href !== base.href.split('#')[0]) revisar.set(u.href, t); } catch { nota('FALLA', `«${t}» tiene una dirección mal escrita`); }
+    else if (/^(https?:|\/|\.|[\w-]+[./]|\?)/i.test(h) && !/^(whatsapp|sms|data|blob):/i.test(h)) try { const u = new URL(base.protocol === 'file:' ? h.replace(/^\/(?!\/)/, './') : h, base); u.hash = ''; if (/^https?:|^file:/.test(u.protocol) && !/(^|\.)(wa\.me|whatsapp\.com)$/.test(u.hostname) && u.href !== base.href.split('#')[0]) revisar.set(u.href, t); } catch { nota('FALLA', `«${t}» tiene una dirección mal escrita`); }
   }
   // Solo pregunta si existe, sin bajar nada
-  const uno = async ([u, t]) => { const propia = new URL(u).host === base.host; let s; try { const pide = (method) => fetch(u, { method, redirect: 'follow', signal: AbortSignal.timeout(8000), headers: { 'user-agent': 'Mozilla/5.0' } }); let r = await pide('HEAD'); if ([405, 501].includes(r.status) || (r.status === 404 && !propia)) { r = await pide('GET'); r.body && r.body.cancel(); } s = r.status; } catch { s = 0; } if (propia ? s === 404 || s === 410 || s >= 500 : s === 404 || s === 410) nota(propia ? 'FALLA' : 'AVISO', `«${t}» abre una página que no existe (${propia ? new URL(u).pathname : hostDe(u)})`); else if (!s) nota('AVISO', `«${t}»: no pude abrir ${hostDe(u)}`); };
+  const uno = async ([u, t]) => { if (u.startsWith('file:')) { const f = fileURLToPath(u.replace(/\?.*$/, '')); if (!fs.existsSync(f) && !fs.existsSync(f + '.html')) nota('FALLA', `«${t}» abre una página que no existe (${path.basename(f)})`); return; } const propia = new URL(u).host === base.host; let s; try { const pide = (method) => fetch(u, { method, redirect: 'follow', signal: AbortSignal.timeout(8000), headers: { 'user-agent': 'Mozilla/5.0' } }); let r = await pide('HEAD'); if ([405, 501].includes(r.status) || (r.status === 404 && !propia)) { r = await pide('GET'); r.body && r.body.cancel(); } s = r.status; } catch { s = 0; } if (propia ? s === 404 || s === 410 || s >= 500 : s === 404 || s === 410) nota(propia ? 'FALLA' : 'AVISO', `«${t}» abre una página que no existe (${propia ? new URL(u).pathname : hostDe(u)})`); else if (!s) nota('AVISO', `«${t}»: no pude abrir ${hostDe(u)}`); };
   const lista = [...revisar].slice(0, 40); for (let i = 0; i < lista.length; i += 8) await Promise.all(lista.slice(i, i + 8).map(uno));
   return { notas, wa: wa.size, otros: A.some((a) => /^(mailto|tel):/i.test(a.h || '')) };
 }
@@ -161,17 +161,18 @@ async function formularios(nav, url) {
 
 // ---------- Todo junto ----------
 async function revisa(dada, { b } = {}) {
-  const url = E.direccion(dada), sitio = await E.servir(url), nav = await E.abre(b), notas = []; let f = null, html, textos = [];
+  // Sin permiso para abrir un navegador o un servidor (modo protegido de Codex), se leen los archivos tal cual
+  const url = E.direccion(dada), nav = await E.abre(b).catch(() => null), sitio = nav && await E.servir(url).catch(() => null) || { url, solo: true, cierra() {} }, notas = []; let f = null, html, textos = [];
   try {
-    if (nav) {
+    if (nav && !sitio.solo) {
       const h = await nav.hoja(), pedidos = []; try { await h.pide('Network.enable'); h.oye('Network.responseReceived', (e) => { if (/^(Document|Script|XHR|Fetch)$/.test(e.type) || /json|javascript/.test(e.response.mimeType)) pedidos.push(e.requestId); }); await E.ir(h, sitio.url); await E.espera(1000);
         html = await E.corre(h, () => document.documentElement.outerHTML); for (const id of pedidos.slice(0, 80)) try { const r = await h.pide('Network.getResponseBody', { requestId: id }); textos.push(r.base64Encoded ? Buffer.from(r.body, 'base64').toString() : r.body); } catch {} } finally { await h.cierra(); }
       f = await formularios(nav, sitio.url);
     } else {
-      const baja = async (u) => { const r = await fetch(u, { signal: AbortSignal.timeout(15000), headers: { 'user-agent': 'Mozilla/5.0' } }); if (!r.ok) throw new Error(`respuesta ${r.status}`); return r.text(); };
-      html = await baja(sitio.url); const js = [...html.matchAll(/<script[^>]*\ssrc=["']?([^"'\s>]+)/gi)].map((m) => new URL(m[1].replace(/&amp;/g, '&'), sitio.url)).filter((u) => u.host === new URL(sitio.url).host).slice(0, 30); textos = await Promise.all(js.map((u) => baja(u.href).catch(() => '')));
+      const baja = async (u) => { if (u.startsWith('file:')) return fs.readFileSync(fileURLToPath(u.replace(/[?#].*$/, '')), 'utf8'); const r = await fetch(u, { signal: AbortSignal.timeout(15000), headers: { 'user-agent': 'Mozilla/5.0' } }); if (!r.ok) throw new Error(`respuesta ${r.status}`); return r.text(); };
+      html = await baja(sitio.url); const js = [...html.matchAll(/<script[^>]*\ssrc=["']?([^"'\s>]+)/gi)].map((m) => new URL(m[1].replace(/&amp;/g, '&').replace(/^\/(?!\/)/, sitio.url.startsWith('file:') ? './' : '/'), sitio.url)).filter((u) => u.host === new URL(sitio.url).host).slice(0, 30); textos = await Promise.all(js.map((u) => baja(u.href).catch(() => '')));
       const pide = /<textarea|type=["']?(email|tel)\b|(placeholder|name|id)=["'][^"']*(nombre|correo|e-?mail|tel[eé]f|whats)/i.test(html) || /<iframe[^>]+(typeform|google\.com\/forms|jotform|hsforms|tally\.so)/i.test(html), hueca = corto(html.replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, ''), 200).length < 80 && js.length;
-      f = { notas: pide || hueca ? [['AVISO', hueca ? 'La página se arma con código y este equipo no la puede abrir: que la persona toque cada botón y llene el formulario una vez' : 'Hay un formulario y este equipo no lo puede probar: que la persona lo llene una vez y diga si le llegó']] : [], sin: !!(pide || hueca), cuantos: pide || hueca ? 1 : 0 };
+      f = { notas: pide || hueca ? [['AVISO', hueca ? 'La página se arma con código y este equipo no la puede abrir: que la persona toque cada botón y llene el formulario una vez' : 'Hay un formulario y no lo pude probar (falta un navegador, o permiso para abrirlo): que la persona lo llene una vez y diga si le llegó']] : [], sin: !!(pide || hueca), cuantos: pide || hueca ? 1 : 0 };
       if (/<form[^>]+action=["']?mailto:/i.test(html)) f.notas.push(['FALLA', 'Un formulario no envía: abre el programa de correo, que mucha gente no tiene']);
     }
     const codigo = [html, ...textos].join('\n'), en = await enlaces(html, sitio.url, textos.join('\n'));

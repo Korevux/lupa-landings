@@ -21,12 +21,13 @@ async function servir(url) {
     let f; try { f = path.join(raiz, decodeURIComponent(new URL(q.url, 'http://x').pathname)); } catch { r.writeHead(400).end(); return; }
     if ((f !== raiz && !f.startsWith(raiz + path.sep)) || path.basename(f).startsWith('.')) { r.writeHead(404).end(); return; }
     if (fs.existsSync(f) && fs.statSync(f).isDirectory()) f = path.join(f, 'index.html');
+    if (!fs.existsSync(f) && fs.existsSync(f + '.html')) f += '.html';   // casi todos los alojamientos abren /privacidad con privacidad.html
     if (!fs.existsSync(f)) { r.writeHead(404).end(); return; }
     const x = path.extname(f).slice(1).toLowerCase(), cabeza = { 'content-type': TIPOS[x] || 'application/octet-stream' }; let cuerpo = fs.readFileSync(f);
     if (/^(html?|css|m?js|json|svg|txt|xml)$/.test(x)) { cuerpo = zlib.gzipSync(cuerpo); cabeza['content-encoding'] = 'gzip'; }   // los alojamientos comprimen el texto
     r.writeHead(200, cabeza).end(cuerpo);
   });
-  await new Promise((ok) => s.listen(0, '127.0.0.1', ok));
+  await new Promise((ok, no) => { s.on('error', no); s.listen(0, '127.0.0.1', ok); });
   const ruta = path.relative(raiz, archivo).split(path.sep).map(encodeURIComponent).join('/');
   return { url: `http://127.0.0.1:${s.address().port}/${ruta}`, cierra() { s.closeAllConnections && s.closeAllConnections(); s.close(); } };
 }
@@ -39,7 +40,7 @@ async function abre(prestado) {
     async hoja() { const c = await b.newContext({ locale: 'es', serviceWorkers: 'block' }), p = await c.newPage(), s = await c.newCDPSession(p); return { pide: (o, d) => s.send(o, d), oye: (a, f) => s.on(a, f), cierra: () => c.close().catch(() => {}) }; },
     async cierra() { if (!prestado) await Promise.race([b.close(), espera(3000)]); } };
   if (!NAV || typeof WebSocket === 'undefined') return null;
-  const perfil = fs.mkdtempSync(path.join(os.tmpdir(), 'lupa-'));
+  let perfil; try { perfil = fs.mkdtempSync(path.join(os.tmpdir(), 'lupa-')); } catch { return null; }
   const c = spawn(NAV, ['--headless=new', '--disable-gpu', '--no-first-run', '--lang=es', '--remote-debugging-port=0', `--user-data-dir=${perfil}`, ...(process.getuid && process.getuid() === 0 ? ['--no-sandbox'] : []), 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
   const mata = async () => { c.kill(); await espera(300); fs.rm(perfil, { recursive: true, force: true, maxRetries: 3 }, () => {}); };
   const puerto = await new Promise((ok) => { let s = ''; const t = setTimeout(() => ok(null), 15000); c.on('error', () => ok(null)); c.on('exit', () => ok(null)); c.stderr.on('data', (d) => { s += d; const m = s.match(/ws:\/\/127\.0\.0\.1:(\d+)/); if (m) { clearTimeout(t); ok(m[1]); } }); });

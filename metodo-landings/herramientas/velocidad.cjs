@@ -31,8 +31,8 @@ async function una(nav, url, entera) {
 
 // Devuelve { sello, notas: [[nivel, texto]] }. Con maqueta, avisa y no frena.
 async function revisa(dada, { b, maqueta } = {}) {
-  const nav = await E.abre(b); if (!nav) return { sello: 'SIN MEDIR', notas: [['AVISO', 'Velocidad sin medir: este equipo no tiene con qué. Que la persona la abra en su teléfono, con datos y no con wifi']] };
-  const sitio = await E.servir(E.direccion(dada)), notas = [], nota = (n, t) => notas.push([n, t]);
+  const nav = await E.abre(b), sitio = nav && await E.servir(E.direccion(dada)).catch(() => null); if (!sitio) { if (nav) await nav.cierra(); return { sello: 'SIN MEDIR', notas: [['AVISO', 'Velocidad sin medir: este equipo no tiene con qué, o no dio permiso. Que la persona la abra en su teléfono, con datos y no con wifi']] }; }
+  const notas = [], nota = (n, t) => notas.push([n, t]);
   try {
     const r = await una(nav, sitio.url, true), veces = [r.lcp]; if (!r.lcp) return { sello: 'SIN MEDIR', notas: [['AVISO', 'Velocidad: no se pudo medir']] };
     if (!r.movil) return { sello: 'SIN MEDIR', notas: [['FALLA', 'No está preparada para teléfono (le falta la etiqueta viewport): se ve diminuta y su velocidad no se puede medir']] };

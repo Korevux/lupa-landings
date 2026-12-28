@@ -1,5 +1,5 @@
 // Pruebas de las herramientas de Lupa: páginas con una falla puesta a propósito y páginas buenas que no deben salir acusadas.
-// Uso: node practica/pruebas/correr.cjs [contacto | velocidad | resultados | candado | real]   (sin nombre, todas). Pide Playwright, Chrome o Edge.
+// Uso: node practica/pruebas/correr.cjs [contacto | velocidad | resultados | candado | real | protegido]   (sin nombre, todas). Pide Playwright, Chrome o Edge.
 // Todo pasa en este equipo: un servidor local anota si algún envío se escapó.
 const http = require('http'), fs = require('fs'), os = require('os'), path = require('path'), { execFileSync } = require('child_process');
 const H = path.join(__dirname, '../../metodo-landings/herramientas'), solo = process.argv[2], tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'pruebas-lupa-')); let bien = 0, mal = 0;
@@ -62,7 +62,8 @@ async function contacto() {
   const f = path.join(tmp, 'a.html'); fs.writeFileSync(f, `<body>${F(buenEnvio, trampa)}${WA}</body>`); fs.writeFileSync(path.join(tmp, 'privacidad'), 'x'); const r = await C.revisa(f, { b }); if (b) await b.close(); ver('un archivo suelto también se prueba', r.sello === 'SIN PROBAR' && /no encuentro quien reciba/.test(r.notas.join()), JSON.stringify(r));
 }
 const { spawn } = require('child_process');
-const corre = (h, ...a) => new Promise((ok) => { const p = spawn(process.execPath, [path.join(H, h), ...a.map(String)]); let t = ''; p.stdout.on('data', (d) => { t += d; }); p.stderr.on('data', (d) => { t += d; }); p.on('close', (code) => ok({ code, t })); });
+const corre = (h, ...a) => correCon(process.env, h, ...a);
+const correCon = (env, h, ...a) => new Promise((ok) => { const p = spawn(process.execPath, [path.join(H, h), ...a.map(String)], { env, cwd: tmp }); let t = ''; p.stdout.on('data', (d) => { t += d; }); p.stderr.on('data', (d) => { t += d; }); p.on('close', (code) => ok({ code, t })); });
 // Una foto con ruido pesa como una de verdad: se dibuja en el navegador
 async function foto(ancho, alto, tipo) { const E = require(path.join(H, 'equipo.cjs')), n = await E.abre(), h = await n.hoja(); const d = await E.corre(h, (w, a, t) => { const c = document.createElement('canvas'); c.width = w; c.height = a; const x = c.getContext('2d'), i = x.createImageData(w, a); for (let k = 0; k < i.data.length; k += 4) { const v = 120 + 90 * Math.sin(k / 9000) + Math.random() * 45; i.data[k] = v; i.data[k + 1] = v * 0.8; i.data[k + 2] = v * 0.6; i.data[k + 3] = 255; } x.putImageData(i, 0, 0); return c.toDataURL(t, 0.92); }, ancho, alto, tipo); await n.cierra(); return Buffer.from(d.split(',')[1], 'base64'); }
 async function velocidad() {
@@ -101,6 +102,18 @@ async function real() {
     if (estado === 200) { const x = await corre('contacto.cjs', u, '--enviar'); ver('prueba real, sin correo no envía', llegan.length === 1 && /pide/.test(x.t), x.t); } s.closeAllConnections(); s.close();
   }
 }
-const PARTES = { contacto, velocidad, resultados, candado, real };
+// Modo protegido (Codex): ni navegador ni servidor. No se cae, mira lo que puede y no da por bueno lo demás
+async function protegido() {
+  const d = path.join(tmp, 'p'); fs.mkdirSync(d); const no = path.join(d, 'no.cjs'); fs.writeFileSync(no, `require('net').Server.prototype.listen=function(){process.nextTick(()=>this.emit('error',Object.assign(new Error('listen EPERM'),{code:'EPERM'})));return this}`);
+  const E = require(path.join(H, 'equipo.cjs')), sin = { ...process.env, NODE_PATH: '', PLAYWRIGHT: '', NAVEGADOR: '', NODE_OPTIONS: `--require "${no}"` }, con = { ...process.env, NODE_OPTIONS: `--require "${no}"` };
+  fs.writeFileSync(path.join(d, 'privacidad.html'), 'x'); fs.writeFileSync(path.join(d, 'app.js'), `const k='${K('sk_li', 've_' + letras)}'`);
+  fs.writeFileSync(path.join(d, 'index.html'), `<body><a href="/privacidad">Privacidad</a><a href="/nada.html">Menú</a><a href="#x">Precios</a>${WA}${F(buenEnvio)}<script src="/app.js"></script></body>`); fs.writeFileSync(path.join(d, 'buena.html'), `<body><h1>Pan recién hecho todos los días en tu barrio, desde las siete de la mañana</h1><a href="/privacidad">Privacidad</a>${WA}</body>`);
+  for (const [n, env] of [['sin navegador ni servidor', sin], ['con navegador, sin servidor', con]]) {
+    const r = await correCon(env, 'contacto.cjs', path.join(d, 'index.html')); ver(`${n}: halla lo que puede`, /^SE PIERDE/.test(r.t) && /nada\.html/.test(r.t) && /#x/.test(r.t) && /Stripe/.test(r.t) && /no lo pude probar/.test(r.t) && !/«Privacidad»/.test(r.t) && !r.t.includes(letras.slice(0, 20)), r.t);
+    const b = await correCon(env, 'contacto.cjs', path.join(d, 'buena.html')); ver(`${n}: no acusa a una buena`, /^BIEN/.test(b.t) && !/FALLA/.test(b.t), b.t);
+    const v = await correCon(env, 'velocidad.cjs', path.join(d, 'buena.html')); ver(`${n}: velocidad SIN MEDIR`, /^SIN MEDIR/.test(v.t) && v.code === 0, v.t);
+  }
+}
+const PARTES = { contacto, velocidad, resultados, candado, real, protegido };
 (async () => { const nav = await require(path.join(H, 'equipo.cjs')).abre(); if (!nav) { console.log('Estas pruebas piden Playwright, Chrome o Edge'); process.exit(1); } await nav.cierra();
   for (const [n, f] of Object.entries(PARTES)) if (!solo || solo === n) { const t = Date.now(); await f(); console.log(`${n}: ${((Date.now() - t) / 1000).toFixed(0)} s`); } fs.rmSync(tmp, { recursive: true, force: true }); console.log(`${bien} bien · ${mal} mal`); process.exit(mal ? 2 : 0); })();
