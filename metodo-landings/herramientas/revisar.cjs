@@ -1,7 +1,8 @@
 // Revisión automática de una landing: lo que se mide con reglas, sin opinión.
 // Uso: node revisar.cjs <url> [carpeta-capturas] [--maqueta]
-// --maqueta: no exige legal, metadatos ni canonical. Sale con código 2 si hay fallas.
-const { chromium } = require('playwright'), ALTO = require('./alto.cjs');
+// También prueba formularios y contacto (contacto.cjs, sin enviar nada) y la velocidad (velocidad.cjs), y deja sus sellos en la carpeta.
+// --maqueta: no exige legal, metadatos ni canonical, y la velocidad solo avisa. Sale con código 2 si hay fallas.
+const { chromium } = require('playwright'), ALTO = require('./alto.cjs'), CONTACTO = require('./contacto.cjs'), VELOCIDAD = require('./velocidad.cjs');
 const args = process.argv.slice(2), MAQUETA = args.includes('--maqueta');
 const [url, dir] = args.filter((a) => !a.startsWith('--'));
 if (!url) { console.log('Uso: node revisar.cjs <url> [carpeta-capturas] [--maqueta]'); process.exit(1); }
@@ -130,17 +131,10 @@ const altos = new Map(), res = []; const nota = (nivel, txt) => res.push(`${nive
     if (!paradas) nota('FALLA', 'Teclado: Tab no llega a ningún botón'); else nota(sin.size ? 'AVISO' : 'OK', `Teclado: ${paradas} paradas${sin.size ? '; foco poco visible en: ' + [...sin].slice(0, 5).join(' | ') : ', foco visible'}`);
     await p.close();
   };
-  // Velocidad simulada: teléfono 4 veces más lento y red de 1,6 Mbps (se mide sola, al final)
-  const velocidad = async () => {
-    const p = await b.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }); const c = await p.context().newCDPSession(p); let bytes = 0;
-    await c.send('Network.enable'); c.on('Network.loadingFinished', (e) => { bytes += e.encodedDataLength; });
-    await c.send('Network.emulateNetworkConditions', { offline: false, latency: 150, downloadThroughput: 200000, uploadThroughput: 90000 }); await c.send('Emulation.setCPUThrottlingRate', { rate: 4 });
-    await p.goto(url, { waitUntil: 'load', timeout: 60000 }); await p.waitForTimeout(1500);
-    const lcp = await p.evaluate(() => new Promise((ok) => { let v = 0; new PerformanceObserver((l) => { for (const e of l.getEntries()) v = e.startTime; }).observe({ type: 'largest-contentful-paint', buffered: true }); setTimeout(() => ok(v), 400); }));
-    nota(!lcp || lcp > 2500 ? 'AVISO' : 'OK', `Velocidad simulada: lo principal aparece en ${lcp ? (lcp / 1000).toFixed(1) + ' s' : '(no se pudo medir)'} (bueno: 2,5 s o menos); peso ${(bytes / 1024).toFixed(0)} KB sin bajar`);
-    await p.close();
-  };
-  const tareas = [...PANTALLAS.map((x, i) => () => pantalla(x, i)), quieto, teclado];
+  // Que nadie se pierda y que cargue rápido. Si una de las dos no corre, se dice y sigue lo demás
+  const contacto = async () => { try { const r = await CONTACTO.revisa(url, { b }); CONTACTO.guarda(MAQUETA ? null : dir, r.sello, url); r.notas.forEach(([n, t]) => nota(MAQUETA && n === 'FALLA' && !/^Clave/.test(t) ? 'AVISO' : n, t)); } catch (e) { nota('AVISO', `Formularios y contacto sin probar: ${e.message.split('\n')[0].slice(0, 90)}`); } };
+  const velocidad = async () => { try { const r = await VELOCIDAD.revisa(url, { b, maqueta: MAQUETA }); VELOCIDAD.guarda(MAQUETA ? null : dir, r.sello, url); r.notas.forEach(([n, t]) => nota(n, t)); } catch (e) { nota('AVISO', `Velocidad sin medir: ${e.message.split('\n')[0].slice(0, 90)}`); } };
+  const tareas = [...PANTALLAS.map((x, i) => () => pantalla(x, i)), quieto, teclado, contacto];
   await Promise.all([0, 1, 2].map(async () => { while (tareas.length) await tareas.shift()(); }));
   for (const a of altos.values()) nota(a.nivel, `${a.en[0]}: ${a.x}${a.en.length > 1 ? ` (también en ${a.en.slice(1).join(', ')})` : ''}`);
   if (![...altos.values()].some((a) => a.nivel === 'FALLA')) nota('OK', 'En laptop, cada mensaje cabe entero con su imagen');
@@ -149,6 +143,6 @@ const altos = new Map(), res = []; const nota = (nivel, txt) => res.push(`${nive
   const orden = ['FALLA', 'AVISO', 'OK']; res.sort((x, y) => orden.indexOf(x.split(' ')[0]) - orden.indexOf(y.split(' ')[0]) || x.localeCompare(y));
   const fallas = res.filter((r) => r.startsWith('FALLA')).length, avisos = res.filter((r) => r.startsWith('AVISO')).length;
   console.log(`Revisión automática de ${url}\n${fallas} fallas · ${avisos} avisos\n` + res.join('\n'));
-  console.log('\nNo mide: textos, diseño, Safari ni un teléfono real.');
+  console.log('\nNo mide: textos, diseño, Safari, un teléfono real ni si el mensaje del formulario llegó de verdad.');
   process.exitCode = fallas ? 2 : 0;
 })().catch((e) => { console.error('No se pudo revisar:', e.message); process.exit(1); });

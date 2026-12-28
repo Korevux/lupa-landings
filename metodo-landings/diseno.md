@@ -41,6 +41,8 @@ En este orden:
 3. **Foto de uso libre (CC0 o dominio público)** de un objeto o un lugar del oficio. Búscala en `https://api.openverse.org/v1/images/?license=cc0,pdm&q=<en inglés>`; guárdala en la carpeta con su enlace y su licencia. **Nunca la presentes como su trabajo, su local, su equipo ni sus clientes.** Va en los huecos: «cambiar por la tuya».
 4. **Dibujo hecho con código,** solo si se ve cuidado junto a la referencia: capas, luz y detalle. Si parece un ícono agrandado, no va: mejor una composición solo de letra, grande y con intención.
 
+**Ligeras desde aquí:** pásalas con `herramientas/aligerar.cjs <carpeta>` antes de ponerlas en la maqueta (`velocidad.md`). Lo que pesa en la maqueta pesa en la página.
+
 ## 4. Mírate antes de enseñar (obligatorio)
 1. Captura cada maqueta en teléfono y laptop: `node <carpeta de esta skill>/herramientas/mirar.cjs landing/capturas landing/maquetas/a.html`. Usa Playwright o el Chrome o Edge que ya tenga el equipo; no instala nada. También dice si cada mensaje cabe entero (parte 5): sin CABE no se enseña.
 2. **Ponla junto a su referencia** y, si existe, junto a la página actual de la persona. Escribe las 3 cosas en que se ve peor y arréglalas. Vuelve a mirar. Hasta 3 vueltas.

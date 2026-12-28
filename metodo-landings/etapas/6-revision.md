@@ -3,7 +3,7 @@
 **Orden: el «Circuito automático del auditor» de SKILL.md.** Los pasos de abajo son el detalle.
 
 ## Paso 1: lo automático (sin opinión del modelo)
-`node herramientas/revisar.cjs <url> <carpeta>`. Corrige todo lo que marque como FALLA.
+`node herramientas/revisar.cjs <url> landing/capturas`. Corrige todo lo que marque como FALLA. Prueba también los formularios (sin enviar nada) y la velocidad. Si falta Playwright, corre solo `contacto.cjs` y `velocidad.cjs` con la página y `landing/capturas`: les basta Chrome o Edge.
 
 ## Paso 1b: criterios del auditor
 Lo hace el agente `auditor-landing`, modo `completa`. Corrige lo seguro; lo demás queda en la hoja con su arreglo propuesto.
@@ -12,7 +12,8 @@ Lo hace el agente `auditor-landing`, modo `completa`. Corrige lo seguro; lo dem�
 **Piso — nunca se publica si falla**
 - Cifras, testimonios, logos o clientes sin fuente real. Promesas que el producto no cumple hoy.
 - Móvil roto, botón principal invisible sin bajar, texto ilegible, sin teclado ni «reducir movimiento».
-- Formulario que dice «gracias» sin enviar nada. Sin aviso legal o privacidad.
+- Formulario que dice «gracias» sin enviar nada, botón de contacto que no abre o clave a la vista (`contacto.md`). Sin aviso legal o privacidad.
+- Más de 2,5 segundos en un teléfono sencillo, salvo que la persona lo acepte (`velocidad.md`).
 **Reflejo — vicios de IA; se quitan salvo motivo escrito**
 - Etiqueta pequeña encima de cada título. Una palabra de color en el titular. Degradado morado-azul.
 - Tres tarjetas iguales con icono. Tarjetas dentro de tarjetas. Brillos de neón sobre negro.

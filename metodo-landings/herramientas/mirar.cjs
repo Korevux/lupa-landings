@@ -4,10 +4,9 @@
 // --galeria suma 4 páginas elegidas hoy en awwwards.com y onepagelove.com.
 // Usa Playwright si está; si no, el Chrome o Edge del equipo; si no hay ninguno, solo lee el texto. No instala nada.
 // Una página que salga «NO SE PUDO» no se propone. Lo que abrió queda anotado en vistas.txt; paso.cjs lo comprueba.
-const fs = require('fs'), path = require('path'), { execFile } = require('child_process'), { pathToFileURL } = require('url'), ALTO = require('./alto.cjs');
+const fs = require('fs'), path = require('path'), { execFile } = require('child_process'), { pathToFileURL } = require('url'), ALTO = require('./alto.cjs'), { pw, NAV } = require('./equipo.cjs');
 const [, , out, ...resto] = process.argv, GAL = resto.includes('--galeria'), MEDIR = resto.includes('--medir'), local = (u) => u.startsWith('file:'), mide = (u) => MEDIR || local(u) || /^https?:\/\/(localhost|127\.0\.0\.1)\b/.test(u), urls = resto.filter((u) => !u.startsWith('--')).map((u) => /^(https?|file):/.test(u) ? u : pathToFileURL(path.resolve(u)).href);
 if (!urls.length && !GAL) { console.log('Uso: node mirar.cjs <carpeta-capturas> <url o archivo.html> [más...] [--galeria] [--medir]'); process.exit(1); }
-let pw; for (const r of ['playwright', process.env.PLAYWRIGHT, path.join(process.cwd(), 'node_modules/playwright')]) { try { if (r) { pw = require(r); break; } } catch {} }
 const limpia = (s) => (s || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 90);
 const nombre = (u) => local(u) ? path.basename(new URL(u).pathname).replace(/\W+/g, '-') : new URL(u).hostname.replace(/^www\./, '') + new URL(u).pathname.replace(/\W+/g, '-').replace(/-$/, '').slice(0, 30);
 const BLOQUEO = /just a moment|access denied|attention required|verify you are human|robot|captcha|403 forbidden|page not found|404/i;
@@ -19,8 +18,6 @@ const dice = (u, r) => { fs.appendFileSync(path.join(out, 'vistas.txt'), `${r.ma
   const f = r.alto ? ALTO.frases(r.alto) : [], sello = !r.alto ? 'SIN MEDIR' : f.some(([n]) => n === 'FALLA') ? 'NO CABE' : 'CABE'; fs.appendFileSync(path.join(out, 'alto.txt'), `${sello} ${u}\n`);
   console.log(`  Alto en laptop (${ALTO.LAPTOP.join('x')}): ${sello}${r.alto ? '' : '. Este equipo no puede medirla: que la persona la baje entera en su laptop y diga si algo se corta'}`); for (const [n, x] of f) console.log(`   ${n === 'FALLA' ? '✗' : '·'} ${x}`); };
 // Sin Playwright: el navegador del equipo, por la terminal
-const W = [process.env['ProgramFiles'], process.env['ProgramFiles(x86)'], process.env.LOCALAPPDATA].filter(Boolean).flatMap((d) => ['Google/Chrome/Application/chrome.exe', 'Microsoft/Edge/Application/msedge.exe'].map((x) => path.join(d, x)));
-const NAV = [process.env.NAVEGADOR, '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge', ...['Google Chrome', 'Microsoft Edge'].map((x) => path.join(require('os').homedir(), `Applications/${x}.app/Contents/MacOS/${x}`)), '/usr/bin/google-chrome', '/usr/bin/chromium', '/usr/bin/chromium-browser', '/snap/bin/chromium', ...W].find((x) => x && fs.existsSync(x));
 const corre = (extra) => new Promise((ok) => { const perfil = fs.mkdtempSync(path.join(require('os').tmpdir(), 'mirar-')); execFile(NAV, ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--no-first-run', `--user-data-dir=${perfil}`, '--virtual-time-budget=6000', ...(process.getuid && process.getuid() === 0 ? ['--no-sandbox'] : []), ...extra], { timeout: 20000, maxBuffer: 3e7 }, (e, s) => { fs.rm(perfil, { recursive: true, force: true }, () => {}); ok(s || ''); }); });
 const conNavegador = async (u) => {
   const x = await corre(['--dump-dom', u]), t = limpia((x.match(/<title[^>]*>([\s\S]*?)<\/title>/i) || [])[1]); if (!x || BLOQUEO.test(t)) return { mal: t || 'no abrió' };

@@ -54,6 +54,16 @@ Si quien compra no se reconoce, no sigue leyendo. Por eso va ANTES que todo lo d
 | V-08 | **Prueba de verdad:** si existe una demo que funciona, la página la enlaza cerca del momento en que más interesa, sin competir con el botón principal. Prueba: recorrerla hasta donde la página promete y comprobar que avisa que es de prueba | JUICIO + prueba | Aprobado |
 | C-08 | Contacto sin exponer datos | AUTO | Probado |
 
+## 3a. Que ningún cliente se pierda
+Lo mide `contacto.cjs` (dentro de `revisar.cjs`) sin enviar nada. Sin navegador, NO SE PUDO COMPROBAR.
+| ID | Qué se verifica | Tipo | Estado |
+|---|---|---|---|
+| F-01 ★ | **El mensaje sale de verdad:** cada formulario envía los datos a algún lado y «gracias» aparece solo si el envío salió bien. Si dice «gracias» sin enviar, solo recarga la página o abre el programa de correo, BLOQUEA. Que llegue de verdad lo confirma la persona: va en «No pude comprobar» hasta que lo diga | AUTO + prueba | Aprobado |
+| F-02 | **Si falla, no se pierde lo escrito:** avisa, conserva los campos y ofrece otra vía | AUTO | Aprobado |
+| F-03 ★ | **Cada botón de contacto abre lo que dice:** WhatsApp, teléfono y correo reales, con código de país; ningún enlace roto o a una parte que no existe. Si falla el principal, BLOQUEA | AUTO | Aprobado |
+| F-04 | **Sin claves a la vista** en la página ni en sus archivos. Si hay una, BLOQUEA: se quita, se cambia por una nueva y se guarda en el servidor. En el informe nunca se copia entera | AUTO | Aprobado |
+| F-05 | **Antispam que no molesta** y solo los datos que se usan | AUTO + JUICIO | Aprobado |
+
 ## 3b. Embudo y empuje a comprar
 Solo lo que no estaba arriba. Ya cubiertos: titular claro (P1/P6/P8, I-06), beneficio antes que función (P2), una sola acción (V-01), sin exagerar (C-06, V-05) y cada hallazgo con porqué y texto listo («Cómo entrega»).
 | ID | Qué se verifica | Tipo | Estado |
@@ -133,7 +143,12 @@ Bases en `bases.md`.
 No se exige `llms.txt`: sin efecto probado en citas (ver `bases.md`).
 
 ## 6. Técnico (lo mínimo)
-Metadatos, imagen social, canonical, icono, estructura de títulos, sin errores de consola. AUTO, Probado. Lighthouse y Safari: pendientes. No es diferencial: se apoyará en herramientas existentes como evidencia.
+| ID | Qué se verifica | Tipo | Estado |
+|---|---|---|---|
+| T-01 | **Rápida en un teléfono sencillo:** lo principal aparece en 2,5 s o menos (`velocidad.cjs`). Si tarda más, no se publica sin el sí de la persona. Se dice qué archivo la frena y cómo aligerarlo | AUTO | Aprobado |
+| T-02 | **No da saltos al cargar** (0,1 o menos), fotos ligeras y del tamaño que se ve, letras guardadas en la página | AUTO | Aprobado |
+
+Metadatos, imagen social, canonical, icono, estructura de títulos, sin errores de consola. AUTO, Probado. Safari: pendiente. No es diferencial: se apoyará en herramientas existentes como evidencia.
 
 ## Lo que hace del conjunto un diferencial
 1. **C-06 + C-01:** necesitan acceso al producto y a las fuentes; un script que solo lee la URL no los hace.

@@ -1,6 +1,6 @@
 ---
 name: metodo-landings
-description: Método Korevux para crear o editar landings de clientes por etapas, con pocas preguntas, 3 confirmaciones y revisión automática. Usar cuando el usuario diga "landing nueva", "crear landing", "landing para un cliente", "editar landing", "mejorar landing", "auditar landing", "revisa mi página", "pásale la Lupa", "Lupa completa", "Lupa rápida", "Lupa" (aunque escriba solo esa palabra), "prepara mis páginas legales", "aviso legal", "política de privacidad", "haz que me encuentren en Google", "Search Console", "no salgo en Google", "método de landings" o /metodo-landings. No usar para apps completas.
+description: Método Korevux para crear o editar landings de clientes por etapas, con pocas preguntas, 3 confirmaciones y revisión automática. Usar cuando el usuario diga "landing nueva", "crear landing", "landing para un cliente", "editar landing", "mejorar landing", "auditar landing", "revisa mi página", "pásale la Lupa", "Lupa completa", "Lupa rápida", "Lupa" (aunque escriba solo esa palabra), "prepara mis páginas legales", "aviso legal", "política de privacidad", "haz que me encuentren en Google", "Search Console", "no salgo en Google", "cómo va mi página", "nadie me escribe", "método de landings" o /metodo-landings. No usar para apps completas.
 ---
 
 # Método Korevux de landings
@@ -78,7 +78,7 @@ Los 7 pasos: 1 Tu negocio · 2 El mensaje · 3 Material y maquetas · 4 Primera 
 | 4 | `03-material.md`, `hoja-etapa-3b.md` con D-08 y sin «NO PASA», y la maqueta elegida (puerta 2) |
 | 5 | La página en su sitio, anotada en `estado.md` |
 | 6 | Los borradores legales y su `0-resumen.md` |
-| 7 | `hoja-etapa-6.md` con «PASA», nada cambiado después, ningún hueco a la vista y `capturas/alto.txt` sin «NO CABE» (cada mensaje cabe entero en una laptop) |
+| 7 | `hoja-etapa-6.md` con «PASA», nada cambiado después, ningún hueco a la vista y, en `capturas/`: `alto.txt` sin «NO CABE» (cada mensaje cabe entero en una laptop), `contacto.txt` sin «SE PIERDE» y `velocidad.txt` sin «LENTA» (o con su sí anotado) |
 | Publicar | «Publícala», dicho con la página ya terminada (puerta 3) |
 
 **Lo que la prisa no quita:**
@@ -93,7 +93,7 @@ Los 7 pasos: 1 Tu negocio · 2 El mensaje · 3 Material y maquetas · 4 Primera 
 
 ## Circuito automático del auditor
 Se hace seguido, sin preguntar entre pasos:
-1. `herramientas/revisar.cjs <url> [carpeta] [--maqueta]`: corrige lo que falle hasta 0 fallas, también lo que no cabe a lo alto (`diseno.md`, parte 5). Si dice que falta Playwright, sáltalo (el alto lo mide igual `mirar.cjs`), dilo en una línea y no instales nada sin preguntar; revisa a mano lo que puedas y lo demás es NO SE PUDO COMPROBAR. Lo que mide el script no lo repite ningún modelo.
+1. `herramientas/revisar.cjs <url> [carpeta] [--maqueta]`: corrige lo que falle hasta 0 fallas, también lo que no cabe a lo alto (`diseno.md`, parte 5). Si dice que falta Playwright, no instales nada sin preguntar: `mirar.cjs`, `contacto.cjs` y `velocidad.cjs` miden lo suyo con Chrome o Edge. Dilo en una línea; revisa a mano lo que puedas y lo demás es NO SE PUDO COMPROBAR. Lo que mide el script no lo repite ningún modelo.
 2. Lupa (agente `auditor-landing`) con la salida del script y el modo: `maqueta` (las tres en una sola pasada), `completa` (paso 6) o `recheck` (paso 4 y tras cada arreglo).
 3. Corrige todo lo que bloquea y lo que tenga arreglo seguro. Pasa el modo `recheck`: solo los NO CUMPLE y lo que cambió, nunca la hoja entera otra vez.
 4. Máximo 2 vueltas. Si algo sigue bloqueando, se le dice al usuario con una recomendación.
@@ -104,7 +104,7 @@ Se hace seguido, sin preguntar entre pasos:
 **Regla para aprobar (sin puntaje):**
 | Nivel | Qué entra | Efecto |
 |---|---|---|
-| Bloquea | Quien compra no se identifica (I-06 o I-11 no cumplen), promesa falsa, falla legal, roto en el celular, no se entiende qué vende, parece plantilla o se ve peor que su referencia (E-01, E-03, I-01 o D-08 no cumplen) | NO PASA |
+| Bloquea | Quien compra no se identifica (I-06 o I-11 no cumplen), promesa falsa, falla legal, roto en el celular, un formulario o botón de contacto que no llega, una clave a la vista, no se entiende qué vende, parece plantilla o se ve peor que su referencia (E-01, E-03, I-01 o D-08 no cumplen) | NO PASA |
 | Antes de publicar | Los demás NO CUMPLE de venta, diseño, uso y buscadores | PASA CON ARREGLOS: se puede mostrar, no publicar |
 | Puede esperar | Detalles de acabado | PASA; se anota |
 
@@ -129,7 +129,7 @@ Dilo una sola vez, en el plan, y no te detengas por eso. Lo cambia el usuario co
 
 ## Tú la guías: nunca tiene que recordar nada
 Quien usa Lupa puede ser nuevo: no sabe comandos ni se acuerda de las frases.
-- **Si escribe solo «Lupa», saluda o no sabe qué pedir**, pregúntale qué quiere, con opciones para elegir (`AskUserQuestion` en Claude Code; letras en los demás): a) Revisar mi página · b) Crear una desde cero · c) Mis páginas legales o que me encuentren en Google. Si existe `landing/estado.md`, la primera opción es «Seguir con la que empezamos».
+- **Si escribe solo «Lupa», saluda o no sabe qué pedir**, pregúntale qué quiere, con opciones para elegir (`AskUserQuestion` en Claude Code; letras en los demás): a) Revisar mi página · b) Crear una desde cero · c) Mis páginas legales o que me encuentren en Google. Si existe `landing/estado.md`, la primera opción es «Seguir con la que empezamos»; si ya está publicada y pasó su «Próxima revisión», es «Ver cómo va mi página» (`mejorar.md`).
 - **Cada respuesta termina con el paso siguiente**, como pregunta con 2 o 3 opciones y la recomendada primero. Nunca con «escribe tal frase», «abre otro chat» ni «ejecuta esto». Al terminar de arreglar, por ejemplo: a) Seguir con las 🟡 · b) Publicarla · c) Parar aquí. Si elige parar o «Nada por ahora», despídete en una línea y no preguntes más.
 - **Los comandos los corres tú.** Lo que solo puede hacer la persona (entrar en su cuenta, aceptar un aviso, tocar un botón) se lo pides de uno en uno: dónde está, qué toca y qué va a ver. Espera su respuesta antes del siguiente.
 - Después de una lista larga, la pregunta va escrita al final y no en una ventana, para que no tape la lista.
@@ -191,6 +191,12 @@ Módulo en `legal/LEGAL.md` (basado en la guía «Tu web en regla»).
 Módulo en `google.md`, con fuentes oficiales.
 - **Suelto:** «Haz que me encuentren en Google», o si preguntan por SEO, Search Console o por qué no salen: lee ese archivo y sigue solo su «Pedido suelto». Nada de etapas, hojas ni puertas.
 - **Dentro de una landing:** la parte técnica se deja lista en la etapa 5 y Search Console se hace con la persona en la 7. Nunca prometas puestos ni fechas.
+
+## Que llegue, que cargue y que mejore
+Tres módulos que trabajan solos; la persona no tiene que pedirlos ni conocerlos:
+- `contacto.md` (etapas 5 a 7): que ningún mensaje se pierda, sin claves a la vista. **Nunca digas que un formulario funciona porque la prueba salió bien:** funciona cuando ella dice que le llegó.
+- `velocidad.md` (etapas 3b y 5): ligera desde que se crea; lenta no se publica sin su sí.
+- `mejorar.md` (dos semanas después, o si pregunta «¿Cómo va mi página?», «no me escribe nadie» o «¿funcionó el cambio?»): lee ese archivo y sigue solo eso. Un cambio a la vez, con las cuentas de `resultados.cjs`.
 
 ## Al terminar cada landing (5 minutos)
 Qué se corrigió, qué funcionó (clics, prueba de 5 segundos) y qué cambia en este método. Anótalo en `07-resultados.md`; lo que valga para todas las páginas, en `nunca-mas.md`.

@@ -14,7 +14,7 @@ Cada oportunidad: impacto en conversión (alto/medio/bajo), esfuerzo (horas) y l
 8. **Riesgo cero honesto**: prueba gratis, sin tarjeta, cancelar cuando quiera, garantía real.
 9. **Botón en el momento de decidir**: después de la prueba, de la demo y del precio.
 10. **Lo nuevo del producto**: funciones recientes que la página no cuenta (revisar historial o cambios del producto).
-11. **Medición**: clics al botón principal; sin medir no se sabe si mejoró.
+11. **Medición**: clics al botón principal; sin medir no se sabe si mejoró. Si ya está publicada y hay números, `mejorar.md` dice cuál es el primer cambio.
 
 ## Diseño (que se entienda y dé confianza en 5 segundos)
 1. **Producto protagonista**: lo real funcionando, grande, en la primera pantalla.

@@ -75,6 +75,16 @@ Buscado el 2026-12-22 en resúmenes de buscador, sin abrir los artículos comple
 | Se lee por títulos (S-04) | Media (seguimiento ocular, no ventas) | Uno de los patrones al leer en la web es saltar de título en título sin leer el texto de en medio | Nielsen Norman Group, «Text Scanning Patterns: Eyetracking Evidence» |
 | Palabras simples (S-05) | Media para palabras; débil para frases cortas y verbo activo | Cambiar palabras simples por largas sin necesidad hizo ver peor al autor. Frases cortas y verbo activo son recomendación de guías; no hallé un estudio que los aísle. Ver también «Escribir sencillo» | Oppenheimer (2006); guías de lenguaje claro de digital.gov |
 
+## Velocidad y contacto (T-01, T-02, F-01 a F-05)
+Páginas oficiales abiertas el 2026-12-28.
+| Base | Fuerza | Qué dice | Fuente |
+|---|---|---|---|
+| Lo principal en 2,5 s; saltos de 0,1 o menos | Fuerte (fuente oficial del umbral) | Son los límites de «bueno», medidos en 3 de cada 4 visitas reales. Lupa simula una: orienta, no es lo mismo | web.dev, «LCP» y «CLS» |
+| La imagen principal nunca espera (`lazy`) y puede ir con prioridad | Fuerte (fuente oficial) | Con `lazy` siempre se retrasa | web.dev, «Optimize LCP» |
+| Teléfono y red de la prueba | Fuerte (fuente oficial) | 150 ms, 1,6 Mbps y procesador 4 veces más lento por defecto en móvil | Lighthouse, `docs/throttling.md` |
+| Un formulario que no llega pierde la venta | Lógica, sin estudio | No hace falta: el mensaje no existe para el negocio | Se comprueba con la prueba real |
+| Cambiar una sola cosa y no decidir con pocas visitas | Fuerte (estadística) | `resultados.cjs` usa la prueba exacta de Fisher. Compara fechas distintas, no dos grupos al azar: otra causa puede mezclarse | Método estándar |
+
 ## Qué compra de verdad (S-07)
 Buscado el 2026-12-23 en resúmenes de buscador, sin abrir los artículos completos. Son marcos para pensar: ninguno prueba que una landing venda más.
 | Base | Fuerza | Qué dice | Fuente |
