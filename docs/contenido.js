@@ -141,11 +141,14 @@ window.GUIA = {
     // Qué es, qué trae y por qué es distinta. Solo lo que Lupa hace de verdad (SKILL.md, criterios.md, paso.cjs); no hay medición contra «sin Lupa», así que no se promete
     { tipo: 'trae', fase: 'Juega', emocion: 'orgulloso',
       titulo: 'Qué es Lupa', inspector: '¡Mucho gusto!', texto: 'Enseña a Claude o Codex a mirar como tu cliente.',
-      trae: [['🔍', 'Dice qué frase falla y da otra'], ['🎨', '3 diseños para crear la tuya'], ['📐', 'Ajusta tamaños a la pantalla'], ['🔒', 'No publica sin tu sí']],
+      trae: [['🔍', 'Dice qué frase falla y da otra'], ['🎨', '3 diseños para crear la tuya'], ['📐', 'Ajusta las medidas'], ['📨', 'Prueba formularios y velocidad'], ['🔒', 'No publica sin tu sí']],
       boton: 'Empezar con mi página', info: ['¿No es lo mismo sin Lupa?', [
         ['Sin Lupa', 'Tú tienes que saber qué preguntar y en qué fijarte.'],
         ['Con Lupa', 'Ya trae la lista (más de 60 criterios), el orden y la forma de responder: la frase que falla, lo que piensa tu cliente y el texto nuevo.'],
         ['Ajusta las medidas', 'Al crear tu página, mide que cada mensaje quepa entero en una laptop. Así no se corta al subir ni al bajar.'],
+        ['Que nadie se pierda', 'Prueba tu formulario sin enviar nada, revisa tus botones de contacto y avisa si hay una clave a la vista. Si tu equipo no puede, te dice cómo probarlo tú.'],
+        ['Que cargue rápido', 'La mide como en un teléfono sencillo y te dice qué la frena.'],
+        ['Que mejore', 'Dos semanas después de publicarla, mira tus números y propone un solo cambio.'],
         ['También trae', 'Borradores de tus páginas legales, con las leyes de 6 países, y los pasos para que Google te encuentre.'],
         ['Qué no hace', 'No garantiza ventas. Te muestra lo que no estás viendo.']
       ], 'Buena pregunta. Compara.'] },
@@ -225,6 +228,8 @@ window.GUIA = {
         ['Mi página sigue igual', 'El cambio quedó en tu carpeta. Escríbele: «Ayúdame a publicarlo».'],
         ['No me gustó un arreglo', 'Escríbele: «Déjalo como estaba».'],
         ['Ya la voy a publicar', 'Pídele: «Vuelve a revisarla entera». No debe quedar ninguna 🔴.'],
+        ['Tiene un formulario', 'Cuando esté publicada, llénalo con la palabra PRUEBA y mira si te llegó.'],
+        ['Ya la publiqué', { claude: 'En dos semanas escríbele: «¿Cómo va mi página?». Mira tus números y propone un solo cambio.', codex: 'En dos semanas escríbele: «$metodo-landings ¿Cómo va mi página?». Mira tus números y propone un solo cambio.' }],
         ['Quiero gastar menos de mi plan', 'Pídele «Lupa rápida»: mira solo lo principal.']] }] },
 
     { tipo: 'final', fase: 'Tu página', emocion: 'orgulloso',

@@ -9,7 +9,7 @@ description: Método Korevux para crear o editar landings de clientes por etapas
 Lo bueno se decide ANTES de construir (mensaje y material real). Buscar solo fallos pule; buscar oportunidades da el salto.
 
 ## Dónde están los archivos
-Todas las rutas de este documento (`etapas/…`, `herramientas/…`, `plantillas/…`) parten de la carpeta donde está este `SKILL.md`, no de la carpeta de la persona. Usa la ruta completa. Si un archivo no abre, búscalo ahí; **nunca sigas de memoria sin haberlo leído.**
+Todas las rutas de este documento (`etapas/…`, `herramientas/…`, `plantillas/…`) parten de la carpeta donde está este `SKILL.md`, no de la carpeta de la persona. Usa la ruta completa. Se leen igual que este, aunque la página de la persona esté en otra carpeta. Si un archivo no abre, búscalo ahí; **nunca sigas de memoria sin haberlo leído.**
 
 ## Clave fundamental
 Antes de diseñar, y en cada revisión, la página cumple esta cadena en orden:
@@ -94,7 +94,7 @@ Los 7 pasos: 1 Tu negocio · 2 El mensaje · 3 Material y maquetas · 4 Primera 
 ## Circuito automático del auditor
 Se hace seguido, sin preguntar entre pasos:
 1. `herramientas/revisar.cjs <url> [carpeta] [--maqueta]`: corrige lo que falle hasta 0 fallas, también lo que no cabe a lo alto (`diseno.md`, parte 5). Si dice que falta Playwright, no instales nada sin preguntar: `mirar.cjs`, `contacto.cjs` y `velocidad.cjs` miden lo suyo con Chrome o Edge. Dilo en una línea; revisa a mano lo que puedas y lo demás es NO SE PUDO COMPROBAR. Lo que mide el script no lo repite ningún modelo.
-2. Lupa (agente `auditor-landing`) con la salida del script y el modo: `maqueta` (las tres en una sola pasada), `completa` (paso 6) o `recheck` (paso 4 y tras cada arreglo).
+2. Lupa (agente `auditor-landing`; si no lo tienes, tú mismo con `agente/auditor-landing.md`) con la salida del script y el modo: `maqueta` (las tres en una sola pasada), `completa` (paso 6) o `recheck` (paso 4 y tras cada arreglo).
 3. Corrige todo lo que bloquea y lo que tenga arreglo seguro. Pasa el modo `recheck`: solo los NO CUMPLE y lo que cambió, nunca la hoja entera otra vez.
 4. Máximo 2 vueltas. Si algo sigue bloqueando, se le dice al usuario con una recomendación.
 5. Antes de mostrar, retomar o publicar, con git: `herramientas/vigencia.sh <hoja>`. Si dice VENCIDA, `recheck` de lo que cambió. Sin git, el sello lleva la fecha y `paso.cjs` avisa si algo cambió después.
@@ -120,7 +120,7 @@ Dilo una sola vez, en el plan, y no te detengas por eso. Lo cambia el usuario co
 | 1 y 2 Arranque, 3b Idea, 4 Primera pantalla, 6 Revisión | Opus |
 
 ## Si trabajas en Codex (u otra herramienta que no sea Claude Code)
-- Aquí no existe el agente `auditor-landing`. Haz tú su trabajo: lee `agente/auditor-landing.md`, de esta misma carpeta, y sigue el modo que toque. Primero mira la página; después lee los criterios.
+- Aquí no existe el agente `auditor-landing`, y no hace falta: donde este documento lo nombre, **ese trabajo lo haces tú**, siempre. Los archivos de esta carpeta se leen igual que este: ábrelos con `cat` y su ruta completa. No digas que no puedes leer uno sin haberlo intentado: lee `agente/auditor-landing.md`, de esta misma carpeta, y sigue el modo que toque. Primero mira la página; después lee los criterios.
 - Donde diga `~/.claude/skills/metodo-landings`, usa la carpeta donde está este archivo.
 - Para abrir una dirección usa `curl -sL` en la terminal y lee su HTML; si pide permiso de internet, explícalo en una línea. El buscador web no sirve: no abre páginas que no tiene guardadas. Si `curl` falla, pide capturas.
 - `AskUserQuestion`, `/model` y los nombres de modelos son de Claude. Haz las preguntas en el chat y sáltate los cambios de modelo.
@@ -135,7 +135,7 @@ Quien usa Lupa puede ser nuevo: no sabe comandos ni se acuerda de las frases.
 - Después de una lista larga, la pregunta va escrita al final y no en una ventana, para que no tape la lista.
 
 ## Pásale la Lupa: todas las fallas (lo primero que recibe cualquiera)
-«Pásale la Lupa a mi landing», «Lupa completa» o «audita mi landing» = agente `auditor-landing`, modo `todas`, con el modelo del agente. Recorre todos los criterios y dice **todas** las fallas, de la más grave a la más leve. Tu mensaje final es su respuesta **entera y copiada palabra por palabra**: semáforo, 🔴, 🟡, ⚪, lo que no pudo comprobar y «¿Qué hago?». Sin resumir, sin quitar fallas, sin códigos y sin agregar notas tuyas: quien lee puede ser principiante.
+«Pásale la Lupa a mi landing», «Lupa completa» o «audita mi landing» = agente `auditor-landing`, modo `todas`, con el modelo del agente. **¿No tienes ese agente** (Codex, o Lupa recién instalada)**? El auditor eres tú:** abre `agente/auditor-landing.md`, de esta carpeta, y haz ahora la revisión completa con su formato. No es improvisar: es como está pensado. Nunca respondas que falta el agente ni pidas que lo instalen. Recorre todos los criterios y dice **todas** las fallas, de la más grave a la más leve. Tu mensaje final es su respuesta **entera y copiada palabra por palabra**: semáforo, 🔴, 🟡, ⚪, lo que no pudo comprobar y «¿Qué hago?». Sin resumir, sin quitar fallas, sin códigos y sin agregar notas tuyas: quien lee puede ser principiante.
 - Antes de empezar, dilo en una línea: «Reviso tu página entera. Tarda unos minutos».
 - Si dice que sí o elige a): arregla juntas todas las 🔴, enseña los antes y después y ofrece las 🟡; al final, las ⚪. Si dice un número, solo esa; con b) o «todas», todas. Los huecos `[así]` se preguntan, no se inventan.
 - Después de arreglar, vuelve a mirar solo lo que cambió y dile cuántas quedan.

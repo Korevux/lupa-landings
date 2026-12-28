@@ -20,7 +20,7 @@ Lupa son instrucciones que se agregan a Claude o a Codex. Sin ella, tú tienes q
 - **Revisa y también crea:** 4 preguntas, 3 propuestas de diseño y tú eliges.
 - **Ajusta tamaños y medidas:** en muchas páginas bajas y el mensaje se corta arriba; subes y se corta abajo. Lupa mide que cada mensaje quepa entero en una laptop, con su imagen y su botón, y lo corrige antes de darte la página.
 - **Tú mandas:** te pregunta antes de arreglar y no publica nada sin tu sí. Lo que no sabe lo pregunta o lo deja marcado; no lo inventa.
-- **Cuida que nadie se pierda:** prueba tus formularios sin enviar nada, revisa que cada botón de contacto abra lo que dice y avisa si hay una clave a la vista. También mide si carga rápido en un teléfono sencillo y te dice qué la frena.
+- **Cuida que nadie se pierda:** prueba tus formularios sin enviar nada, revisa que cada botón de contacto abra lo que dice y avisa si hay una clave a la vista. También mide si carga rápido en un teléfono sencillo y te dice qué la frena. Usa el Chrome o Edge de tu equipo (y Node); si no los hay, te dice cómo probarlo tú.
 - **Lo que casi nadie recuerda:** borradores de tus páginas legales y los pasos para que Google te encuentre.
 
 ## Instalar

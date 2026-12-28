@@ -206,7 +206,7 @@ details pre,.frase pre{white-space:pre-wrap;overflow-wrap:anywhere;font:500 15px
   #globo:before{left:50%;top:auto;bottom:-10px;margin:0 0 0 -9px;border:10px solid transparent;border-bottom:0;border-top-color:var(--claro)}
   #pantalla{max-width:600px}
   #pantalla>.tramo>.boton.fijo{align-self:flex-end;width:auto;padding-inline:44px}   /* a un lado: no tapa lo que se toca */
-  .trae{grid-template-columns:1fr 1fr}
+  .trae{grid-template-columns:1fr 1fr} .trae li:last-child:nth-child(odd){grid-column:1/-1}
   .tres:not(.dibujos){grid-template-columns:repeat(3,1fr)}.tres:not(.dibujos) .ficha{text-align:center;min-height:66px;padding:10px}
 }
 @media(prefers-reduced-motion:reduce){.chispas{display:none}*,*:before,*:after{animation:none!important;transition:none!important}}

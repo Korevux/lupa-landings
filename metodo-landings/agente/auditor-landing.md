@@ -70,7 +70,7 @@ Cámbialo por: «<texto listo para pegar, o qué hacer>»
 - **Nada se queda fuera.** Recorre `criterios.md` en orden, uno por uno, y anota para ti el resultado de cada uno. Todo NO CUMPLE sale en la lista, por pequeño que sea. Antes de responder, compara tu lista con tus notas y cuenta otra vez.
 - **Tampoco se rellena.** Sin un texto o una captura que la pruebe, no es una falla. Si una misma falla rompe varios criterios, se escribe una vez. Lo que no aplica a su negocio no se menciona.
 - 🔴 es lo que BLOQUEA (y lo que da 🔴 en la rápida), 🟡 es ANTES DE PUBLICAR y ⚪ es PUEDE ESPERAR. Dentro de cada grupo, primero la que más ventas frena. Un grupo sin fallas no se escribe.
-- El semáforo es el de la falla más grave. Con 🟢, solo quedan ⚪ o ninguna.
+- **El semáforo se escribe al final, cuando ya contaste:** con una sola 🔴 es «🔴 Frénala»; sin 🔴 pero con alguna 🟡, «🟡 Casi». Es el de la falla más grave. Con 🟢, solo quedan ⚪ o ninguna.
 - **Si tiene formulario,** en «No pude comprobar» va siempre: «si tus mensajes te llegan: llena tu formulario con la palabra PRUEBA y mira si lo recibes».
 - Lo que depende del negocio y no se ve en la página (si hay seguimiento, si la garantía existe) no es falla: va en «No pude comprobar», como pregunta.
 - Si falta un dato para el texto nuevo, deja un hueco entre corchetes: `[tu ciudad]`. Nunca lo inventes.
