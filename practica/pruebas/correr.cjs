@@ -108,9 +108,13 @@ async function protegido() {
   const E = require(path.join(H, 'equipo.cjs')), sin = { ...process.env, NODE_PATH: '', PLAYWRIGHT: '', NAVEGADOR: '', NODE_OPTIONS: `--require "${no}"` }, con = { ...process.env, NODE_OPTIONS: `--require "${no}"` };
   fs.writeFileSync(path.join(d, 'privacidad.html'), 'x'); fs.writeFileSync(path.join(d, 'app.js'), `const k='${K('sk_li', 've_' + letras)}'`);
   fs.writeFileSync(path.join(d, 'index.html'), `<body><a href="/privacidad">Privacidad</a><a href="/nada.html">Menú</a><a href="#x">Precios</a>${WA}${F(buenEnvio)}<script src="/app.js"></script></body>`); fs.writeFileSync(path.join(d, 'buena.html'), `<body><h1>Pan recién hecho todos los días en tu barrio, desde las siete de la mañana</h1><a href="/privacidad">Privacidad</a>${WA}</body>`);
+  fs.writeFileSync(path.join(d, 'muda.html'), `<body>${WA}${F("r.textContent='¡Gracias!'")}</body>`); fs.writeFileSync(path.join(d, 'ajena.html'), `<body>${WA}${F("enviar(f)")}<script src="https://codigo.invalid/x.js"></script></body>`);
   for (const [n, env] of [['sin navegador ni servidor', sin], ['con navegador, sin servidor', con]]) {
     const r = await correCon(env, 'contacto.cjs', path.join(d, 'index.html')); ver(`${n}: halla lo que puede`, /^SE PIERDE/.test(r.t) && /nada\.html/.test(r.t) && /#x/.test(r.t) && /Stripe/.test(r.t) && /no lo pude probar/.test(r.t) && !/«Privacidad»/.test(r.t) && !r.t.includes(letras.slice(0, 20)), r.t);
+    if (env === sin) { const c = await correCon(env, 'revisar.cjs', path.join(d, 'index.html')); ver(`${n}: la revisión corta corre y dice qué falta`, /^Revisión corta/.test(c.t) && /Stripe/.test(c.t) && /Quedó sin medir/.test(c.t) && c.code === 2, c.t); }
     const b = await correCon(env, 'contacto.cjs', path.join(d, 'buena.html')); ver(`${n}: no acusa a una buena`, /^BIEN/.test(b.t) && !/FALLA/.test(b.t), b.t);
+    const m = await correCon(env, 'contacto.cjs', path.join(d, 'muda.html')); ver(`${n}: ve que un formulario no tiene cómo enviar`, /^SE PIERDE/.test(m.t) && /no tiene cómo enviar/.test(m.t), m.t);
+    const x = await correCon(env, 'contacto.cjs', path.join(d, 'ajena.html')); ver(`${n}: si falta código por leer, no acusa`, /^SIN PROBAR/.test(x.t) && !/FALLA/.test(x.t), x.t);
     const v = await correCon(env, 'velocidad.cjs', path.join(d, 'buena.html')); ver(`${n}: velocidad SIN MEDIR`, /^SIN MEDIR/.test(v.t) && v.code === 0, v.t);
   }
 }

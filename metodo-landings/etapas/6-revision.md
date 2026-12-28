@@ -3,7 +3,7 @@
 **Orden: el «Circuito automático del auditor» de SKILL.md.** Los pasos de abajo son el detalle.
 
 ## Paso 1: lo automático (sin opinión del modelo)
-`node herramientas/revisar.cjs <url> landing/capturas`. Corrige todo lo que marque como FALLA. Prueba también los formularios (sin enviar nada) y la velocidad. Si falta Playwright, corre solo `contacto.cjs` y `velocidad.cjs` con la página y `landing/capturas`: les basta Chrome o Edge.
+`node herramientas/revisar.cjs <url> landing/capturas`. Corrige todo lo que marque como FALLA. Prueba también los formularios (sin enviar nada) y la velocidad. Sin Playwright hace la revisión corta, con el Chrome o Edge del equipo.
 
 ## Paso 1b: criterios del auditor
 Lo hace el agente `auditor-landing`, modo `completa`. Corrige lo seguro; lo demás queda en la hoja con su arreglo propuesto.

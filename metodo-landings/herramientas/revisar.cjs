@@ -1,16 +1,23 @@
 // Revisión automática de una landing: lo que se mide con reglas, sin opinión.
 // Uso: node revisar.cjs <url> [carpeta-capturas] [--maqueta]
 // También prueba formularios y contacto (contacto.cjs, sin enviar nada) y la velocidad (velocidad.cjs), y deja sus sellos en la carpeta.
+// Sin Playwright no se detiene: prueba el contacto y la velocidad con lo que haya, y dice qué quedó sin mirar.
 // --maqueta: no exige legal, metadatos ni canonical, y la velocidad solo avisa. Sale con código 2 si hay fallas.
-const { chromium } = require('playwright'), ALTO = require('./alto.cjs'), CONTACTO = require('./contacto.cjs'), VELOCIDAD = require('./velocidad.cjs');
+const E = require('./equipo.cjs'), chromium = E.pw && E.pw.chromium, ALTO = require('./alto.cjs'), CONTACTO = require('./contacto.cjs'), VELOCIDAD = require('./velocidad.cjs');
 const args = process.argv.slice(2), MAQUETA = args.includes('--maqueta');
-const [url, dir] = args.filter((a) => !a.startsWith('--'));
+const [dada, dir] = args.filter((a) => !a.startsWith('--')), url = dada && E.direccion(dada);
 if (!url) { console.log('Uso: node revisar.cjs <url> [carpeta-capturas] [--maqueta]'); process.exit(1); }
 const PANTALLAS = [[360, 640], [390, 844], [768, 1024], [1280, 800], [1366, 650], [1536, 730], [1920, 950]];   // en laptop, lo que deja libre el navegador, no la pantalla entera
 const FRASES = ['solución integral', 'siguiente nivel', 'en el mundo actual', 'potencia tu', 'impulsa tu negocio', 'bienvenido a', 'revoluciona'];
 const altos = new Map(), res = []; const nota = (nivel, txt) => res.push(`${nivel.padEnd(5)} ${txt}`);
+// Lo que se puede sin Playwright: no es la revisión completa, y lo dice
+const corta = async () => {
+  for (const [M, f] of [[CONTACTO, 'Formularios y contacto sin probar'], [VELOCIDAD, 'Velocidad sin medir']]) try { const r = await M.revisa(url, { maqueta: MAQUETA }); M.guarda(MAQUETA ? null : dir, r.sello, url); res.push(...r.notas.map(([n, t]) => `${n.padEnd(5)} ${t}`)); } catch (e) { nota('AVISO', `${f}: ${e.message.split('\n')[0].slice(0, 90)}`); }
+  const orden = ['FALLA', 'AVISO', 'OK']; res.sort((x, y) => orden.indexOf(x.split(' ')[0]) - orden.indexOf(y.split(' ')[0])); const fallas = res.filter((r) => r.startsWith('FALLA')).length;
+  console.log(`Revisión corta de ${E.limpia(url)} (sin Playwright)\n${fallas} fallas\n${res.join('\n')}\n\nQuedó sin medir: cortes en teléfono y laptop, contraste, teclado, títulos y datos para compartir. Míralo tú en el código y en capturas (mirar.cjs), o dilo en «No pude comprobar».`); process.exit(fallas ? 2 : 0);
+};
 (async () => {
-  const b = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist'] });
+  let b = null; if (chromium) try { b = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist'] }); } catch {} if (!b) return await corta();
   const bajar = (p) => p.evaluate(async () => { const paso = innerHeight * 0.8; for (let y = 0, i = 0; y < document.documentElement.scrollHeight && i < 60; y += paso, i++) { scrollTo({ top: y, behavior: 'instant' }); await new Promise((r) => setTimeout(r, 120)); } });
   const pantalla = async ([w, h], i) => {
     let primera = i === 0; const movil = w < 800;
