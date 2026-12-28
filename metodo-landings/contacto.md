@@ -21,7 +21,7 @@ Casi siempre no. Con pocos clientes al día, el botón de WhatsApp con un mensaj
 | Dice | Qué haces |
 |---|---|
 | SE PIERDE | Corrige y repite. No se publica |
-| SIN PROBAR | Sigue, y pídele que lo llene una vez y diga si le llegó |
+| SIN PROBAR | Lee por qué. Si no encontró quien reciba el mensaje, arréglalo o pon WhatsApp. Si no lo pudo llenar, sigue y pídele que lo llene una vez y diga si le llegó |
 | BIEN | Sigue. **Todavía no prueba que el mensaje llegue** |
 
 **Al publicar, la prueba real (solo si hay formulario).** Una sola frase: «Abre tu página en el teléfono, llena el formulario con la palabra PRUEBA y dime si te llegó». Es lo mejor: prueba también el teléfono. Si prefiere que lo hagas tú, con su sí: `contacto.cjs <dirección> --enviar --correo=<el suyo>`, y le preguntas si llegó el código.

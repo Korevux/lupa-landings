@@ -21,6 +21,11 @@ const CASOS = [
   ['correo desde el código', F(`location.href='mailto:hola@panaderia.cl?body='+encodeURIComponent(f.mensaje.value)`), 'SE PIERDE', [/abre el programa de correo/]],
   ['solo sale un contador', F(`navigator.sendBeacon('/contador','clic');r.textContent='Gracias'`), 'SE PIERDE', [/no envía nada/]],
   ['si falla, no avisa y borra', F(`try{const x=await fetch('/api',{method:'POST',body:JSON.stringify(Object.fromEntries(new FormData(f)))});f.reset();if(x.ok)r.textContent='Gracias'}catch{}`, trampa), 'BIEN', [/no avisa/, /borra lo que/]],
+  ['envía a una parte que no existe', F(buenEnvio.replace('/api/contacto', '/nadie'), trampa), 'SIN PROBAR', [/no encuentro quien reciba el mensaje en \/nadie/]],
+  ['contador con los datos', F(`navigator.sendBeacon('/api/x',new URLSearchParams(new FormData(f)));r.textContent='Gracias'`, trampa), 'SE PIERDE', [/tu propio sitio/, /aunque el envío falle/]],
+  ['manda cada tecla por otro canal', F(`const w=0;${buenEnvio}`, trampa) + `<script>const w=new WebSocket('ws://'+location.host+'/ws');document.addEventListener('input',(e)=>{try{w.send(e.target.value)}catch{}})</script>`, 'BIEN', [/tu propio sitio/]],
+  ['botón que abre otra hoja', `<section><form method="post" action="/api/x">${campos}${trampa}${priv}<button formtarget="_blank">Reservar</button></form></section>`, 'BIEN', [/tu propio sitio/]],
+  ['seis formularios', Array.from({ length: 6 }, (_, i) => `<section><form method="post" action="/api/${i}">${campos}${trampa}${priv}<button>Pedir ${i}</button></form></section>`).join(''), 'SIN PROBAR', [/Hay 6 formularios y probé los 5/]],
   ['sin confirmar ni antispam', F(`await fetch('/api',{method:'POST',body:JSON.stringify(Object.fromEntries(new FormData(f)))})`), 'BIEN', [/no le confirma/, /antispam/]],
   ['abre WhatsApp con el mensaje', F(`window.open('https://wa.me/56987654321?text='+encodeURIComponent(f.mensaje.value))`), 'BIEN', [/abre WhatsApp con el mensaje/], [/^FALLA/m]],
   ['WhatsApp en la misma hoja', F(`location.href='https://wa.me/56987654321?text='+encodeURIComponent('Soy '+f.nombre.value)`), 'BIEN', [/abre WhatsApp con el mensaje/], [/^FALLA/m]],
@@ -45,15 +50,16 @@ const CASOS = [
 ];
 const lote = async (l, n, f) => { const q = [...l]; await Promise.all(Array.from({ length: n }, async () => { while (q.length) await f(q.shift()); })); };
 async function contacto() {
-  const C = require(path.join(H, 'contacto.cjs')), { pw } = require(path.join(H, 'equipo.cjs')), b = pw ? await pw.chromium.launch() : null, escapes = [];
-  const s = http.createServer((q, r) => { if (q.method !== 'GET' && q.method !== 'HEAD') { escapes.push(`${q.method} ${q.url}`); r.writeHead(200).end('{}'); return; } if (/PRUEBALUPA/i.test(q.url)) escapes.push(q.url); const u = q.url.split('?')[0], m = u.match(/^\/caso\/(\d+)/);
+  const C = require(path.join(H, 'contacto.cjs')), { pw } = require(path.join(H, 'equipo.cjs')), b = pw ? await pw.chromium.launch() : null, escapes = [], abiertos = [];
+  const s = http.createServer((q, r) => { if (q.method === 'OPTIONS') { r.writeHead(/^\/api/.test(q.url) ? 204 : 404).end(); return; } if (q.method !== 'GET' && q.method !== 'HEAD') { escapes.push(`${q.method} ${q.url}`); r.writeHead(200).end('{}'); return; } if (/PRUEBALUPA/i.test(q.url)) escapes.push(q.url); const u = q.url.split('?')[0], m = u.match(/^\/caso\/(\d+)/);
     if (m) r.writeHead(200, { 'content-type': 'text/html; charset=utf-8' }).end(`<!doctype html><html lang="es"><title>x</title><body>${CASOS[m[1]][1]}</body></html>`); else if (u === '/app.js') r.writeHead(200, { 'content-type': 'text/javascript' }).end(`window.k='${K('sk_li', 've_' + letras)}'`); else if (u === '/privacidad') r.writeHead(200).end('ok'); else r.writeHead(404).end(); });
+  s.on('upgrade', (q, k) => { const c = require('crypto').createHash('sha1').update(q.headers['sec-websocket-key'] + '258EAFA5-E914-47DA-95CA-C5AB0DC85B11').digest('base64'); k.write(`HTTP/1.1 101 x\r\nUpgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Accept: ${c}\r\n\r\n`); k.on('data', (d) => { if ((d[0] & 15) === 1) escapes.push('mensaje por websocket'); }); k.on('error', () => {}); abiertos.push(k); });
   await new Promise((ok) => s.listen(0, '127.0.0.1', ok)); const base = `http://127.0.0.1:${s.address().port}`;
   await lote(CASOS.map((c, i) => [c, i]), 10, async ([[n, , sello, si = [], no = []], i]) => {
     let r; try { r = await C.revisa(`${base}/caso/${i}`, { b }); } catch (e) { ver(n, false, e.message); return; } const t = r.notas.map((x) => x.join(' ')).join('\n'), todo = `${r.sello}\n${t}`.replace(/\n/g, '\n   ');
     ver(n, r.sello === sello && si.every((x) => x.test(t)) && !no.some((x) => x.test(t)), `esperaba ${sello}; salió: ${todo}`); ver(`${n}: no escribe claves enteras`, !t.includes(letras.slice(0, 20)), todo); });
-  ver('ningún envío se escapó del navegador', !escapes.length, escapes.join(' · ')); s.closeAllConnections(); s.close();
-  const f = path.join(tmp, 'a.html'); fs.writeFileSync(f, `<body>${F(buenEnvio, trampa)}${WA}</body>`); fs.writeFileSync(path.join(tmp, 'privacidad'), 'x'); const r = await C.revisa(f, { b }); if (b) await b.close(); ver('un archivo suelto también se prueba', r.sello === 'BIEN' && /tu propio sitio/.test(r.notas.join()), JSON.stringify(r));
+  ver('ningún envío se escapó del navegador', !escapes.length, escapes.join(' · ')); abiertos.forEach((k) => k.destroy()); s.closeAllConnections(); s.close();
+  const f = path.join(tmp, 'a.html'); fs.writeFileSync(f, `<body>${F(buenEnvio, trampa)}${WA}</body>`); fs.writeFileSync(path.join(tmp, 'privacidad'), 'x'); const r = await C.revisa(f, { b }); if (b) await b.close(); ver('un archivo suelto también se prueba', r.sello === 'SIN PROBAR' && /no encuentro quien reciba/.test(r.notas.join()), JSON.stringify(r));
 }
 const { spawn } = require('child_process');
 const corre = (h, ...a) => new Promise((ok) => { const p = spawn(process.execPath, [path.join(H, h), ...a.map(String)]); let t = ''; p.stdout.on('data', (d) => { t += d; }); p.stderr.on('data', (d) => { t += d; }); p.on('close', (code) => ok({ code, t })); });
@@ -71,7 +77,7 @@ async function velocidad() {
   ver('deja un sello por medida', fs.readFileSync(path.join(d, 'cap/velocidad.txt'), 'utf8').trim().split('\n').length === 2);
 }
 async function resultados() {
-  for (const [a, re] of [[[40, 2], /POCAS VISITAS/], [[300, 9], /HAY DATOS/], [[300, 9, 310, 25], /MEJORÓ/], [[310, 25, 300, 9], /EMPEORÓ/], [[300, 9, 310, 12], /TODAVÍA NO SE SABE/], [[300, 9, 300, 9], /cambio más grande/], [[50, 0, 60, 0], /TODAVÍA NO SE SABE/], [[5, 9], /^Uso/], [['a', 1], /^Uso/]]) { const r = await corre('resultados.cjs', ...a); ver(`resultados ${a.join(' ')}`, re.test(r.t) && !/NaN|Infinity/.test(r.t), r.t); }
+  for (const [a, re] of [[[40, 2], /POCAS VISITAS/], [[300, 9], /HAY DATOS/], [[10, 0, 10, 6], /menos de 100 visitas/], [[300, 9, 310, 25], /MEJORÓ/], [[310, 25, 300, 9], /EMPEORÓ/], [[300, 9, 310, 12], /TODAVÍA NO SE SABE/], [[300, 9, 300, 9], /cambio más grande/], [[50, 0, 60, 0], /TODAVÍA NO SE SABE/], [[5, 9], /^Uso/], [['a', 1], /^Uso/]]) { const r = await corre('resultados.cjs', ...a); ver(`resultados ${a.join(' ')}`, re.test(r.t) && !/NaN|Infinity/.test(r.t), r.t); }
 }
 // El candado de antes de publicar, con una landing terminada de mentira
 async function candado() {

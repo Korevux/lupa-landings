@@ -20,6 +20,7 @@ Lupa son instrucciones que se agregan a Claude o a Codex. Sin ella, tú tienes q
 - **Revisa y también crea:** 4 preguntas, 3 propuestas de diseño y tú eliges.
 - **Ajusta tamaños y medidas:** en muchas páginas bajas y el mensaje se corta arriba; subes y se corta abajo. Lupa mide que cada mensaje quepa entero en una laptop, con su imagen y su botón, y lo corrige antes de darte la página.
 - **Tú mandas:** te pregunta antes de arreglar y no publica nada sin tu sí. Lo que no sabe lo pregunta o lo deja marcado; no lo inventa.
+- **Cuida que nadie se pierda:** prueba tus formularios sin enviar nada, revisa que cada botón de contacto abra lo que dice y avisa si hay una clave a la vista. También mide si carga rápido en un teléfono sencillo y te dice qué la frena.
 - **Lo que casi nadie recuerda:** borradores de tus páginas legales y los pasos para que Google te encuentre.
 
 ## Instalar
@@ -36,6 +37,7 @@ No hace falta recordar nada: escribe `Lupa` y te pregunta qué quieres hacer. Si
 - `Landing nueva`: crea una desde cero. Te hace 4 preguntas de una vez, con respuestas sugeridas para elegir (también cómo te gustaría que se vea: un color, un enlace, una captura o «déjamelo a ti»), te muestra el plan con 3 propuestas de diseño y sigue sola. Solo se detiene para que apruebes el plan, elijas la maqueta y digas si se publica.
 - `Prepara mis páginas legales`: mira tu página, te pregunta lo que falta y escribe los borradores (aviso legal, privacidad, términos, cookies y, si cobras en línea, venta y devoluciones), con la ley en que se apoya cada uno y su enlace oficial. Trae Argentina, Chile, Colombia, España, México y Venezuela; en otro país, la busca. Tú los lees y decides.
 - `Haz que me encuentren en Google`: deja listos el título, la descripción, el mapa del sitio, los permisos y los datos del negocio, y te acompaña paso a paso en Search Console. Google decide si te muestra y cuándo.
+- `¿Cómo va mi página?`: dos semanas después de publicarla, mira visitas y clics, te dice dónde se va la gente y propone un solo cambio. Si los números no alcanzan para saberlo, te lo dice.
 
 En Codex, si no la reconoce, empieza con `$metodo-landings` (en la app de ChatGPT, escribe `@` y elige `metodo-landings`).
 

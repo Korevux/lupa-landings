@@ -8,6 +8,8 @@ const NAV = [process.env.NAVEGADOR, '/Applications/Google Chrome.app/Contents/Ma
 
 // Una dirección o un archivo del equipo, siempre como dirección
 const direccion = (u) => /^(https?|file):/.test(u) ? u : pathToFileURL(path.resolve(u)).href;
+// Para escribirla o guardarla: sin lo que va después de «?», que puede traer una clave
+const limpia = (u) => { try { const x = new URL(direccion(u)); x.search = x.hash = x.username = x.password = ''; return x.href; } catch { return u; } };
 const espera = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // Un archivo se sirve como en internet: así corren sus envíos y se le puede poner red lenta. Solo lo ve este equipo.
@@ -59,4 +61,4 @@ const corre = async (h, f, ...datos) => { const r = await h.pide('Runtime.evalua
 // Va a una dirección y espera a que cargue, con tope
 const ir = async (h, url, tope = 30000) => { let listo; const carga = new Promise((r) => { listo = r; }); h.oye('Page.loadEventFired', () => listo()); await h.pide('Page.enable'); const r = await h.pide('Page.navigate', { url }); if (r.errorText) throw new Error(`no abrió: ${r.errorText}`); let reloj; await Promise.race([carga, new Promise((r) => { reloj = setTimeout(r, tope); })]); clearTimeout(reloj); };
 
-module.exports = { pw, NAV, direccion, espera, servir, abre, corre, ir };
+module.exports = { pw, NAV, direccion, limpia, espera, servir, abre, corre, ir };

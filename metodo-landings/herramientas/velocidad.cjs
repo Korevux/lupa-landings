@@ -53,9 +53,9 @@ async function revisa(dada, { b, maqueta } = {}) {
     return { sello: lenta ? `LENTA ${seg(s)}` : `RÁPIDA ${seg(s)}`, notas };
   } finally { sitio.cierra(); await nav.cierra(); }
 }
-const guarda = (dir, sello, url) => { if (dir) { fs.mkdirSync(dir, { recursive: true }); fs.appendFileSync(path.join(dir, 'velocidad.txt'), `${sello} ${E.direccion(url)}\n`); } };
+const guarda = (dir, sello, url) => { if (dir) { fs.mkdirSync(dir, { recursive: true }); fs.appendFileSync(path.join(dir, 'velocidad.txt'), `${sello} ${E.limpia(url)}\n`); } };
 module.exports = { revisa, guarda };
 if (require.main === module) (async () => {
   const [url, dir] = process.argv.slice(2); if (!url) { console.log('Uso: node velocidad.cjs <url o archivo.html> [carpeta-capturas]'); process.exit(1); }
-  const r = await revisa(url); guarda(dir, r.sello, url); console.log(`${r.sello}  ${url}`); r.notas.forEach(([n, t]) => console.log(`${n.padEnd(5)} ${t}`)); process.exit(r.sello.startsWith('LENTA') ? 2 : 0);
+  const r = await revisa(url); guarda(dir, r.sello, url); console.log(`${r.sello}  ${E.limpia(url)}`); r.notas.forEach(([n, t]) => console.log(`${n.padEnd(5)} ${t}`)); process.exit(r.sello.startsWith('LENTA') ? 2 : 0);
 })().catch((e) => { console.error('No se pudo medir:', e.message); process.exit(1); });

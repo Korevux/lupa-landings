@@ -47,7 +47,7 @@ async function enlaces(html, url, texto) {
 // Antes de que cargue: nada sale a escondidas, y se anota lo que intenta abrir
 const VIGILA = `(()=>{const L=window.__lupa={abre:[],avisos:[],armado:false};const o=window.open;window.open=function(u){if(!L.armado)return o.apply(this,arguments);L.abre.push(String(u||''));return {closed:false,close(){},focus(){},document:{write(){},close(){}},location:{set href(v){L.abre.push(String(v))},replace(v){L.abre.push(String(v))}}}};
 window.alert=(m)=>{L.avisos.push(String(m))};window.confirm=(m)=>{L.avisos.push(String(m));return true};window.prompt=()=>null;
-navigator.sendBeacon=(u,d)=>{fetch(u,{method:'POST',body:d,mode:'no-cors'}).catch(()=>{});return true};
+const B=navigator.sendBeacon.bind(navigator);navigator.sendBeacon=(u,d)=>{if(!L.armado||L.real)return B(u,d);const pon=(t)=>L.abre.push('envio:'+new URL(u,location.href).href+' '+t);d instanceof Blob?d.text().then(pon):pon(d instanceof FormData?JSON.stringify([...d]):String(d||''));return true};
 const S=WebSocket.prototype.send;WebSocket.prototype.send=function(d){if(L.armado&&!L.real)return;return S.call(this,d)};
 document.addEventListener('click',(e)=>{const a=L.armado&&e.target.closest&&e.target.closest('a[href]');if(a&&(a.target==='_blank'||/^(mailto|whatsapp|sms|tel):/i.test(a.getAttribute('href')))){L.abre.push(a.href);e.preventDefault()}},false)})()`;
 // Encuentra los formularios de contacto, también los que no usan <form>, y los numera
@@ -81,7 +81,7 @@ function llena(i, d) {
     pon(e, t === 'email' || /correo|e-?mail/.test(q) ? d.correo : t === 'tel' || /tel[eé]f|phone|whats|celular|m[oó]vil/.test(q) ? d.tel : t === 'number' ? e.min || '2' : t === 'date' ? dia.slice(0, 10) : t === 'time' ? '10:00' : t === 'datetime-local' ? dia.slice(0, 16) : t === 'month' ? dia.slice(0, 7) : t === 'url' ? 'https://example.com/' : e.tagName === 'TEXTAREA' ? d.texto : d.nombre); n++; }
   return { n, mal: L.esDe(g).filter((e) => e.willValidate && !e.checkValidity()).map((e) => (e.name || e.placeholder || e.type).slice(0, 25)) };
 }
-function toca(i) { const L = window.__lupa, g = L.grupos[i]; L.armado = true; if (g.target) g.target = ''; const b = [...g.querySelectorAll('button,input[type=submit],input[type=image],[role=button]')].filter((x) => L.ve(x) && !x.disabled), x = b.find((y) => y.type === 'submit' && y.tagName !== 'A') || b[b.length - 1]; if (!x) return false; x.scrollIntoView({ block: 'center', behavior: 'instant' }); x.click(); return true; }
+function toca(i) { const L = window.__lupa, g = L.grupos[i]; L.armado = true; if (g.target) g.target = ''; g.querySelectorAll('[formtarget]').forEach((x) => x.removeAttribute('formtarget')); const b = [...g.querySelectorAll('button,input[type=submit],input[type=image],[role=button]')].filter((x) => L.ve(x) && !x.disabled), x = b.find((y) => y.type === 'submit' && y.tagName !== 'A') || b[b.length - 1]; if (!x) return false; x.scrollIntoView({ block: 'center', behavior: 'instant' }); x.click(); return true; }
 const vacios = (i) => window.__lupa.esDe(window.__lupa.grupos[i]).filter((e) => window.__lupa.ve(e) && !/^(checkbox|radio|file|range|color)$/.test(e.type) && !e.value).length;
 
 const GRACIAS = /gracias|enviad[oa]|recibid[oa]|recibimos|te (contact|escrib|respond|llam)|nos pondremos|nos comunic|¡?listo\b|éxito|thank|\bsent\b/i, ERROR = /error|no se (pudo|envi)|no pud|int[eé]nta|fall[oóa]|problema|otra vez|de nuevo|wrong|try again/i;
@@ -111,16 +111,16 @@ async function vuelta(nav, url, i, modo, datos) {
     const hay = await E.corre(h, busca); if (i === null) return hay; if (!hay.grupos[i]) return { raro: true };
     const antes = new Set(await E.corre(h, lee)), nuevos = new Set(); let ultimo = { n: 0, mal: [] };
     const mira = async () => { try { for (const t of await E.corre(h, lee)) if (!antes.has(t)) nuevos.add(t); } catch {} };
-    va.armado = true; if (modo === 'real') await E.corre(h, () => { window.__lupa.real = true; });
+    va.armado = true; await E.corre(h, (r) => { window.__lupa.real = r; window.__lupa.armado = true; }, modo === 'real');   // desde antes de escribir: hay páginas que mandan cada tecla
     for (let paso = 0; paso < 4; paso++) {   // los que van por pasos: «Siguiente», «Siguiente», «Enviar»
       ultimo = await E.corre(h, llena, i, datos); if (ultimo.mal.length) break; await E.espera(150); if (!await E.corre(h, toca, i)) break;
       for (let k = 0; k < (modo === 'real' ? 25 : 9); k++) { await E.espera(300); await mira(); if (envios.some((x) => x.lleva && (modo !== 'real' || x.estado))) break; }
-      if (envios.some((x) => x.lleva || x.opaco) || (await E.corre(h, () => window.__lupa.abre.length).catch(() => 1))) break;
+      if (envios.some((x) => x.lleva || x.opaco) || (await E.corre(h, () => window.__lupa.abre.filter((u) => !u.startsWith('envio:')).length).catch(() => 1))) break;
       if (!await E.corre(h, vacios, i).catch(() => 0)) break;
     }
     for (let k = 0; k < 4; k++) { await E.espera(300); await mira(); }
     const L = await E.corre(h, () => ({ abre: (window.__lupa || {}).abre || [], aqui: location.href })).catch(() => ({ abre: [], aqui: '' }));
-    for (const u of L.abre) if (u) envios.push({ url: u, met: 'ABRE', lleva: lleva(u) || /^(mailto|whatsapp):/i.test(u) || /wa\.me|whatsapp\.com/.test(u) });
+    for (const u of L.abre) if (u.startsWith('envio:')) envios.push({ url: u.slice(6).split(' ')[0], met: 'POST', lleva: lleva(u) }); else if (u) envios.push({ url: u, met: 'ABRE', lleva: lleva(u) || /^(mailto|whatsapp):/i.test(u) || /wa\.me|whatsapp\.com/.test(u) });
     const nuevo = [...nuevos].join(' · '), quedan = await E.corre(h, vacios, i).catch(() => 0);
     return { envios, mal: ultimo.mal, llenos: ultimo.n, gracias: GRACIAS.test(nuevo) && !ERROR.test(nuevo), error: ERROR.test(nuevo), dice: corto([...nuevos].find((t) => GRACIAS.test(t) || ERROR.test(t)) || '', 60), otra: L.aqui.split(/[?#]/)[0] !== url.split(/[?#]/)[0], quedan, misma: (u) => { try { const x = new URL(u); return x.host === casa.host && x.pathname === casa.pathname; } catch { return false; } } };
   } finally { await h.cierra(); }
@@ -146,12 +146,15 @@ async function formularios(nav, url) {
       if (/^http:/.test(x.url) && !/^http:\/\/(localhost|127\.0\.0\.1)[:/]/.test(x.url)) nota('FALLA', 'manda los datos sin candado (http): cámbialo a https');
       if (x.met === 'GET') nota('AVISO', 'manda los datos dentro de la dirección, a la vista: usa POST');
       nota('OK', `manda los datos a ${r.misma(x.url) || hostDe(x.url) === new URL(url).host ? 'tu propio sitio' : hostDe(x.url)}. Falta la prueba real: que la persona diga que le llegó`);
+      // ¿Existe quien lo recibe? Se pregunta sin mandar datos, y solo en su propio sitio
+      const casa = new URL(url), suyo = new URL(x.url, url); if (suyo.host === casa.host && !r.misma(x.url)) { const pide = (method) => fetch(suyo.origin + suyo.pathname, { method, redirect: 'manual', signal: AbortSignal.timeout(8000) }).then((q) => q.status).catch(() => 0), [o, gt] = await Promise.all([pide('OPTIONS'), pide('GET')]); if (gt === 404 && !(o >= 200 && o < 300)) { sin = true; nota('AVISO', `no encuentro quien reciba el mensaje en ${suyo.pathname}: si esa parte no existe, se pierde. Hace falta la prueba real, o cambiarlo por WhatsApp`); } }
       if (!r.gracias && !r.otra && !x.hoja) nota('AVISO', 'al enviar no le confirma a la persona que llegó');
       if (!x.hoja) { const m = await vuelta(nav, url, g.i, 'mal', datos); if (m.envios && m.envios.some((e) => e.lleva)) { if (m.gracias) nota('FALLA', `dice «${m.dice}» aunque el envío falle`); else { if (!m.error) nota('AVISO', 'si el envío falla, no avisa'); if (m.quedan > 0) nota('AVISO', 'si el envío falla, borra lo que la persona escribió'); } } }
       if (!g.trampa && !hay.captcha) nota('AVISO', 'no le veo antispam: agrega una casilla trampa escondida o una verificación');
     }
     return notas;
   };
+  if (hay.grupos.length > 5) { sin = true; nota('AVISO', `Hay ${hay.grupos.length} formularios y probé los 5 primeros: que la persona pruebe los demás`); }
   const l = hay.grupos.slice(0, 5); for (let i = 0; i < l.length; i += 2) (await Promise.all(l.slice(i, i + 2).map(prueba))).forEach((n) => notas.push(...n));
   return { notas, sin, cuantos: hay.grupos.length + hay.ajenos.length };
 }
@@ -178,7 +181,7 @@ async function revisa(dada, { b } = {}) {
     return { sello: de('FALLA') ? 'SE PIERDE' : f.sin ? 'SIN PROBAR' : 'BIEN', notas };
   } finally { sitio.cierra(); if (nav) await nav.cierra(); }
 }
-const guarda = (dir, sello, url) => { if (dir) { fs.mkdirSync(dir, { recursive: true }); fs.appendFileSync(path.join(dir, 'contacto.txt'), `${sello} ${E.direccion(url)}\n`); } };
+const guarda = (dir, sello, url) => { if (dir) { fs.mkdirSync(dir, { recursive: true }); fs.appendFileSync(path.join(dir, 'contacto.txt'), `${sello} ${E.limpia(url)}\n`); } };
 // El mensaje de verdad: uno solo, con código para reconocerlo
 async function envia(url, correo) {
   const nav = await E.abre(); if (!nav) return 'Este equipo no puede enviarlo: que la persona llene el formulario una vez con «PRUEBA» y diga si le llegó';
@@ -197,5 +200,5 @@ if (require.main === module) (async () => {
   if (!url) { console.log('Uso: node contacto.cjs <url o archivo.html> [carpeta-capturas]  ·  Prueba real: node contacto.cjs <url> --enviar --correo=<el de la persona>'); process.exit(1); }
   if (a.includes('--enviar')) { if (!/^https?:/.test(url) || !/^[^@\s]+@[^@\s]+\.\w+$/.test(correo)) { console.log('La prueba real pide la dirección de la página en internet y --correo=<el de la persona>'); process.exit(1); } console.log(await envia(url, correo)); process.exit(0); }
   const r = await revisa(url); guarda(dir, r.sello, url); const orden = ['FALLA', 'AVISO', 'OK'];
-  console.log(`${r.sello}  ${url}`); r.notas.sort((x, y) => orden.indexOf(x[0]) - orden.indexOf(y[0])).forEach(([n, t]) => console.log(`${n.padEnd(5)} ${t}`)); process.exit(r.sello === 'SE PIERDE' ? 2 : 0);
+  console.log(`${r.sello}  ${E.limpia(url)}`); r.notas.sort((x, y) => orden.indexOf(x[0]) - orden.indexOf(y[0])).forEach(([n, t]) => console.log(`${n.padEnd(5)} ${t}`)); process.exit(r.sello === 'SE PIERDE' ? 2 : 0);
 })().catch((e) => { console.error('No se pudo probar:', e.message); process.exit(1); });
